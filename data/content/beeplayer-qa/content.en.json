@@ -1,0 +1,89 @@
+{
+  "project": {
+    "subtitle": "Testing a streaming app from the sofa: a remote, a big screen, and one word I had to take back.",
+    "metaDescription": "Quality testing for a streaming app on three TV systems and the web: stuck focus, a 4K screen with a small picture, and an honest sign-off.",
+    "role": [
+      "Software engineer and QA specialist"
+    ],
+    "coreStack": [
+      "Playwright",
+      "k6",
+      "TypeScript",
+      "Samsung Tizen",
+      "Hisense VIDAA",
+      "LG webOS"
+    ],
+    "language": "en",
+    "direction": "ltr"
+  },
+  "sections": [
+    {
+      "id": "idea",
+      "title": "It plays video. So it works, right?",
+      "paragraphs": [
+        "That is what everyone checks first. But nobody uses a TV app with a mouse at a desk. They use it lying down, in the dark, with one thumb. So I wrote down what should happen for every button on that remote before I touched anything."
+      ],
+      "primaryImage": "/projects/beeplayer/gallery/bug-1.webp",
+      "imageAlt": "Bug report, first page"
+    },
+    {
+      "id": "tv",
+      "title": "Three televisions, three opinions",
+      "paragraphs": [
+        "Samsung, Hisense and LG all call it a “Back” button, and each one sends a different signal. The same app had to be tested again on each system, because passing on one says very little about the next."
+      ],
+      "evidence": [
+        "Close the on-screen keyboard, and the focus stayed inside the text field. The arrows did nothing. The viewer was stuck.",
+        "On a 4K television, the app drew itself at 1080p: a small app in the middle of a very expensive black frame.",
+        "You could “change” your password to the same password, and the app accepted it."
+      ],
+      "primaryImage": "/projects/beeplayer/gallery/bug-2.webp",
+      "imageAlt": "Bug report, second page"
+    },
+    {
+      "id": "second",
+      "title": "Press it twice",
+      "paragraphs": [
+        "On the web player, the M key muted the sound. Press it again, and it stayed muted. Space had the same kind of problem. A test that presses once would have been happy.",
+        "The cause was a listener holding on to an old state. It was fixed, and a test now presses twice, every time the code changes."
+      ],
+      "primaryImage": "/projects/beeplayer/gallery/bug-3.webp",
+      "imageAlt": "Bug report, third page"
+    },
+    {
+      "id": "lab",
+      "title": "A test that cannot break the shop",
+      "paragraphs": [
+        "The API has 132 endpoints. Before automating anything I sorted them: which ones only read, which ones change something, and which ones must never be called by a robot. The safety gates came before the tests."
+      ],
+      "flow": "Map → Risk → Safety gates → Tests → Load → Report"
+    },
+    {
+      "id": "turn",
+      "title": "My first summary said “Flawless”.",
+      "paragraphs": [
+        "No errors in the load test, fast answers, and that was the word I wrote. Then I went back over my own evidence and asked what it really proved."
+      ],
+      "turn": true
+    },
+    {
+      "id": "honest",
+      "title": "So I took the word back",
+      "paragraphs": [
+        "It proved that 20 simulated users were served well. It said nothing about thousands. The report was rewritten: 3,601 requests, none failed, 95 of every 100 answered within 39.7 milliseconds, on a local test setup. That is less exciting, and you can build on it.",
+        "The final sign-off says approved with documented limitations, and then it lists the limitations. Read that page first."
+      ],
+      "evidence": [
+        "45 of 45 cases passed on a real LG television, after the fixes.",
+        "120 checks of pages and screen widths, from a small phone to an 8K wall, with nothing spilling out."
+      ]
+    },
+    {
+      "id": "open",
+      "title": "What a signature means",
+      "paragraphs": [
+        "It does not mean there are no bugs. It means: this is what I checked, this is what I found, and this is what I did not check. Some live video sources, very high load and a full accessibility audit are on that last list."
+      ]
+    }
+  ]
+}

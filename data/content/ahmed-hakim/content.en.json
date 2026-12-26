@@ -1,0 +1,87 @@
+{
+  "project": {
+    "subtitle": "A lawyer needed a site that looks as serious as his cases. I built it, called it perfect, then measured it.",
+    "metaDescription": "How I built a lawyer’s site, wrote down a perfect score, and then found a phone waiting eight seconds for the first word.",
+    "role": [
+      "Design and development"
+    ],
+    "coreStack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "language": "en",
+    "direction": "ltr"
+  },
+  "sections": [
+    {
+      "id": "idea",
+      "title": "A lawyer’s page has one job",
+      "paragraphs": [
+        "Nobody looks for a lawyer on a good day. So the visitor should not have to look for anything else: who he is, what he takes on, what he has won, and how to reach him.",
+        "That became eight pages: home, about, services, results, contact, and the three quiet ones that every serious office needs. Dark, slow and calm, like the room you would hope to walk into."
+      ],
+      "primaryImage": "/projects/ahmed-hakim/01-Home-Hero.webp",
+      "imageAlt": "The opening screen"
+    },
+    {
+      "id": "home",
+      "title": "Everything stays in the house",
+      "paragraphs": [
+        "I made one strict rule. Fonts, pictures and icons all come from the site itself, with no outside servers. If someone is reading about criminal defence at midnight, a third company does not need to hear about it.",
+        "The rule was good. It also hid the problem, because everything I carried was now mine to carry."
+      ],
+      "primaryImage": "/projects/ahmed-hakim/06-Services-Hero.webp",
+      "imageAlt": "The practice areas"
+    },
+    {
+      "id": "hundred",
+      "title": "My notes said 100. The phone said 57.",
+      "paragraphs": [
+        "I had written “100 out of 100” for speed in my own project notes. Later I tested the same site the hard way: a simulated phone, a slow connection, three runs, and the middle result.",
+        "57. The first word appeared after 7.97 seconds. On a real street, that visitor has already called someone else."
+      ],
+      "primaryImage": "/projects/ahmed-hakim/02-Home-Stats-and-logo-slider.webp",
+      "imageAlt": "What the visitor was waiting for"
+    },
+    {
+      "id": "turn",
+      "title": "The icons weighed more than the whole story.",
+      "paragraphs": [
+        "The page weighed 1,530 KB. One file was 1,123 KB of that: an icon font with thousands of shapes, sent so that a handful could appear."
+      ],
+      "turn": true
+    },
+    {
+      "id": "rounds",
+      "title": "Two rounds to fix it",
+      "experiments": [
+        {
+          "title": "Round one: cut the font",
+          "problem": "The icon file was heavier than everything else together.",
+          "idea": "List the icons that the pages really use and throw away every other shape.",
+          "whyItSeemedReasonable": "A file nobody downloads is the fastest file there is.",
+          "whatFailed": "1.1 MB became 26 KB and the score went from 57 to 90. But the text still waited politely for its fonts.",
+          "whatWeLearned": "Making a thing smaller does not help much if everyone still queues behind it."
+        },
+        {
+          "title": "Round two: let the words go first",
+          "problem": "The first text still needed 2.43 seconds.",
+          "idea": "Show the text at once and let the fonts arrive beside it.",
+          "whyItSeemedReasonable": "People came to read, and a plain letter is better than an empty screen.",
+          "whatFailed": "Nothing broke, but the letters change shape for a moment when the real font lands.",
+          "whatWeLearned": "First text at 1.97 seconds, score 95. I will take a small change of clothes over eight seconds of darkness."
+        }
+      ],
+      "primaryImage": "/projects/ahmed-hakim/07-Results.webp",
+      "imageAlt": "The case record"
+    },
+    {
+      "id": "open",
+      "title": "What I still owe this page",
+      "paragraphs": [
+        "Accessibility stays at 96. The tool is worried about white text on a dark photo, and it cannot judge a photo. I can, but I would rather fix it than argue."
+      ]
+    }
+  ]
+}

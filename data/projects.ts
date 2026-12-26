@@ -1,13 +1,7 @@
-export type Group = 'product' | 'website';
+/** `past` is the portfolio before this one. It has no stop in the street. */
+export type Group = 'product' | 'website' | 'past';
 
 export interface Shot { src: string; caption: string }
-
-export interface Chapter {
-  title: string;
-  text: string[];
-  image?: string;
-  alt?: string;
-}
 
 export interface TestCase { id: string; title: string; text: string; steps: string[]; expected: string }
 
@@ -28,16 +22,14 @@ export interface Project {
   built: string[];
   live?: string;
   repo?: string;
+  /** Someone else's work inside the project, with its licence. */
+  credit?: { name: string; href: string; licence: string; terms: string };
   /** Lead picture on lists and at the top of the page. */
   image: string;
   /** Used for link previews. */
   cover: string;
   screens: Shot[];
-  /** A short story for projects without a full case study. */
-  chapters?: Chapter[];
   tests?: TestCase[];
-  /** Has a bilingual case study in data/content/<id>/. */
-  study?: boolean;
 }
 
 export const PROJECTS: Project[] = [
@@ -56,7 +48,6 @@ export const PROJECTS: Project[] = [
     cover: '/projects/abjad/Cover.webp',
     screens: [
     ],
-    study: true,
   },
   {
     id: 'streamflow',
@@ -92,7 +83,6 @@ export const PROJECTS: Project[] = [
       { src: '/projects/streamflow/16-Mobile-Dark.webp', caption: 'On a phone, dark' },
       { src: '/projects/streamflow/17-Mobile-Light.webp', caption: 'On a phone, light' },
     ],
-    study: true,
   },
   {
     id: 'ding',
@@ -106,11 +96,6 @@ export const PROJECTS: Project[] = [
     stack: ['NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'Neo4j', 'Redis', 'Bull', 'Socket.IO', 'MeiliSearch', 'Ollama', 'Docker'],
     built: ['Real-time chat with reactions and read receipts', 'A feed built on a social graph', 'Sentiment scoring, mood profiles and an AI companion called Noro'],
     repo: 'https://github.com/Ding-Platform/Ding-Platform-Backend',
-    chapters: [
-      { title: 'Two databases, two questions', text: ['PostgreSQL answers what is true: accounts, posts, orders. Neo4j answers who is connected to whom, such as mutual friends and what friends of friends may see.', 'Every write lands in PostgreSQL first. A background job then copies the relationship into the graph, so nobody waits for it.'] },
-      { title: 'A feed that pays attention', text: ['Posts, comments and captions are scored for sentiment in a background queue, and the scores build a mood profile. When the negative score passes a threshold, Noro sends a check-in and the feed starts to favour lighter posts.'], image: '/projects/ding/05-Feed-Dark.webp', alt: 'The Ding feed' },
-      { title: 'Real time, kept separate', text: ['Chat, notifications and call signalling run over WebSockets, with Redis holding the live state. Slow work such as search indexing and email goes to queues.'], image: '/projects/ding/06-Chat-Rooms.webp', alt: 'Ding chat rooms' },
-    ],
     image: '/projects/ding/01-Landing-Page.webp',
     cover: '/projects/Ding.webp',
     screens: [
@@ -169,7 +154,7 @@ export const PROJECTS: Project[] = [
     proof: { value: '13 nights', label: 'of structured content, with quizzes and an admin side' },
     role: 'Backend owner, working with a team',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL'],
-    built: ['Timed quizzes, graded on the server, that protect answers until submission', '17 tables behind 46 row-level security policies', 'Right-to-left reading, designed for phones first', 'An admin area for nights, cards, recordings and quizzes'],
+    built: ['Timed quizzes, with the clock and the grading on the server', '17 tables behind 46 row-level security policies', 'Right-to-left reading, designed for phones first', 'An admin area for nights, cards, recordings and quizzes'],
     // Stopped by its owner after about four months, so there is no live site.
     repo: 'https://github.com/Zack-River/Karbala',
     image: '/projects/karbala/01-Home-Hero.webp',
@@ -198,7 +183,6 @@ export const PROJECTS: Project[] = [
       { src: '/projects/karbala/21-Admin-Cards-Form.webp', caption: 'Admin: cards form' },
       { src: '/projects/karbala/22-Admin-Magles-Form.webp', caption: 'Admin: majlis form' },
     ],
-    study: true,
   },
   {
     id: 'smartq',
@@ -235,16 +219,15 @@ export const PROJECTS: Project[] = [
       { src: '/projects/smartq/20-Admin-Settings-Themes.webp', caption: 'Admin: theme settings' },
       { src: '/projects/smartq/21-Admin-Dashboard-Dark.webp', caption: 'Admin: dashboard in dark mode' },
     ],
-    study: true,
   },
   {
     id: 'beeplayer-qa',
     title: 'BeePlayer',
     kind: 'Quality assurance for a streaming app',
-    summary: 'Testing for a streaming player: first the TV app on Samsung Tizen and Hisense VIDAA, then the web app and its API, through to a signed release decision.',
+    summary: 'Testing for a streaming player: first the TV app on Samsung Tizen, Hisense VIDAA and LG webOS, then the web app and its API, through to a signed release decision.',
     group: 'product',
     role: 'Software engineer and QA specialist',
-    stack: ['Playwright', 'k6', 'TypeScript', 'Samsung Tizen', 'Hisense VIDAA'],
+    stack: ['Playwright', 'k6', 'TypeScript', 'Samsung Tizen', 'Hisense VIDAA', 'LG webOS'],
     built: ['API automation covering an inventory of 132 endpoints', 'Regression, security and performance checks, with limits written down', 'Test case execution log', 'Use case documentation', 'Bug report and certification audit'],
     image: '/projects/beeplayer/Cover.webp',
     cover: '/projects/beeplayer/Cover.webp',
@@ -304,9 +287,9 @@ export const PROJECTS: Project[] = [
     id: 'dr-sara-ragab',
     title: 'Dr. Sara Ragab',
     kind: 'Landing page for an AI guide',
-    summary: 'A responsive landing page for a Saudi AI education initiative, taken from design through to its own domain.',
+    summary: 'A landing page for a guide to AI tools for Saudi students, taken from design through to its own domain.',
     group: 'website',
-    stack: ['Vercel', 'DNS', 'UI design'],
+    stack: ['React', 'Vite', 'CSS', 'Vercel'],
     built: ['Responsive design with WhatsApp contact', 'Domain, DNS and subdomain setup'],
     live: 'https://sa.drsara-ragab.site/',
     image: '/projects/sara-ragab/01-Home.webp',
@@ -314,8 +297,8 @@ export const PROJECTS: Project[] = [
     screens: [
       { src: '/projects/sara-ragab/02-For-Who.webp', caption: 'Who it is for' },
       { src: '/projects/sara-ragab/03-Deliverables.webp', caption: 'Deliverables' },
-      { src: '/projects/sara-ragab/04-Audience.webp', caption: 'Audience' },
-      { src: '/projects/sara-ragab/05-Rates.webp', caption: 'Rates' },
+      { src: '/projects/sara-ragab/04-Audience.webp', caption: 'Why this guide' },
+      { src: '/projects/sara-ragab/05-Rates.webp', caption: 'What students say' },
       { src: '/projects/sara-ragab/06-CTA.webp', caption: 'Call to action' },
     ],
   },
@@ -325,7 +308,7 @@ export const PROJECTS: Project[] = [
     kind: 'Dental clinic site',
     summary: 'A bilingual clinic site that borrows the calm of a good hotel, with clear treatment information and booking.',
     group: 'website',
-    stack: ['Next.js', 'UI design'],
+    stack: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'i18next'],
     built: ['Arabic and English versions', 'Light and dark themes', 'Treatment pages with filters'],
     live: 'https://luxe-dental-livid.vercel.app/',
     repo: 'https://github.com/Zack-River/LUXE-Dental',
@@ -360,7 +343,7 @@ export const PROJECTS: Project[] = [
     kind: 'Landing page for hotel software',
     summary: 'A product page for a hotel management system that sells the feeling of a well-run lobby before the feature list.',
     group: 'website',
-    stack: ['React', 'Tailwind CSS'],
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
     built: ['Product preview and feature story', 'Plans, questions and call to action'],
     live: 'https://hotel-pro.vercel.app/',
     repo: 'https://github.com/Zack-River/Hotel-Pro',
@@ -384,7 +367,7 @@ export const PROJECTS: Project[] = [
     kind: 'Personal brand site',
     summary: 'A personal site that sets out how a consultant works, what he offers and the results behind it.',
     group: 'website',
-    stack: ['UI design', 'Web design'],
+    stack: ['HTML', 'JavaScript', 'Tailwind CSS', 'Three.js'],
     built: ['Selectable accent colours', 'Workflow, services and results pages'],
     live: 'http://khaled-nasser.vercel.app/',
     repo: 'https://github.com/Zack-River/Khaled-Nasser',
@@ -409,8 +392,8 @@ export const PROJECTS: Project[] = [
     kind: 'Lawyer portfolio',
     summary: 'A portfolio for a lawyer, presenting his practice areas, story and case record with restrained motion.',
     group: 'website',
-    stack: ['React', 'Framer Motion'],
-    built: ['Practice areas and case record', 'Animated page transitions'],
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    built: ['Practice areas and case record', 'Fonts, pictures and icons served from the site itself'],
     live: 'https://ahmed-hakim.vercel.app/',
     repo: 'https://github.com/Zack-River/Ahmed-Hakim-Landing-Page',
     image: '/projects/ahmed-hakim/01-Home-Hero.webp',
@@ -422,6 +405,34 @@ export const PROJECTS: Project[] = [
       { src: '/projects/ahmed-hakim/05-About-Hero.webp', caption: 'About' },
       { src: '/projects/ahmed-hakim/06-Services-Hero.webp', caption: 'Services' },
       { src: '/projects/ahmed-hakim/07-Results.webp', caption: 'Results' },
+    ],
+  },
+  {
+    id: 'old-portfolio',
+    title: 'The old portfolio',
+    kind: 'Three versions of this site',
+    summary: 'The portfolios before this one: a dark page, a 3D robot, then black and lime. Kept here because I learned more from them than they ever admitted.',
+    group: 'past',
+    role: 'Design and development',
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Three.js', 'GSAP', 'Framer Motion', 'Lenis'],
+    built: ['A 3D robot in the page, in light and dark', 'Scroll animations and a filterable list of projects', 'Prerendered pages for search engines'],
+    repo: 'https://github.com/Zack-River/Portfolio/tree/bfda49d',
+    credit: { name: 'Robot Playground, Hadrien59', href: 'https://sketchfab.com/3d-models/robot-playground-59fc99d8dcb146f3a6c16dbbcc4680da', licence: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/' },
+    image: '/projects/old-portfolio/Cover.webp',
+    cover: '/projects/old-portfolio/Cover.webp',
+    screens: [
+      { src: '/projects/old-portfolio/01-first-home.webp', caption: 'First version: home' },
+      { src: '/projects/old-portfolio/02-first-skills.webp', caption: 'First version: skills' },
+      { src: '/projects/old-portfolio/03-robot-home.webp', caption: 'Robot version: home' },
+      { src: '/projects/old-portfolio/04-robot-dark.webp', caption: 'Robot version: dark mode' },
+      { src: '/projects/old-portfolio/05-robot-loader.webp', caption: 'Robot version: the loader' },
+      { src: '/projects/old-portfolio/06-robot-skills.webp', caption: 'Robot version: skills' },
+      { src: '/projects/old-portfolio/07-robot-works.webp', caption: 'Robot version: works' },
+      { src: '/projects/old-portfolio/08-lime-home.webp', caption: 'Lime version: home' },
+      { src: '/projects/old-portfolio/09-lime-skills.webp', caption: 'Lime version: skills' },
+      { src: '/projects/old-portfolio/10-lime-works.webp', caption: 'Lime version: works' },
+      { src: '/projects/old-portfolio/11-lime-projects.webp', caption: 'Lime version: projects' },
+      { src: '/projects/old-portfolio/12-lime-phone.webp', caption: 'Lime version: on a phone' },
     ],
   },
 ];

@@ -1,11 +1,7 @@
 {
   "project": {
-    "id": "karbala",
-    "title": "Qarbla",
-    "language": "en",
-    "direction": "ltr",
-    "subtitle": "Thirteen nights of Arabic content that visitors read, listen to and answer quizzes on.",
-    "metaDescription": "How Qarbla was built: an Arabic-first learning season with timed quizzes, answers protected by the database and grading on the server.",
+    "subtitle": "Thirteen nights of Arabic content to read, hear and answer. The nights arrived as one text file.",
+    "metaDescription": "How Qarbla was built: one long document turned into thirteen nights, quizzes on Mecca time, and an admin side for people who do not code.",
     "role": [
       "Backend owner, working with a team"
     ],
@@ -16,130 +12,98 @@
       "Supabase",
       "PostgreSQL"
     ],
-    "heroImage": "/projects/QarbalaCover.webp",
-    "heroImageAlt": "Qarbla project cover",
-    "ui": {
-      "backToProjects": "Back to Projects",
-      "back": "Back",
-      "languageStatus": "Language",
-      "switchLanguage": "العربية",
-      "caseStudy": "Case Study",
-      "roleLabel": "My role",
-      "contextLabel": "Context",
-      "stackLabel": "Core stack",
-      "heroEyebrow": "Case Study",
-      "contextValue": "Freelance product"
-    }
+    "language": "en",
+    "direction": "ltr"
   },
   "sections": [
     {
-      "id": "01",
-      "eyebrow": "01",
+      "id": "idea",
       "title": "A season, not a website",
       "paragraphs": [
-        "The content arrives over thirteen nights. Each night has something to read, something to hear and something to answer, so the design had to guide a visitor through a sequence instead of leaving them in a menu."
+        "One night, one subject. Something to read, something to hear, something to answer, and then you come back tomorrow. Thirteen times.",
+        "So a menu was the wrong idea. A visitor needs to know one thing when they open the page: where are we tonight?"
       ],
       "primaryImage": "/projects/karbala/03-Home-Nights.webp",
       "imageAlt": "The nights of the season"
     },
     {
-      "id": "02",
-      "eyebrow": "02",
+      "id": "arabic",
       "title": "Arabic from the first line",
       "paragraphs": [
-        "The product is read from right to left, mostly on phones. That was the starting point, not a translation added at the end."
+        "It is read from right to left, mostly on a phone. That was the starting point, not a translation added at the end. Every row, arrow and menu had to agree on where the beginning is."
       ],
       "primaryImage": "/projects/karbala/07-Magales-Page.webp",
       "imageAlt": "The majalis page"
     },
     {
-      "id": "03",
-      "eyebrow": "03",
-      "title": "A quiz is only fair if nobody can peek",
+      "id": "file",
+      "title": "The nights came as one text file",
       "paragraphs": [
-        "Hiding the answers in the interface is not enough, because anyone can open the network tab. So the rule sits in the database: questions cannot be read before the quiz opens.",
-        "When they are read, the field that marks the correct answer is removed before anything reaches the browser."
+        "The content was a single document of about 700 lines. Beautiful to read, and impossible for a website to understand. So a parser reads it, finds where each night begins, and fills the database.",
+        "Then the tenth night arrived with a title and nothing under it. An empty page looks like a broken page, so that night stays a draft until someone writes it."
       ],
-      "primaryImage": "/projects/karbala/12-Admin-Quizes.webp",
-      "imageAlt": "Managing the quizzes",
-      "flow": [
-        "Before opening → the database returns no questions",
-        "During the quiz → questions without the correct answers",
-        "On submit → the server grades, then saves"
-      ]
+      "flow": "One document → parser → thirteen nights → review → publish",
+      "primaryImage": "/projects/karbala/11-Admin-Nights.webp",
+      "imageAlt": "The nights in the admin side"
     },
     {
-      "id": "04",
-      "eyebrow": "04",
-      "title": "The clock belongs to the server",
+      "id": "day",
+      "title": "16 June: the button nobody could press",
       "paragraphs": [
-        "A timer in the browser can be paused. The time limit is checked again on the server when the answers arrive, with fifteen seconds of grace for a slow connection."
+        "The quizzes were nearly ready, and that day was all small, annoying truths. The quiz would not start. Then it would not submit. Then the “Browse night” button on the card looked perfect and did nothing.",
+        "I fixed the button. The next commit fixes the same button again, properly this time."
+      ],
+      "primaryImage": "/projects/karbala/06-Cards-Page.webp",
+      "imageAlt": "The cards page"
+    },
+    {
+      "id": "turn",
+      "title": "“Opens at nine.” Nine where?",
+      "paragraphs": [
+        "A server has no city. The visitor does."
+      ],
+      "turn": true
+    },
+    {
+      "id": "clock",
+      "title": "The clock belongs to the server",
+      "experiments": [
+        {
+          "title": "One time zone, written down",
+          "problem": "An opening hour with no time zone means whatever the server thinks it means.",
+          "idea": "Write every opening and closing time as Mecca time, +03:00.",
+          "whyItSeemedReasonable": "The season belongs to one place, so its clock should too.",
+          "whatFailed": "I had left the zone unsaid, and every machine filled the gap in its own way.",
+          "whatWeLearned": "A time without a zone is only half a time. That was my commit of 17 June 2026."
+        },
+        {
+          "title": "A timer nobody can pause",
+          "problem": "A countdown in the browser can be stopped by anyone curious.",
+          "idea": "Check the time again on the server when the answers arrive.",
+          "whyItSeemedReasonable": "The server is the only clock the visitor cannot touch.",
+          "whatFailed": "Being exact to the second would punish someone with slow internet.",
+          "whatWeLearned": "Fifteen seconds of grace. Strict on the rule, kind to the connection."
+        }
       ],
       "primaryImage": "/projects/karbala/20-Admin-Quizes-Form.webp",
       "imageAlt": "Setting up a timed quiz"
     },
     {
-      "id": "05",
-      "eyebrow": "05",
-      "title": "The people who run it are not developers",
+      "id": "admin",
+      "title": "The people who run it do not code",
       "paragraphs": [
-        "Nights, cards, recordings, quizzes and the gallery are all managed from one admin area. A new night does not need a developer or a release."
+        "Nights, cards, recordings, quizzes and the gallery all live in one admin area. A new night does not need me, and that is the best thing I can say about it.",
+        "Behind it are 17 tables and 46 written rules about who may read or change what."
       ],
       "primaryImage": "/projects/karbala/08-Admin-Home.webp",
       "imageAlt": "The admin home"
     },
     {
-      "id": "06",
-      "eyebrow": "06",
-      "title": "Permissions in one place",
+      "id": "open",
+      "title": "Where it stands",
       "paragraphs": [
-        "46 row-level security policies cover 17 tables. Visitors can read what is published, administrators can change it, and the database refuses everything else, even if a page forgets to ask."
-      ],
-      "primaryImage": "/projects/karbala/11-Admin-Nights.webp",
-      "imageAlt": "Managing the nights"
+        "The owner stopped the project after about four months of work, so there is no live site to open. The work is here because it was real. If I started again, I would write the time zone on the first day, and I would test every rule as a stranger before anything else."
+      ]
     }
-  ],
-  "gallery": {
-    "eyebrow": "",
-    "title": "More screens",
-    "description": "",
-    "items": [
-      {
-        "src": "/projects/karbala/01-Home-Hero.webp",
-        "alt": "The opening screen",
-        "caption": "The opening screen"
-      },
-      {
-        "src": "/projects/karbala/06-Cards-Page.webp",
-        "alt": "Cards",
-        "caption": "Cards"
-      },
-      {
-        "src": "/projects/karbala/04-Home-Gallery.webp",
-        "alt": "The gallery",
-        "caption": "The gallery"
-      },
-      {
-        "src": "/projects/karbala/09-Admin-Season.webp",
-        "alt": "Season settings",
-        "caption": "Season settings"
-      },
-      {
-        "src": "/projects/karbala/17-Admin-Gallery.webp",
-        "alt": "Managing the gallery",
-        "caption": "Managing the gallery"
-      },
-      {
-        "src": "/projects/karbala/14-Admin-Resources.webp",
-        "alt": "Managing resources",
-        "caption": "Managing resources"
-      }
-    ]
-  },
-  "cta": {
-    "eyebrow": "",
-    "title": "",
-    "label": "Explore more projects",
-    "href": "/projects"
-  }
+  ]
 }

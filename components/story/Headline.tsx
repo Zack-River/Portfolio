@@ -1,9 +1,9 @@
 import React from 'react';
-import type { Stop } from '../../data/story';
+import type { Brief } from '../../data/story';
 import { useLanguage } from '../../lib/i18n';
 
 /** The one number of a project: before and after, or a fact when nothing was compared. */
-const Headline: React.FC<{ stop: Stop }> = ({ stop }) => {
+const Headline: React.FC<{ stop: Brief }> = ({ stop }) => {
   const { t } = useLanguage();
   const r = stop.results?.[0];
   if (r) {

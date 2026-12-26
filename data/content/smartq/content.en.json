@@ -1,11 +1,7 @@
 {
   "project": {
-    "id": "smartq",
-    "title": "SmartQ",
-    "language": "en",
-    "direction": "ltr",
-    "subtitle": "A quiz platform where students play and compete, and teachers run their own question bank.",
-    "metaDescription": "How SmartQ works: a question bank per teacher, spreadsheet import, a leaderboard counted from real answers, and questions read aloud in Arabic.",
+    "subtitle": "A quiz platform where students play, teachers run their own question bank, and everyone asks “am I first?”",
+    "metaDescription": "How SmartQ works: a game for students, a spreadsheet for teachers, six Arabic voices, and a ranking that was honest and very expensive.",
     "role": [
       "Backend",
       "Frontend",
@@ -20,129 +16,100 @@
       "Prisma",
       "Python"
     ],
-    "heroImage": "/projects/Smartq.webp",
-    "heroImageAlt": "SmartQ project cover",
-    "ui": {
-      "backToProjects": "Back to Projects",
-      "back": "Back",
-      "languageStatus": "Language",
-      "switchLanguage": "العربية",
-      "caseStudy": "Case Study",
-      "roleLabel": "My role",
-      "contextLabel": "Context",
-      "stackLabel": "Core stack",
-      "heroEyebrow": "Case Study",
-      "contextValue": "Freelance product"
-    }
+    "language": "en",
+    "direction": "ltr"
   },
   "sections": [
     {
-      "id": "01",
-      "eyebrow": "01",
+      "id": "idea",
       "title": "A quiz can be correct and still be boring",
       "paragraphs": [
-        "Scoring an answer is easy. Making a student want the next question is the real job. So the student side is built as a game: pick a category, answer, see the result, and find your place among everyone else."
+        "Marking an answer is easy. Making a student want the next question is the real job. So the student side is a game: pick a category, answer, see the result, find your place among everyone else."
       ],
       "primaryImage": "/projects/smartq/07-Student-Quiz-Menu.webp",
       "imageAlt": "The student quiz menu"
     },
     {
-      "id": "02",
-      "eyebrow": "02",
+      "id": "two",
       "title": "Two products in one",
       "paragraphs": [
-        "The student and the teacher want opposite things. The student wants one question and no distractions. The teacher wants lists, filters and control. Each side has its own screens, and both use the same API behind role checks."
+        "The student and the teacher want opposite things. The student wants one question and no distractions. The teacher wants lists, filters and control. So each side has its own screens, and both speak to the same API, which checks who is asking."
       ],
-      "primaryImage": "/projects/smartq/13-Admin-Dashboard-Home.webp",
-      "imageAlt": "The teacher dashboard",
       "flow": [
         "Student → menu, question, answer, result, leaderboard",
         "Teacher → questions, categories, levels, playlists, users, settings"
-      ]
+      ],
+      "primaryImage": "/projects/smartq/13-Admin-Dashboard-Home.webp",
+      "imageAlt": "The teacher dashboard"
     },
     {
-      "id": "03",
-      "eyebrow": "03",
-      "title": "Teachers already have their questions",
+      "id": "sheet",
+      "title": "The questions already exist",
       "paragraphs": [
-        "Nobody wants to retype two hundred questions into a form. They are usually sitting in a spreadsheet, so the question bank accepts one.",
-        "Question numbers are unique per teacher, and the database enforces it. Two teachers can both have a question 1 without touching each other."
+        "They are sitting in a spreadsheet. Nobody wants to type two hundred of them again into a form, however nice the form is. So the question bank accepts the file.",
+        "And question numbers belong to each teacher, so two teachers can both have a question 1 without ever meeting."
       ],
       "primaryImage": "/projects/smartq/14-Admin-Quizes-Manage.webp",
       "imageAlt": "Managing the question bank"
     },
     {
-      "id": "04",
-      "eyebrow": "04",
-      "title": "The leaderboard is counted, not stored",
+      "id": "voice",
+      "title": "Some students would rather listen",
       "paragraphs": [
-        "There is no separate score to keep in step. Every answer is saved, and the leaderboard counts the correct ones. If the answers are right, the ranking is right."
-      ],
-      "primaryImage": "/projects/smartq/08-Student-LeaderBoard.webp",
-      "imageAlt": "The leaderboard"
-    },
-    {
-      "id": "05",
-      "eyebrow": "05",
-      "title": "Questions that can be heard",
-      "paragraphs": [
-        "The questions are Arabic, and not every student reads at the same speed. A small Python service turns text into speech, with six voices from Egypt, Saudi Arabia and the Emirates."
+        "The questions are in Arabic, and not everyone reads at the same speed. A small Python service reads them aloud, with six voices from Egypt, Saudi Arabia and the Emirates.",
+        "One day the voices went silent. The service behind them had started to answer 403, which is computer for “I don’t know you”. An update to the library brought them back."
       ],
       "primaryImage": "/projects/smartq/10-Student-Quiz-Game.webp",
       "imageAlt": "A quiz in progress"
     },
     {
-      "id": "06",
-      "eyebrow": "06",
+      "id": "honest",
+      "title": "A ranking that cannot lie",
+      "paragraphs": [
+        "I never stored a separate score. Every answer is saved, one for each student and question, and the ranking counts the correct ones. If the answers are right, the ranking is right.",
+        "I liked that a lot. Then I asked what it costs."
+      ],
+      "primaryImage": "/projects/smartq/08-Student-LeaderBoard.webp",
+      "imageAlt": "The leaderboard"
+    },
+    {
+      "id": "turn",
+      "title": "“Am I first?” The whole class asked in the same second.",
+      "paragraphs": [
+        "And the server counted every answer ever given, again, for each one of them."
+      ],
+      "turn": true
+    },
+    {
+      "id": "fix",
+      "title": "Count once, share it for ten seconds",
+      "experiments": [
+        {
+          "title": "Prepare the correct answers",
+          "problem": "In a test with a million answers, one student alone waited 101 ms.",
+          "idea": "An index that holds only the correct answers.",
+          "whyItSeemedReasonable": "The ranking never looks at the wrong ones.",
+          "whatFailed": "It is fast for one student, but a crowd still asks for the same work many times.",
+          "whatWeLearned": "2.6 ms for one student. A good answer to a small question."
+        },
+        {
+          "title": "Share the result",
+          "problem": "Twenty students at once waited 1,457 ms.",
+          "idea": "Keep one result for ten seconds and give it to everyone.",
+          "whyItSeemedReasonable": "Nobody’s life changes because a ranking is ten seconds old.",
+          "whatFailed": "The result lives in the memory of one server, so a second server would keep its own.",
+          "whatWeLearned": "7 ms, and from 11.7 to 2,447.9 rankings a second. First decide how old an answer may be."
+        }
+      ],
+      "primaryImage": "/projects/smartq/12-Student-Quiz-Result.webp",
+      "imageAlt": "The result"
+    },
+    {
+      "id": "open",
       "title": "What is still open",
       "paragraphs": [
-        "The question cache lives in the memory of one server. That is fine at this size. Running several servers would mean moving it to Redis first."
-      ],
-      "primaryImage": "/projects/smartq/21-Admin-Dashboard-Dark.webp",
-      "imageAlt": "The dashboard in dark mode"
+        "More than one server means moving that shared result to Redis first. And these numbers come from my own computer with invented students. The improved version is not online yet."
+      ]
     }
-  ],
-  "gallery": {
-    "eyebrow": "",
-    "title": "More screens",
-    "description": "",
-    "items": [
-      {
-        "src": "/projects/smartq/06-Student-Home.webp",
-        "alt": "The student home",
-        "caption": "The student home"
-      },
-      {
-        "src": "/projects/smartq/11-Student-Answer.webp",
-        "alt": "After an answer",
-        "caption": "After an answer"
-      },
-      {
-        "src": "/projects/smartq/12-Student-Quiz-Result.webp",
-        "alt": "The result",
-        "caption": "The result"
-      },
-      {
-        "src": "/projects/smartq/17-Admin-Categories-Manage.webp",
-        "alt": "Categories",
-        "caption": "Categories"
-      },
-      {
-        "src": "/projects/smartq/18-Admin-Playlists-Manage.webp",
-        "alt": "Playlists",
-        "caption": "Playlists"
-      },
-      {
-        "src": "/projects/smartq/20-Admin-Settings-Themes.webp",
-        "alt": "Theme settings",
-        "caption": "Theme settings"
-      }
-    ]
-  },
-  "cta": {
-    "eyebrow": "",
-    "title": "",
-    "label": "Explore more projects",
-    "href": "/projects"
-  }
+  ]
 }

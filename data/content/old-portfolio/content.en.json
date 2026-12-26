@@ -1,0 +1,118 @@
+{
+  "project": {
+    "subtitle": "Three versions of this site came before the one you are reading. One of them had a robot living in it.",
+    "metaDescription": "The three portfolios before this one: a dark page, a 3D robot, a black and lime site, and fourteen commits about a loader.",
+    "role": [
+      "Design and development"
+    ],
+    "coreStack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Three.js",
+      "GSAP",
+      "Framer Motion",
+      "Lenis"
+    ],
+    "language": "en",
+    "direction": "ltr"
+  },
+  "sections": [
+    {
+      "id": "first",
+      "title": "February: one dark page",
+      "paragraphs": [
+        "The first version was a single page. Black, a little orange, my name in big letters and a dark red shape. The commit says “portfolio is ready”.",
+        "It was ready for four months. That is a long time for a first version."
+      ],
+      "primaryImage": "/projects/old-portfolio/01-first-home.webp",
+      "imageAlt": "The first version, February 2026"
+    },
+    {
+      "id": "robot",
+      "title": "Then a robot moved in",
+      "paragraphs": [
+        "On 28 June I redesigned everything at once: new colours, new pages, light and dark, and a 3D robot on a round stage. Twelve minutes later there is another commit. It says “centering a div XD”.",
+        "I did not model the robot. It is “Robot Playground” by Hadrien59 on Sketchfab, shared under CC BY 4.0. My job was to make it live in a web page, and it was not a quiet guest."
+      ],
+      "primaryImage": "/projects/old-portfolio/03-robot-home.webp",
+      "imageAlt": "The robot version, July 2026. Robot by Hadrien59, CC BY 4.0"
+    },
+    {
+      "id": "stand",
+      "title": "Where does a robot stand?",
+      "paragraphs": [
+        "17 July has 59 commits, and seven of them are about where to put it. On some screens it stood on the text. On others the edge cut a piece off it."
+      ],
+      "evidence": [
+        "04:17: make the robot smaller on narrow screens.",
+        "04:19: undo that.",
+        "04:22: make the robot smaller on narrow screens."
+      ],
+      "primaryImage": "/projects/old-portfolio/04-robot-dark.webp",
+      "imageAlt": "The same robot at night"
+    },
+    {
+      "id": "loader",
+      "title": "The door that waited for the robot",
+      "paragraphs": [],
+      "experiments": [
+        {
+          "title": "Open at once",
+          "problem": "The file was heavy: 8.7 MB, then 1.9 MB after compression. The visitor looked at a loading bar until it arrived.",
+          "idea": "Open the page at once and let the robot come later.",
+          "whyItSeemedReasonable": "People come to read, not to watch a bar.",
+          "whatFailed": "The robot arrived after the page did. Four minutes later I put the wait back, and the commit admits it costs the speed score.",
+          "whatWeLearned": "A late guest is louder than a slow door."
+        },
+        {
+          "title": "Tell the truth in the bar",
+          "problem": "The bar moved by random steps and then sat at 99%.",
+          "idea": "Tie it to the real download.",
+          "whyItSeemedReasonable": "If someone has to wait, at least the number should be honest.",
+          "whatFailed": "It was honest and still slow. An honest bar is still a bar.",
+          "whatWeLearned": "I was improving the wait. I should have asked why there was a wait."
+        }
+      ],
+      "primaryImage": "/projects/old-portfolio/05-robot-loader.webp",
+      "imageAlt": "“Initializing core”: the robot is on its way"
+    },
+    {
+      "id": "turn",
+      "title": "On a phone, the bar was loading nothing.",
+      "paragraphs": [
+        "Phones never got the robot, because it was too heavy for them. They still got the loader, counting up by random steps to a page that was already there."
+      ],
+      "turn": true
+    },
+    {
+      "id": "lime",
+      "title": "September: the robot goes home",
+      "paragraphs": [
+        "On 5 September I removed it, with two of its three files. The site became black and lime, with one drawing instead of a stage. The next evening has eight commits in 23 minutes, all about one logo inside the loader. So the robot left, and the loader stayed.",
+        "Between the first version and the last lime one, the first text went from 3.76 to 2.08 seconds on a slow phone, and accessibility from 85 to 100."
+      ],
+      "primaryImage": "/projects/old-portfolio/08-lime-home.webp",
+      "imageAlt": "The black and lime version, September 2026"
+    },
+    {
+      "id": "kept",
+      "title": "What moved into the new house",
+      "paragraphs": [
+        "The lime, the black, the drawing with the hand on the mouth, and every project. What stayed behind is the wall of skills. A list of tools says what I have opened, not how I think.",
+        "So this site tells the stories instead. You can judge the thinking yourself."
+      ],
+      "primaryImage": "/projects/old-portfolio/09-lime-skills.webp",
+      "imageAlt": "The wall of skills"
+    },
+    {
+      "id": "open",
+      "title": "And the loader?",
+      "paragraphs": [
+        "While I was finishing this version, I added a loader again, for the sound. It was gone the same night. Fourteen old commits mention a loader, and I still needed one more lesson.",
+        "The numbers here are of the home pages, rebuilt from the old commits. The robot itself is not in them, because the test is a phone, and phones never met it."
+      ]
+    }
+  ]
+}

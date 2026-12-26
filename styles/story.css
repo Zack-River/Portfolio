@@ -100,8 +100,6 @@
 .mg .counts dt { font-weight: 700; line-height: 1.35; }
 .mg .numbers .note { margin-top: 18px; max-width: 48em; }
 .mg .numbers > dl:first-child { margin-top: 0; }
-.mg .record h2:not(:first-child) { margin-top: 48px; }
-.mg .record > .btn { margin-top: 28px; }
 
 /* What the visitor gains */
 .mg .gain { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 72px); align-items: center; }

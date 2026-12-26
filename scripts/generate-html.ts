@@ -46,10 +46,10 @@ function pagesIn(lang: Lang): Page[] {
     pages.push({ path: `/story/${s.id}`, lang, code: 'StoryStop', image: project.cover, article: true, title: `${t(s.place)} | ${t(project.title)} | Zack River`, description: t(s.what) });
   }
   for (const x of PROJECTS) {
-    const study = x.study && JSON.parse(fs.readFileSync(path.join(ROOT, `data/content/${x.id}/content.${lang}.json`), 'utf-8')).project;
+    const study = JSON.parse(fs.readFileSync(path.join(ROOT, `data/content/${x.id}/content.${lang}.json`), 'utf-8')).project;
     pages.push({
       path: `/projects/${x.id}`, lang, code: 'ProjectPage', image: x.cover, article: true,
-      title: `${study ? study.title : t(x.title)} | Zack River`, description: study ? study.metaDescription : t(x.summary),
+      title: `${t(x.title)} | Zack River`, description: study.metaDescription,
     });
   }
   return pages;
@@ -70,7 +70,7 @@ function scriptsOf(page: Page) {
   const code = manifest[`pages/${page.code}.tsx`] ? `pages/${page.code}.tsx` : Object.keys(manifest).find((key) => key.startsWith(`_${page.code}-`))!;
   const study = `data/content/${page.path.split('/').pop()}/content.${page.lang}.json`;
   ['index.html', code].forEach(add);
-  if (page.code === 'ProjectPage' && manifest[study]) add(study);
+  if (manifest[study]) add(study);
   if (page.lang === 'ar') {
     add('components/ArabicLayout.tsx');
     if ([...found].some((key) => key.startsWith('_StoryWords-'))) add('components/story/ArabicWords.tsx');

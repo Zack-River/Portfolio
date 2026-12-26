@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLanguage } from '../lib/i18n';
 import { loadStudy, VISUALS, type Locale, type Section, type Study } from '../data/caseStudy';
-import type { Project, Shot } from '../data/projects';
+import type { Project, Shot, TestCase } from '../data/projects';
+import { briefOf, type Brief } from '../data/story';
 import { Bubble, FocusLines } from '../components/art';
-import Record from '../components/story/Record';
+import { Numbers, UseCases, UserStory } from '../components/story/Record';
+import StoryWords from '../components/story/StoryWords';
 import { Sheet, useLightbox, Zoom } from '../components/Lightbox';
 import { usePage } from '../components/Layout';
 import { nextOf, ProjectLinks } from './ProjectPage';
@@ -16,7 +18,7 @@ const Flow: React.FC<{ flow: string | string[] }> = ({ flow }) => {
   const lines = list(flow);
   const cut = (l: string) => l.split(/\s*[→←]\s*/);
   if (lines.length === 1) {
-    return <ol className="steps" dir="ltr">{cut(lines[0]).map((s) => <li key={s}>{s}</li>)}</ol>;
+    return <ol className="steps" dir={/[\u0600-\u06ff]/.test(lines[0]) ? undefined : 'ltr'}>{cut(lines[0]).map((s) => <li key={s}>{s}</li>)}</ol>;
   }
   return (
     <dl className="specs small">
@@ -40,44 +42,97 @@ function useCurrent(ids: string[]) {
   return now;
 }
 
+/** How many results go to the top of the page. Facts fill the rest of the four places. */
+const gainsOnTop = (stop: Brief) => Math.min(stop.results?.length ?? 0, stop.facts ? 2 : 3);
+
+/** The few numbers worth reading first. The method and the rest are further down. */
+const Glance: React.FC<{ stop: Brief }> = ({ stop }) => {
+  const { t } = useLanguage();
+  const gains = (stop.results ?? []).slice(0, gainsOnTop(stop));
+  const facts = (stop.facts ?? []).slice(0, 4 - gains.length);
+  return (
+    <section>
+      <dl className="glance">
+        {gains.map((r) => <div key={r.label}><dt>{t(r.label)}</dt><dd><b dir="ltr">{r.after}</b> <span>{t('Before')} <bdi dir="ltr">{r.before}</bdi></span></dd></div>)}
+        {facts.map(([n, what]) => <div key={what}><dt>{t(what)}</dt><dd><b dir="auto">{t(n)}</b></dd></div>)}
+      </dl>
+      <p className="glance-note">{stop.waiting && <>{t('Measured on my improved copy, which is not on the live site yet.')} </>}<a href="#numbers">{t(stop.results ? 'How I measured' : 'Behind the numbers')}</a></p>
+    </section>
+  );
+};
+
+const Tests: React.FC<{ tests: TestCase[] }> = ({ tests }) => {
+  const { t } = useLanguage();
+  return (
+    <section>
+      <h2>{t('{n} of the test cases', { n: tests.length })}</h2>
+      <div className="trials">
+        {tests.map((c) => (
+          <details key={c.id} className="trial">
+            <summary><span>{c.id}</span> {t(c.title)}</summary>
+            <p>{t(c.text)}</p>
+            <ol>{c.steps.map((x) => <li key={x}>{t(x)}</li>)}</ol>
+            <p><b>{t('Expected:')}</b> {t(c.expected)}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+};
+
 const Reader: React.FC<{ study: Study; project: Project; locale: Locale }> = ({ study, project, locale }) => {
   const { project: info, sections, gallery } = study;
   const { t, list: joined } = useLanguage();
-  const ar = locale === 'ar';
   const art = VISUALS[project.id];
-  usePage(`${info.title} | Zack River`, info.metaDescription);
+  const stop = briefOf(project.id);
+  const name = t(project.title);
+  usePage(`${name} | Zack River`, info.metaDescription);
 
+  const hero: Shot = { src: project.image, caption: `${name}${t(', ')}${locale === 'en' ? project.kind.toLowerCase() : t(project.kind)}` };
   const picture = (s: Section): Shot | undefined => {
-    const src = art?.sections[s.id] ?? (s.primaryImage?.startsWith('/') ? s.primaryImage : undefined);
-    return src ? { src, caption: s.imageSubtitle ?? s.imageAlt ?? heading(s) } : undefined;
+    const src = art?.sections[s.id] ?? s.primaryImage;
+    return src && src !== hero.src ? { src, caption: s.imageSubtitle ?? s.imageAlt ?? heading(s) } : undefined;
   };
-  const extra: Shot[] = gallery.items.flatMap((item, i) => {
-    const src = typeof item === 'string' ? art?.gallery[i] : item.src;
-    const caption = typeof item === 'string' ? item : item.caption ?? item.alt;
-    return src ? [{ src, caption }] : [];
-  });
+  // Abjad has no screens of its own list, so its case study names the pictures
+  const screens: Shot[] = project.screens.length
+    ? project.screens.map((x) => ({ ...x, caption: t(x.caption) }))
+    : (gallery?.items ?? []).map((caption, i) => ({ src: art.gallery[i], caption }));
   const inline = sections.map(picture).filter((x): x is Shot => !!x);
-  const shots = [{ src: info.heroImage, caption: info.heroImageAlt }, ...inline, ...extra];
+  const shots = [hero, ...inline, ...screens].filter((x, i, all) => all.findIndex((y) => y.src === x.src) === i);
   const { open, viewer } = useLightbox(shots);
+  const show = (src: string) => open(shots.findIndex((x) => x.src === src));
   const now = useCurrent(sections.map((s) => `c-${s.id}`));
   const next = nextOf(project);
-  const role = info.role.length ? info.role.join(ar ? '، ' : ', ') : project.role && t(project.role);
+  const more = stop.facts?.slice(4 - gainsOnTop(stop));
+  const role = info.role.length ? joined(info.role) : project.role && t(project.role);
 
   return (
-    <article className="study" lang={locale} dir={info.direction}>
+    <article className="study">
       <header className="head">
         <Link to="/projects" className="back">{t('All work')}</Link>
-        <h1>{info.title}</h1>
+        <h1>{name}</h1>
         <p className="lead">{info.subtitle}</p>
-        <ProjectLinks project={project} />
+        <ProjectLinks project={project}>
+          {project.group !== 'past' && <Link to={`/story/${project.id}`} className="btn big ghost">{t('Play this chapter')}</Link>}
+        </ProjectLinks>
       </header>
 
       <div className="page project">
-        <Zoom shot={shots[0]} onOpen={() => open(0)} eager caption={false} />
+        <Glance stop={stop} />
+        <Zoom shot={hero} onOpen={() => open(0)} eager caption={false} />
         <dl className="specs">
+          <div><dt>{t('What it is')}</dt><dd>{t(stop.what)}</dd></div>
           {role && <div><dt>{t('My part')}</dt><dd>{role}</dd></div>}
-          <div><dt>{t('Built with')}</dt><dd>{joined(list(info.coreStack))}</dd></div>
+          <div><dt>{t('Built with')}</dt><dd>{joined(info.coreStack)}</dd></div>
+          <div><dt>{t('Highlights')}</dt><dd><ul>{project.built.map((x) => <li key={x}>{t(x)}</li>)}</ul></dd></div>
+          {project.credit && <div><dt>{t('The 3D robot')}</dt><dd><a href={project.credit.href} dir="ltr">{project.credit.name}</a> · <a href={project.credit.terms} dir="ltr">{project.credit.licence}</a> · {t('Compressed for the web')}</dd></div>}
         </dl>
+
+        <section>
+          <h2>{t('Who it is for')}</h2>
+          <UserStory stop={stop} />
+          <UseCases stop={stop} />
+        </section>
 
         <div className="reader">
           <nav className="contents" aria-label={t('In this case')}>
@@ -92,8 +147,8 @@ const Reader: React.FC<{ study: Study; project: Project; locale: Locale }> = ({ 
           <div className="chapters">
             {sections.map((s) => {
               const shot = picture(s);
-              const image = shot && <Zoom shot={shot} onOpen={() => open(1 + inline.findIndex((x) => x.src === shot.src))} caption={shot.caption !== heading(s)} />;
-              if (s.id === art?.turn) {
+              const image = shot && <Zoom shot={shot} onOpen={() => show(shot.src)} caption={shot.caption !== heading(s)} />;
+              if (s.turn || s.id === art?.turn) {
                 return (
                   <section key={s.id} id={`c-${s.id}`} className="turning">
                     <div className="burst">
@@ -132,14 +187,23 @@ const Reader: React.FC<{ study: Study; project: Project; locale: Locale }> = ({ 
           </div>
         </div>
 
-        <Record id={project.id} />
+        <section id="numbers">
+          <h2>{t(stop.results ? 'What changed, in numbers' : 'Behind the numbers')}</h2>
+          <Numbers stop={{ ...stop, facts: more?.length ? more : undefined }} />
+        </section>
 
-        {extra.length > 0 && (
-          <section>
-            <h2>{gallery.title}</h2>
-            <Sheet shots={extra} onOpen={(i) => open(1 + inline.length + i)} />
-          </section>
-        )}
+        <aside className="keep">
+          <p>{t('The idea to keep')}</p>
+          <h2>{t(stop.note.title)}</h2>
+          <p>{t(stop.note.text)}</p>
+        </aside>
+
+        {project.tests && <Tests tests={project.tests} />}
+
+        <section>
+          <h2>{t(project.tests ? 'From the report' : 'Every screen')}</h2>
+          <Sheet shots={screens} onOpen={(i) => show(screens[i].src)} />
+        </section>
       </div>
       <Link to={`/projects/${next.id}`} className="next"><span>{t('Next project')}</span><b>{t(next.title)}</b></Link>
       {viewer}
@@ -154,7 +218,7 @@ const CaseStudy: React.FC<{ project: Project; locale: Locale }> = ({ project, lo
   const study = studies.get(key);
   // Throwing the promise tells React to wait for it, in the browser and while the site is built
   if (!study) throw loadStudy(project.id, locale).then((s) => { studies.set(key, s); }, () => new Promise(() => {}));
-  return <Reader study={study} project={project} locale={locale} />;
+  return <StoryWords><Reader study={study} project={project} locale={locale} /></StoryWords>;
 };
 
 export default CaseStudy;

@@ -1,0 +1,88 @@
+{
+  "project": {
+    "subtitle": "Forty books, two languages, one author. Google thought he was two people.",
+    "metaDescription": "The site of an author of 40 books: 25 pictures nobody could hear, one doctor with two identities, and a label that said null.",
+    "role": [
+      "Pages, structured data and fixes"
+    ],
+    "coreStack": [
+      "WordPress",
+      "Elementor",
+      "PHP",
+      "JavaScript",
+      "JSON-LD"
+    ],
+    "language": "en",
+    "direction": "ltr"
+  },
+  "sections": [
+    {
+      "id": "idea",
+      "title": "Forty books is a good problem",
+      "paragraphs": [
+        "Most sites struggle to look like they have enough. Dr. Mostafa Nawareg has the opposite problem: forty books, training packages, conferences and consulting. If you show everything at once, you show nothing.",
+        "So each visitor gets a path: a reader goes to a book, a company goes to a package, and both end at the same place, a consultation."
+      ],
+      "primaryImage": "/projects/mostafa-nawareg/14-Books-and-Packs-Hero.webp",
+      "imageAlt": "Books and packages"
+    },
+    {
+      "id": "book",
+      "title": "A book page has to do the seller’s job",
+      "paragraphs": [
+        "In a shop, someone tells you who the book is for. Here the page does it: what is inside, what you gain, when you need it, what makes it different, and the questions people always ask."
+      ],
+      "primaryImage": "/projects/mostafa-nawareg/08-Book-What-You-Gain.webp",
+      "imageAlt": "What the reader gains"
+    },
+    {
+      "id": "blind",
+      "title": "The visitors who cannot see it",
+      "paragraphs": [
+        "Two important visitors never see the design: a person using a screen reader, and Google. Both only get the words behind the page.",
+        "On the conferences page, 25 pictures had no words at all. To those two visitors, that page was 25 silences."
+      ],
+      "primaryImage": "/projects/mostafa-nawareg/04-Home-Clients.webp",
+      "imageAlt": "Pictures that needed words"
+    },
+    {
+      "id": "turn",
+      "title": "One doctor, two identities.",
+      "paragraphs": [
+        "Every page tells Google who the author is, with a kind of ID card. On the English pages the system quietly added “/en/” to that card, so the English author and the Arabic author became two different people, sharing forty books."
+      ],
+      "turn": true
+    },
+    {
+      "id": "fix",
+      "title": "Three days of small repairs",
+      "experiments": [
+        {
+          "title": "One identity",
+          "problem": "The ID was built from the address of the page, and the address changes with the language.",
+          "idea": "Write the ID once, by hand, the same for every language.",
+          "whyItSeemedReasonable": "A person does not change when you translate the page.",
+          "whatFailed": "Building it automatically had looked cleaner, and that is exactly how it broke.",
+          "whatWeLearned": "Then I checked three live English pages with a small script: zero wrong cards left."
+        },
+        {
+          "title": "The label that said null",
+          "problem": "Google reported that a page described itself with one word: null.",
+          "idea": "Find every label by script, instead of clicking through pages.",
+          "whyItSeemedReasonable": "With this many pages, my patience would have run out before the errors did.",
+          "whatFailed": "While fixing the gallery I dropped the address of a few video thumbnails, and had to go back for them.",
+          "whatWeLearned": "Fix, then check the neighbours. My own history has “fix remaining errors” right after “fix errors”."
+        }
+      ],
+      "primaryImage": "/projects/mostafa-nawareg/06-Book-Numbers-and-rates.webp",
+      "imageAlt": "A book, in numbers"
+    },
+    {
+      "id": "open",
+      "title": "What is still open",
+      "paragraphs": [
+        "Speed on a phone is the next thing I would improve. It is the client’s own live site, so for this page I only looked, and changed nothing."
+      ]
+    }
+  ]
+}

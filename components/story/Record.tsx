@@ -1,9 +1,8 @@
 import React from 'react';
-import { STOPS, type Stop } from '../../data/story';
-import { Link, useLanguage } from '../../lib/i18n';
-import StoryWords from './StoryWords';
+import type { Brief } from '../../data/story';
+import { useLanguage } from '../../lib/i18n';
 
-export const Numbers: React.FC<{ stop: Stop }> = ({ stop }) => {
+export const Numbers: React.FC<{ stop: Brief }> = ({ stop }) => {
   const { t } = useLanguage();
   return (
     <div className="numbers">
@@ -28,7 +27,7 @@ export const Numbers: React.FC<{ stop: Stop }> = ({ stop }) => {
   );
 };
 
-export const UseCases: React.FC<{ stop: Stop }> = ({ stop }) => {
+export const UseCases: React.FC<{ stop: Brief }> = ({ stop }) => {
   const { t } = useLanguage();
   return (
     <ul className="uses">
@@ -39,28 +38,7 @@ export const UseCases: React.FC<{ stop: Stop }> = ({ stop }) => {
   );
 };
 
-export const UserStory: React.FC<{ stop: Stop }> = ({ stop: { story } }) => {
+export const UserStory: React.FC<{ stop: Brief }> = ({ stop: { story } }) => {
   const { t } = useLanguage();
   return <p className="wish">{t('As')} <b>{t(story.as)}</b>{t(', I want')} <b>{t(story.want)}</b>{t(', so that')} <b>{t(story.so)}</b>{t('.')}</p>;
 };
-
-const Body: React.FC<{ stop: Stop }> = ({ stop }) => {
-  const { t } = useLanguage();
-  return (
-    <section className="record">
-      <h2>{t('Who it is for')}</h2>
-      <UserStory stop={stop} />
-      <UseCases stop={stop} />
-      <h2>{t(stop.results ? 'What changed, in numbers' : 'In numbers')}</h2>
-      <Numbers stop={stop} />
-      <Link to={`/story/${stop.id}`} className="btn big">{t('Play this chapter')}</Link>
-    </section>
-  );
-};
-
-/** The user story, use cases and measurements of one project, for its project page. */
-const Record: React.FC<{ id: string }> = ({ id }) => {
-  const stop = STOPS.find((s) => s.id === id);
-  return stop ? <StoryWords><Body stop={stop} /></StoryWords> : null;
-};
-export default Record;

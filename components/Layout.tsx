@@ -1,22 +1,47 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link as PlainLink, Outlet, useLocation } from 'react-router-dom';
 import { PROFILE, SITE } from '../data/profile';
 import { Link, NavLink, useLanguage } from '../lib/i18n';
 import { barePath, pathIn } from '../lib/translate';
 import { drawOnView, firstPage, useScrollProgress } from '../lib/motion';
-import { play, setSound, useSound } from '../lib/sound';
+import { play, setSound, useSound, warmUp } from '../lib/sound';
 import { FocusLines } from './art';
+
+/**
+ * A bubble that points at the sound switch, once the page is drawn. It asks nothing and leaves by itself.
+ * Once in a visit, and never again for someone who has used the switch.
+ */
+function useSoundHint(on: boolean) {
+  const { pathname } = useLocation();
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    if (on) { setShown(false); try { localStorage.setItem('sound-found', '1'); } catch { /* not remembered */ } return; }
+    try { if (localStorage.getItem('sound-found') || sessionStorage.getItem('sound-told')) return; } catch { return; }
+    let leave = 0;
+    const come = window.setTimeout(() => {
+      // The switch is out of sight: try again on the next page
+      if (window.scrollY > 40) return;
+      setShown(true);
+      sessionStorage.setItem('sound-told', '1');
+      leave = window.setTimeout(() => setShown(false), 9000);
+    }, 2400);
+    return () => { clearTimeout(come); clearTimeout(leave); setShown(false); };
+  }, [on, pathname]);
+  return shown;
+}
 
 const SoundSwitch: React.FC = () => {
   const { t } = useLanguage();
   const on = useSound();
+  const hint = useSoundHint(on);
   return (
-    <button type="button" className="sound" aria-pressed={on} onClick={() => setSound(!on)}>
+    <button type="button" className={`sound ${hint ? 'calling' : ''}`} aria-pressed={on} onPointerEnter={warmUp} onFocus={warmUp} onClick={() => setSound(!on)}>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path className="cone" d="M2 9h5l6-5v16l-6-5H2z" />
         <path d={on ? 'M16.5 8.5q3 3.5 0 7M19.5 5.5q5.5 6.5 0 13' : 'M16.5 9l6 6M22.5 9l-6 6'} />
       </svg>
-      <span>{t(on ? 'Sound on' : 'Sound off')}</span>
+      <span>{t(on ? 'Sound on' : 'Turn sound on')}</span>
+      {hint && <em className="psst" aria-hidden="true">{t('Psst. This site has sound. Want to hear it?')}</em>}
     </button>
   );
 };

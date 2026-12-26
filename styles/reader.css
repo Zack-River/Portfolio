@@ -10,6 +10,11 @@
 .mg .sound svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; }
 .mg .sound .cone { fill: currentColor; stroke: none; }
 .mg .sound:hover { background: var(--spot); }
+.mg .sound { position: relative; }
+.mg .sound.calling { background: var(--spot); }
+.mg .psst { --gap: 20px; position: absolute; top: calc(100% + var(--gap)); inset-inline-end: -3px; width: 232px; padding: 14px 18px; background: var(--paper); color: var(--ink); border: 4px solid var(--ink); border-radius: 26px / 24px; font: 600 18px/1.35 var(--voice); text-align: center; }
+.mg .psst::before, .mg .psst::after { content: ''; position: absolute; bottom: 100%; inset-inline-end: 24px; border: solid transparent; border-width: 0 11px var(--gap); border-bottom-color: var(--ink); pointer-events: none; }
+.mg .psst::after { inset-inline-end: 29px; border-width: 0 6px calc(var(--gap) - 9px); border-bottom-color: var(--paper); margin-bottom: -4px; }
 .mg .sound[aria-pressed='true'] { background: var(--ink); color: var(--spot); }
 .mg .head.tall { min-height: 70svh; align-content: center; }
 .mg .head .btn.big:not(.ghost):hover { background: var(--paper); }
@@ -46,6 +51,7 @@
 .mg .chapters section > * + * { margin-top: 18px; }
 .mg .chapters section > h2 + * { margin-top: 0; }
 .mg .chapters .zoom { margin-top: 28px !important; }
+.mg .chapters .zoom .shot { width: auto; max-width: 100%; max-height: 640px; }
 .mg .steps { display: flex; flex-wrap: wrap; gap: 8px 22px; counter-reset: s; }
 .mg .steps li { position: relative; border: 4px solid var(--ink); padding: 8px 14px; font-weight: 600; background: var(--paper); }
 .mg .steps li + li::before { content: ''; position: absolute; inset-inline-start: -26px; top: calc(50% - 2px); width: 22px; height: 4px; background: var(--ink); }
@@ -136,6 +142,8 @@
   .mg .offers, .mg .pair, .mg .specs.small > div { grid-template-columns: minmax(0, 1fr); }
   .mg .do.offers > li { display: flex; padding: 18px 20px 24px; }
   .mg .offers svg { width: 150px; margin-bottom: 12px; align-self: flex-start; }
+  .mg .contact-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .mg .contact-sheet span { padding-inline: 8px; font-size: 15px; line-height: 1.35; }
   .mg .steps { flex-direction: column; gap: 14px; }
   .mg .steps li + li::before { inset-inline-start: 20px; top: -18px; width: 4px; height: 14px; }
 }
@@ -151,5 +159,8 @@
 /* On phones the sound switch is its icon only. The words stay for screen readers. */
 @media (max-width: 600px) {
   .mg .sound span { position: absolute; width: 1px; height: 1px; min-width: 0; overflow: hidden; clip-path: inset(50%); }
-  .mg .sound { position: relative; }
+  /* The bubble hangs below the menu. Its line runs down the page edge, so every link stays free and readable. */
+  .mg .psst { --gap: 62px; width: 158px; padding: 10px 12px; font-size: 16px; }
+  .mg .psst::before { bottom: calc(100% - 24px); inset-inline-end: -14px; width: 10px; height: calc(var(--gap) + 46px); border: 4px solid var(--ink); border-inline-start: 0; }
+  .mg .psst::after { display: none; }
 }

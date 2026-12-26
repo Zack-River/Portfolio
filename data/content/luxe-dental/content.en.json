@@ -1,0 +1,87 @@
+{
+  "project": {
+    "subtitle": "People are not afraid of the dentist’s website. They are afraid of the dentist. The site can still help.",
+    "metaDescription": "A dental clinic site in Arabic and English that borrows the calm of a good hotel, and the colour my own eyes approved too quickly.",
+    "role": [
+      "Design and development"
+    ],
+    "coreStack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Framer Motion",
+      "i18next"
+    ],
+    "language": "en",
+    "direction": "ltr"
+  },
+  "sections": [
+    {
+      "id": "idea",
+      "title": "Nobody wants a filling",
+      "paragraphs": [
+        "They want it to stop hurting, and they want to trust the person holding the drill. Many people put the visit off for years because of that fear. So I did not start from treatments. I started from the waiting room.",
+        "The model was not other clinics. It was a good hotel: warm colours, space, and nobody rushing you."
+      ],
+      "primaryImage": "/projects/luxe-dental/04-Home-Experience.webp",
+      "imageAlt": "The experience before the treatment"
+    },
+    {
+      "id": "clear",
+      "title": "Then answer the real questions",
+      "paragraphs": [
+        "What will you do to me? How much is it? Who will do it? Treatments have filters, prices are on the page, the team has names and faces, and booking is never far away. Clear answers calm people more than soft music."
+      ],
+      "primaryImage": "/projects/luxe-dental/10-Services-Filters.webp",
+      "imageAlt": "Treatments you can filter"
+    },
+    {
+      "id": "two",
+      "title": "Arabic is not the mirror of English",
+      "paragraphs": [
+        "Every page exists in both languages, in light and in dark. Turning the layout around is the easy part. A line that fits in English breaks in Arabic, an arrow points the wrong way, and suddenly you have four versions of every screen to look at."
+      ],
+      "primaryImage": "/projects/luxe-dental/02-Home-Hero-Dark.webp",
+      "imageAlt": "The same page in the dark"
+    },
+    {
+      "id": "turn",
+      "title": "The colour looked elegant. It was also hard to read.",
+      "paragraphs": [
+        "White text on a soft tone, on the button that books the visit. My eyes said fine. The measurement said too pale: small text needs a contrast of at least 4.5 to 1."
+      ],
+      "turn": true
+    },
+    {
+      "id": "rounds",
+      "title": "Fixing it without losing the calm",
+      "experiments": [
+        {
+          "title": "A darker step of the same colour",
+          "problem": "A patient with tired eyes could miss the booking button.",
+          "idea": "Use the darker step of the same family for text and buttons.",
+          "whyItSeemedReasonable": "The mood lives in the family of the colour, not in one exact shade.",
+          "whatFailed": "Only my trust in my own eyes. They had already said yes.",
+          "whatWeLearned": "Readable is a number. Accessibility went from 95 to 100, and the page still feels like a hotel."
+        },
+        {
+          "title": "Lighter first picture",
+          "problem": "A phone was receiving a picture meant for a large screen, plus a lot of movement code.",
+          "idea": "Send phones their own smaller picture, and less movement.",
+          "whyItSeemedReasonable": "Calm does not need that many kilobytes.",
+          "whatFailed": "The first text now appears 0.37 seconds later than before, although the whole page is ready sooner.",
+          "whatWeLearned": "Speed went from 69 to 87. One number got worse, and it stays in the table."
+        }
+      ],
+      "primaryImage": "/projects/luxe-dental/03-Home-About.webp",
+      "imageAlt": "The clinic"
+    },
+    {
+      "id": "open",
+      "title": "What is still open",
+      "paragraphs": [
+        "Those 0.37 seconds. I know where they are, and I would fix them next."
+      ]
+    }
+  ]
+}

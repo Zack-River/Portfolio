@@ -44,9 +44,9 @@ Six websites. What does a page have to carry before someone can read it?
 
 ### 2. Dr. Sara Ragab
 
-**User story.** As a teacher with a few free minutes, I want to see what the guide gives me, so that I can decide before the bell.
+**User story.** As a student with a few free minutes, I want to see what the guide gives me, so that I can decide before the bell.
 
-**What.** A landing page for an AI guide for educators, from the design to its own domain.
+**What.** A landing page for a guide to AI tools for Saudi students, from the design to its own domain.
 
 **Why.** One image weighed about 1 MB, more than everything else on the page together. A tracking script also asked for attention before the page was ready.
 
@@ -60,7 +60,7 @@ Six websites. What does a page have to carry before someone can read it?
 
 | Who | Does | Gets |
 |---|---|---|
-| A teacher | reads what the guide covers | a clear yes or no in one visit |
+| A student | reads what the guide covers | a clear yes or no in one visit |
 | An interested reader | presses the WhatsApp button | a conversation instead of a form |
 | The author | shares her own domain | one address that belongs to her |
 
@@ -472,7 +472,7 @@ Three systems. What happens when something goes wrong?
 
 **User story.** As a viewer with only a remote, I want every button to do what it says, so that I can watch without thinking about the app.
 
-**What.** Quality assurance for a streaming app: the TV app on two systems, then the web app and its API, up to a signed release decision.
+**What.** Quality assurance for a streaming app: the TV app on three systems, then the web app and its API, up to a signed release decision.
 
 **Why.** A television has no mouse and no keyboard. A lost focus means the viewer is stuck, and a small hole in an API is open to everyone.
 

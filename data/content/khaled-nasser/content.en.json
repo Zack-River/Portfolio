@@ -1,0 +1,87 @@
+{
+  "project": {
+    "subtitle": "A consultant who teaches companies to depend on systems, not people. His site had to prove it.",
+    "metaDescription": "A consultant’s site about systems, built without a framework, and the hidden job it gave every visitor’s browser.",
+    "role": [
+      "Design and development"
+    ],
+    "coreStack": [
+      "HTML",
+      "JavaScript",
+      "Tailwind CSS",
+      "Three.js"
+    ],
+    "language": "en",
+    "direction": "ltr"
+  },
+  "sections": [
+    {
+      "id": "idea",
+      "title": "“From people to systems”",
+      "paragraphs": [
+        "That is what Khaled Nasser tells companies: if everything stops when one person is on holiday, you do not have a company, you have a person. The site could not just say it. It had to feel organised.",
+        "So it began as one long page and became seven: home, about, method, services, cases, insights and booking. Each page has one job."
+      ],
+      "primaryImage": "/projects/khaled-nasser/08-Work-Flow.webp",
+      "imageAlt": "The method, step by step"
+    },
+    {
+      "id": "plain",
+      "title": "No framework, on purpose",
+      "paragraphs": [
+        "A page that mostly shows words does not need a heavy engine. I wrote it in plain HTML and JavaScript, and the scroll movement is a few lines of my own instead of a library.",
+        "There is one toy: you can change the accent colour. Same structure, different mood, which is also his argument about systems."
+      ],
+      "primaryImage": "/projects/khaled-nasser/02-Home-Hero-Colors.webp",
+      "imageAlt": "One structure, several colours"
+    },
+    {
+      "id": "wait",
+      "title": "Light code, heavy morning",
+      "paragraphs": [
+        "No framework, few libraries. It should have been quick. Then the phone test said 70, with the first word after 4.68 seconds. Where did the time go?"
+      ]
+    },
+    {
+      "id": "turn",
+      "title": "I had sent every visitor the factory instead of the product.",
+      "paragraphs": [
+        "The styles were not built before publishing. Each browser downloaded the tool that makes them, and built the whole style system again, on every single visit. On a site about good systems."
+      ],
+      "primaryImage": "/projects/khaled-nasser/01-Home-Hero-Blue.webp",
+      "imageAlt": "What the visitor was waiting for",
+      "turn": true
+    },
+    {
+      "id": "fix",
+      "title": "Moving the work to the right place",
+      "experiments": [
+        {
+          "title": "Build it once",
+          "problem": "Every browser repeated the same work.",
+          "idea": "Build the styles one time, before publishing, into a single 40 KB file.",
+          "whyItSeemedReasonable": "The result is the same for everybody, so there is no reason to compute it for everybody.",
+          "whatFailed": "Nothing, honestly. It should have been like this from the first day.",
+          "whatWeLearned": "If a job has one answer, do it once and send the answer."
+        },
+        {
+          "title": "Words before the show",
+          "problem": "A 3D scene was being prepared while the title waited.",
+          "idea": "Show the words first and start the scene after them.",
+          "whyItSeemedReasonable": "People came for the method. The particles are for the mood.",
+          "whatFailed": "Nothing is free. The scene now runs while the page is visible, and blocks it for 238 milliseconds.",
+          "whatWeLearned": "First text went from 4.68 to 1.68 seconds. I moved the cost to where it hurts less, and I wrote down where it went."
+        }
+      ],
+      "primaryImage": "/projects/khaled-nasser/05-Results.webp",
+      "imageAlt": "His results"
+    },
+    {
+      "id": "open",
+      "title": "What is still open",
+      "paragraphs": [
+        "Those 238 milliseconds. The scene could start only when someone has stopped scrolling, or not at all on a weak phone."
+      ]
+    }
+  ]
+}

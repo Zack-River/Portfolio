@@ -1,0 +1,84 @@
+{
+  "project": {
+    "subtitle": "A shop does not stop selling when the internet does. So the till should not either.",
+    "metaDescription": "A point of sale that runs on the shop’s own computer: eleven use cases, three tables, and a receipt that never changes its story.",
+    "role": [],
+    "coreStack": [
+      ".NET 10",
+      "Avalonia UI",
+      "MVVM",
+      "SQLite",
+      "Dapper",
+      "ClosedXML"
+    ],
+    "language": "en",
+    "direction": "ltr"
+  },
+  "sections": [
+    {
+      "id": "idea",
+      "title": "The queue does not care about your cloud",
+      "paragraphs": [
+        "Picture a small shop at eight in the evening. Five people in the queue, and the connection drops. With most modern systems, that is the end of the evening.",
+        "So I started from one rule: everything the shop needs to sell lives on the shop’s own computer. No internet, no monthly subscription."
+      ],
+      "primaryImage": "/projects/pos/Dashboard-Home.webp",
+      "imageAlt": "The day at a glance"
+    },
+    {
+      "id": "eleven",
+      "title": "Two people, eleven jobs",
+      "paragraphs": [
+        "Before any screen, I drew who does what. The cashier has four jobs: find a product by its barcode, add it, apply a discount, and check out. The manager has the rest: products, invoices, the Excel file and the dashboard.",
+        "It is a small drawing, and a good filter. If a button is not one of the eleven jobs, why is it on the screen?"
+      ],
+      "primaryImage": "/projects/pos/UseCase.webp",
+      "imageAlt": "The use case diagram"
+    },
+    {
+      "id": "till",
+      "title": "The till has one fast path",
+      "paragraphs": [
+        "Scan, scan, scan, pay. The person at the till has no time to admire an interface. The barcode finds the product, the product lands in the cart, and the total follows."
+      ],
+      "flow": "Scan → Cart → Discount → Checkout → Receipt",
+      "primaryImage": "/projects/pos/Dashboard-Cash.webp",
+      "imageAlt": "The cash register"
+    },
+    {
+      "id": "price",
+      "title": "What happens to yesterday’s receipt?",
+      "paragraphs": [
+        "A product costs 20 today and 25 tomorrow. If the invoice only points at the product, then tomorrow every old receipt changes its story, and the shop’s books start lying quietly.",
+        "So each line of an invoice keeps its own copy of the name and the price, as they were at that moment. It looks like repeated data. It is really a memory."
+      ],
+      "primaryImage": "/projects/pos/Schema.webp",
+      "imageAlt": "Three tables, and the price kept on purpose"
+    },
+    {
+      "id": "turn",
+      "title": "Half a sale is worse than no sale.",
+      "paragraphs": [
+        "Imagine the power goes out exactly between “the money is in” and “the stock went down”. The drawer and the shelf now disagree, and nobody knows why."
+      ],
+      "turn": true
+    },
+    {
+      "id": "all",
+      "title": "All of it, or nothing",
+      "paragraphs": [
+        "The invoice, its lines and the stock are saved as one unit. Either all of them happened, or none of them did. There is no third state to explain to the owner at midnight.",
+        "Printing stays outside that unit on purpose. A jammed printer is annoying, but it must never cancel a sale. The receipt waits in the background and tries again."
+      ],
+      "primaryImage": "/projects/pos/Inovice.webp",
+      "imageAlt": "The printed receipt"
+    },
+    {
+      "id": "open",
+      "title": "What I have not measured",
+      "paragraphs": [
+        "No speed numbers here, because I have not measured this one, and I am not going to guess. The first thing I would time is the scan: from the beep to the price on the screen."
+      ]
+    }
+  ]
+}

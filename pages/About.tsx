@@ -25,7 +25,7 @@ const About: React.FC = () => {
             <h2>{t('The person behind the panels')}</h2>
             <p>{t('I am a software engineer in Qalyubia, and backends are where I am happiest: the data model, the rules about who may do what, and the jobs that run when nobody is looking.')}</p>
             <p>{t('I also design and build the screens. It keeps me honest, because every decision in the backend is eventually something a person has to wait for, read or press.')}</p>
-            <p>{t('I studied computer science, and I have been freelancing since 2025. Along the way I have built {n} projects you can read about here, from an Arabic calligraphy studio to a music platform.', { n: PROJECTS.length })}</p>
+            <p>{t('I studied computer science, and I have been freelancing since 2025. Along the way I have built {n} projects you can read about here, from an Arabic calligraphy studio to a music platform.', { n: PROJECTS.filter((p) => p.group !== 'past').length })}</p>
             <div className="go">
               <Link to="/cv" className="btn big">{t('Read my CV')}</Link>
               <Link to="/contact" className="btn big ghost">{t('Write to me')}</Link>

@@ -1,0 +1,87 @@
+{
+  "project": {
+    "subtitle": "Hotel software usually opens with a list of features. This page opens the door first.",
+    "metaDescription": "A product page for hotel software: why it starts with a lobby, how the phone froze for 609 ms, and the contact link that led nowhere.",
+    "role": [
+      "Design and development"
+    ],
+    "coreStack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS"
+    ],
+    "language": "en",
+    "direction": "ltr"
+  },
+  "sections": [
+    {
+      "id": "idea",
+      "title": "Sell the calm, then the software",
+      "paragraphs": [
+        "A hotel manager does not dream about reports. They dream about a front desk where nobody is shouting. So the page starts with the feeling of a well-run lobby, in navy and gold, and brings in the software after that."
+      ],
+      "primaryImage": "/projects/hotel-pro/03-Home-Features.webp",
+      "imageAlt": "The features, after the feeling"
+    },
+    {
+      "id": "order",
+      "title": "Every section answers the next question",
+      "paragraphs": [
+        "What is it? Can I see it? How does it start? Who else uses it? How much? What if it goes wrong? The page is that conversation, in that order, with the price shown by month or by year."
+      ],
+      "flow": "Idea → Preview → Three steps → Plans → Questions → Contact",
+      "primaryImage": "/projects/hotel-pro/07-Home-Plans.webp",
+      "imageAlt": "Plans, by month or by year"
+    },
+    {
+      "id": "froze",
+      "title": "A calm lobby with a stuck door",
+      "paragraphs": [
+        "Then I tested it on a simulated phone. It looked ready, but it ignored the finger for 609 milliseconds. The phone was busy reading 296 KB of code, and most of it was for sections far down the page.",
+        "The score was 58. For a page whose whole message is “everything is under control”, that is a little embarrassing."
+      ],
+      "primaryImage": "/projects/hotel-pro/04-Home-Preview.webp",
+      "imageAlt": "The product preview"
+    },
+    {
+      "id": "turn",
+      "title": "The contact link led nowhere.",
+      "paragraphs": [
+        "I found it while naming the buttons for screen readers. The page sold calm and trust, and the one link that mattered was a dead end."
+      ],
+      "turn": true
+    },
+    {
+      "id": "rounds",
+      "title": "Two rounds to fix it",
+      "experiments": [
+        {
+          "title": "Round one: split the page",
+          "problem": "The first screen waited for the last one.",
+          "idea": "Let the first screen travel alone, and fetch each later section shortly before it scrolls into view.",
+          "whyItSeemedReasonable": "Nobody opens the plans before they have seen the title.",
+          "whatFailed": "The score went from 58 to 79, but the largest text still arrived late, because it was waiting for its own entrance animation.",
+          "whatWeLearned": "A nice entrance is no use if the guest is standing outside."
+        },
+        {
+          "title": "Round two: text first",
+          "problem": "The title was there, but invisible until the animation started.",
+          "idea": "Paint the opening text at once and animate around it.",
+          "whyItSeemedReasonable": "The title is the reason people came.",
+          "whatFailed": "The largest text still needs 3.76 seconds on a slow phone.",
+          "whatWeLearned": "Score 83, and the frozen time went from 609 to 33 milliseconds. Better, not finished."
+        }
+      ],
+      "primaryImage": "/projects/hotel-pro/05-Home-How-it-works.webp",
+      "imageAlt": "How it works"
+    },
+    {
+      "id": "open",
+      "title": "What comes next",
+      "paragraphs": [
+        "The next real step is to draw the first screen on the server, so the phone receives words instead of instructions. Accessibility is done: 76 became 100, with a name on every field, and a contact link that works."
+      ]
+    }
+  ]
+}

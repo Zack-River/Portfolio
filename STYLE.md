@@ -179,7 +179,7 @@ The files are `public/art/pass-*.webp`, made by `art/ink.py`. Pencil grey is all
 
 ### Sound
 
-A few soft wooden notes from one chord. A drawing starts with a recording of a page being turned (`public/audio/page-turn.mp3`). Sound is off until the visitor turns it on in the header, and the choice is remembered.
+A few soft wooden notes from one chord. A drawing starts with a recording of a page being turned (`public/audio/page-turn.mp3`). Every fresh load starts with sound off, and nothing asks about it: a question before the page costs visitors. The switch in the header turns it on, and the cover draws itself again in time with the sound. It stays on until the page is reloaded. A small bubble points at the switch after the first drawing, stays nine seconds, and covers no link. It comes once in a visit, and never again for someone who has used the switch.
 
 | Sound | Plays on |
 |---|---|
@@ -234,13 +234,24 @@ To add a stop: an entry in `data/story.ts`, a drawing in `components/story/scene
 ## 11. Recipes
 
 ### Project page
-1. Lime opener: name, one or two sentences, live site and code buttons.
-2. Main screenshot in colour.
-3. Facts: what it is, my part, built with, highlights.
-4. Chapters, only when there is a real story: the question, what broke, the turning point, the rebuild, the result, what is still open.
-5. Captioned screens, then the next project.
+1. Lime opener: name, one sentence that starts the story, then live site, code and "Play this chapter".
+2. Up to four numbers that matter, each with its "before". Say so if the improved version is not live yet.
+3. Main screenshot in colour, then the facts: what it is, my part, built with, highlights.
+4. Who it is for: the user story and three use cases.
+5. The story in five to ten chapters. Open simple, break it, show what was tried and why it failed, one turning point as a burst, the fix, what is still open.
+6. The other numbers, how they were measured and what is still open.
+7. The one idea to keep, in a lime box.
+8. Test cases if there are any, every screen, then the next project.
 
-Add one in `data/projects.ts` and put images in `public/projects/<id>/`. For a full case study in both languages, set `study: true` and write `data/content/<id>/content.en.json` and `content.ar.json`. Without a real story, leave both out. A short honest page beats a padded one.
+Three files feed it. `data/projects.ts` holds the facts and the screens. `data/story.ts` holds the user story, use cases, numbers and the idea to keep. `data/content/<id>/content.en.json` and `content.ar.json` hold the chapters, and every project needs both. Put images in `public/projects/<id>/`.
+
+Writing the chapters:
+- English is plain and spoken. Arabic is Egyptian, written fresh from the same facts, not translated.
+- First person for my work, "we" where a teammate shared it.
+- Every event comes from a commit, a file or a report. Every number says how it was measured.
+- A failed idea always gets its reason. If my own notes were wrong, say so.
+- One or two dry jokes a page, about me or the machine, never about a client.
+- Mark the turning point with `"turn": true`, once per story.
 
 ### CV
 - One A4 page, one column, black on white. No photo, icons, skill bars or lime.

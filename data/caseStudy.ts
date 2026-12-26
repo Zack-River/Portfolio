@@ -20,22 +20,20 @@ export interface Section {
   primaryImage?: string;
   imageAlt?: string;
   imageSubtitle?: string;
+  /** The moment the question changed: drawn as a large burst. One in each story. */
+  turn?: boolean;
 }
 
 export interface Study {
   project: {
-    title: string;
     subtitle: string;
-    language: 'en' | 'ar';
-    direction: 'ltr' | 'rtl';
-    heroImage: string;
-    heroImageAlt: string;
     metaDescription: string;
+    /** Empty when the role is not known. */
     role: string[];
     coreStack: string[];
   };
   sections: Section[];
-  gallery: { title: string; items: (string | { src: string; alt: string; caption?: string })[] };
+  gallery?: { items: string[] };
 }
 
 export type Locale = 'en' | 'ar';
@@ -46,7 +44,6 @@ export const loadStudy = (id: string, locale: Locale) =>
 
 /** Pictures for studies whose text files do not name them. */
 const A = '/projects/abjad/';
-const S = '/projects/streamflow/';
 export const VISUALS: Record<string, { sections: Record<string, string>; gallery: string[]; turn?: string }> = {
   abjad: {
     sections: {
@@ -65,22 +62,5 @@ export const VISUALS: Record<string, { sections: Record<string, string>; gallery
     },
     gallery: ['final_studio', 'broken_join', 'path_vs_outline', 'abjad_hero', 'performance_benchmark', 'deterministic_export'].map((n) => `${A}${n}.webp`),
     turn: 'turning-point',
-  },
-  streamflow: {
-    sections: {
-      '01': `${S}01-Home-Logged-In-Hero.webp`,
-      '02': `${S}02-Home-Landing.webp`,
-      '03': `${S}streamflow-current-home.webp`,
-      '04': `${S}04-Artist-Uploads.webp`,
-      '05': `${S}streamflow-current-playlist.webp`,
-      '06': `${S}streamflow-current-admin.webp`,
-      '07': `${S}streamflow-architecture-before.webp`,
-      '08': `${S}streamflow-architecture-before-after.webp`,
-      '09': `${S}09-Search.webp`,
-      '10': `${S}11-Admin-Dashboard.webp`,
-      '11': `${S}16-Mobile-Dark.webp`,
-    },
-    gallery: [],
-    turn: '07',
   },
 };

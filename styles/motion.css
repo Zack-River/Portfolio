@@ -83,5 +83,13 @@
 }
 @media print { .mg .turn, .mg .meter { display: none; } }
 
+/* The bubble at the sound switch */
+@media (prefers-reduced-motion: no-preference) {
+  .mg .psst { transform-origin: 85% -20px; animation: mg-pop .45s cubic-bezier(.3, .9, .4, 1) backwards; }
+  [dir='rtl'] .mg .psst { transform-origin: 15% -20px; }
+  .mg .calling svg { animation: mg-ring .7s .4s 3; }
+  @keyframes mg-ring { 0%, 60%, 100% { rotate: 0deg; } 15% { rotate: -16deg; } 30% { rotate: 14deg; } 45% { rotate: -8deg; } }
+}
+
 /* Reading progress */
 .mg .meter { position: fixed; inset: 0 0 auto; height: 6px; z-index: 15; background: var(--spot); border-bottom: 2px solid var(--ink); transform: scaleX(0); transform-origin: 0 0; pointer-events: none; }

@@ -1,0 +1,89 @@
+{
+  "project": {
+    "subtitle": "One page for a guide to AI tools, made for Saudi students. I called it ready three times.",
+    "metaDescription": "A landing page for a guide to AI tools for Saudi students: three “production ready” commits, one missing sentence, and a 1 MB picture.",
+    "role": [
+      "Design and development",
+      "Domain and DNS"
+    ],
+    "coreStack": [
+      "React",
+      "Vite",
+      "CSS",
+      "Vercel"
+    ],
+    "language": "en",
+    "direction": "ltr"
+  },
+  "sections": [
+    {
+      "id": "idea",
+      "title": "Stop searching, start studying",
+      "paragraphs": [
+        "A student loses an evening on TikTok and Google looking for the right AI tool, and the homework is still there. Dr. Sara had already done the searching and put it in one guide. My part was the page that says so in a few seconds.",
+        "The whole visit is one question: is this for me? So the page answers it in order: what is inside, who it is for, what others said, and one button."
+      ],
+      "primaryImage": "/projects/sara-ragab/02-For-Who.webp",
+      "imageAlt": "Who it is for"
+    },
+    {
+      "id": "ready",
+      "title": "Three commits called “production ready”",
+      "paragraphs": [
+        "The first one is from 30 June 2026. On 3 July I added real reviews, turned the pictures into a lighter format, and wrote “production ready” again. Then once more, the same day.",
+        "I also cut the paragraphs into short points. Nobody reads a paragraph while deciding."
+      ],
+      "primaryImage": "/projects/sara-ragab/03-Deliverables.webp",
+      "imageAlt": "What is inside the guide"
+    },
+    {
+      "id": "hello",
+      "title": "The button that did not know what to say",
+      "paragraphs": [
+        "The page ends in WhatsApp, not in a form. On 4 July I removed the ready-made first message, so that people could write whatever they wanted.",
+        "The next commit puts one back. An empty chat is a small exam: how do I start? Now it opens with one friendly line in Saudi Arabic, saying you would like to ask about the guide. You only press send."
+      ],
+      "primaryImage": "/projects/sara-ragab/06-CTA.webp",
+      "imageAlt": "One button, one conversation"
+    },
+    {
+      "id": "turn",
+      "title": "I had made the pictures lighter. One of them was still 1 MB.",
+      "paragraphs": [
+        "It was the right format at the wrong size: made for a wall, sent to a phone."
+      ],
+      "turn": true
+    },
+    {
+      "id": "fix",
+      "title": "One picture and a queue",
+      "experiments": [
+        {
+          "title": "The picture",
+          "problem": "One image weighed more than everything else on the page together.",
+          "idea": "Save it at the size a phone can really show.",
+          "whyItSeemedReasonable": "A phone cannot display the extra dots, but it still has to download them.",
+          "whatFailed": "The format was already modern, so the size was easy to miss.",
+          "whatWeLearned": "1 MB became 60 KB. Test on the visitor’s connection, not on yours."
+        },
+        {
+          "title": "The tracking script",
+          "problem": "In September an advertising script joined the page, and it wanted attention before the first word.",
+          "idea": "Load it after the page is ready.",
+          "whyItSeemedReasonable": "The advert can count a visitor one second later. The visitor cannot read one second earlier by magic.",
+          "whatFailed": "It still costs something on the live site, and my numbers leave it out.",
+          "whatWeLearned": "Every guest is welcome, but guests do not eat before the family."
+        }
+      ],
+      "primaryImage": "/projects/sara-ragab/01-Home.webp",
+      "imageAlt": "The first screen"
+    },
+    {
+      "id": "open",
+      "title": "What is still open",
+      "paragraphs": [
+        "These numbers come from my improved copy, which is not online yet. And I would like to measure the live page together with its tracking script, because that is the version a student really gets."
+      ]
+    }
+  ]
+}

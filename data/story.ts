@@ -37,6 +37,9 @@ export interface Stop {
   note: { title: string; text: string };
 }
 
+/** What a project page needs. A stop has all of it, and the old portfolio has only this. */
+export type Brief = Pick<Stop, 'id' | 'what' | 'story' | 'results' | 'facts' | 'method' | 'waiting' | 'open' | 'cases' | 'note'>;
+
 export const ACTS = [
   { title: 'Arrive quickly', text: 'Six websites. What does a page have to carry before someone can read it?' },
   { title: 'Answer quickly', text: 'Four systems. How much work should one question cost?' },
@@ -74,11 +77,11 @@ export const STOPS: Stop[] = [
   {
     id: 'dr-sara-ragab', act: 0,
     place: 'The classroom',
-    scene: 'A teacher opens a guide to AI between two lessons, on school internet, with four minutes left.',
+    scene: 'A student opens a guide to AI between two lessons, on school internet, with four minutes left.',
     says: 'The picture has loaded down to the forehead, and the bell is about to ring.',
     turn: 'A picture made for a wall was sent to a phone.',
-    story: { as: 'a teacher with a few free minutes', want: 'to see what the guide gives me', so: 'I can decide before the bell' },
-    what: 'A landing page for an AI guide for educators, from the design to its own domain.',
+    story: { as: 'a student with a few free minutes', want: 'to see what the guide gives me', so: 'I can decide before the bell' },
+    what: 'A landing page for a guide to AI tools for Saudi students, from the design to its own domain.',
     why: 'One image weighed about 1 MB, more than everything else on the page together. A tracking script also asked for attention before the page was ready.',
     how: ['Save the image at the size a phone can show, in a modern format: 1 MB became 60 KB.', 'Load the tracking script after the page.', 'Fix the labels a screen reader needs.'],
     game: { title: 'Cut the picture to fit', goal: 'This phone shows 780 dots across. Send a picture that looks sharp and weighs less than 100 KB.', win: 'Sharp on the phone, and light enough for school internet.' },
@@ -91,7 +94,7 @@ export const STOPS: Stop[] = [
     method: PHONE + ' The tracking script was blocked in every run.', waiting: true,
     open: 'The tracking script still costs something on the real site. These numbers leave it out.',
     cases: [
-      { who: 'A teacher', does: 'reads what the guide covers', gets: 'a clear yes or no in one visit' },
+      { who: 'A student', does: 'reads what the guide covers', gets: 'a clear yes or no in one visit' },
       { who: 'An interested reader', does: 'presses the WhatsApp button', gets: 'a conversation instead of a form' },
       { who: 'The author', does: 'shares her own domain', gets: 'one address that belongs to her' },
     ],
@@ -350,7 +353,7 @@ export const STOPS: Stop[] = [
     says: 'It works on my television. Case closed.',
     turn: '“It works” is a feeling. A test is a fact with a date.',
     story: { as: 'a viewer with only a remote', want: 'every button to do what it says', so: 'I can watch without thinking about the app' },
-    what: 'Quality assurance for a streaming app: the TV app on two systems, then the web app and its API, up to a signed release decision.',
+    what: 'Quality assurance for a streaming app: the TV app on three systems, then the web app and its API, up to a signed release decision.',
     why: 'A television has no mouse and no keyboard. A lost focus means the viewer is stuck, and a small hole in an API is open to everyone.',
     how: ['Write what should happen before trying anything.', 'Try it, compare, and report only what differs.', 'Automate what must stay true, then sign with the limits written down.'],
     game: { title: 'Three bugs before release', goal: 'Use the remote. When something does not do what the note says, press Report. There are three bugs.', win: 'Three found. The release can be signed, with its limits written down.' },
@@ -365,6 +368,31 @@ export const STOPS: Stop[] = [
     note: { title: 'Trust what you tested', text: 'Say what you checked, what you found, and what you did not check.' },
   },
 ];
+
+/** The portfolio before this one. Not a stop: nothing here is left to solve. */
+export const PAST: Brief = {
+  id: 'old-portfolio',
+  what: 'My portfolio from February to November 2026, in three designs.',
+  story: { as: 'someone who may hire me', want: 'to know how this person works', so: 'I can decide before the coffee gets cold' },
+  results: [
+    { label: 'Speed score on a phone', before: '80', after: '90', bars: [80, 90] },
+    { label: 'First text on screen', before: '3.76 s', after: '2.08 s', bars: [3.76, 2.08] },
+    { label: 'Accessibility score', before: '85', after: '100', bars: [85, 100] },
+    { label: 'Search engine score', before: '82', after: '100', bars: [82, 100] },
+  ],
+  facts: [['136', 'commits before this version'], ['14', 'of them mention the loader']],
+  method: 'The first version against the last old one, both rebuilt from their commits. ' + PHONE + ' The robot version in between scored 76.',
+  open: 'The robot was never measured on a computer, only seen.',
+  cases: [
+    { who: 'A visitor on a computer', does: 'waits for the loader', gets: 'a robot that moves' },
+    { who: 'A visitor on a phone', does: 'waits for the same loader', gets: 'the same text, without the robot' },
+    { who: 'A recruiter', does: 'scrolls to the skills', gets: 'a long list, and no idea how I think' },
+  ],
+  note: { title: 'Ask why there is a wait', text: 'Before you make the waiting nicer, check if anyone has to wait at all.' },
+};
+
+/** The user story, use cases and numbers of any project. */
+export const briefOf = (id: string): Brief => STOPS.find((s) => s.id === id) ?? PAST;
 
 /** The last panel: six faults, and the notes that answer them. The first option is the right one. */
 export const FINALE: { says: string; notes: [string, string, string] }[] = [

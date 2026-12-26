@@ -1,0 +1,110 @@
+{
+  "project": {
+    "subtitle": "My graduation project, graded Excellent: a social network that notices when you are having a bad week.",
+    "metaDescription": "How I built the backend of Ding: a feed that pays attention, two databases, a million test posts, and one very long day in June.",
+    "role": [
+      "All of the backend: 257 commits",
+      "with teammates on the interface and the model service"
+    ],
+    "coreStack": [
+      "NestJS",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "Neo4j",
+      "Redis",
+      "Bull",
+      "Socket.IO",
+      "MeiliSearch",
+      "Docker"
+    ],
+    "language": "en",
+    "direction": "ltr"
+  },
+  "sections": [
+    {
+      "id": "idea",
+      "title": "What if the feed noticed?",
+      "paragraphs": [
+        "A normal feed learns one thing about you: what keeps you scrolling. If sad posts keep you scrolling, you get more sad posts. I wanted to ask the other question: what if the feed noticed that you were not okay, and did something about it?",
+        "That was the graduation project. A real social network, with posts, reels, chat and calls, and one extra sense."
+      ],
+      "primaryImage": "/projects/ding/03-Feed-Page.webp",
+      "imageAlt": "The feed"
+    },
+    {
+      "id": "noro",
+      "title": "Noro, who started with twelve words",
+      "paragraphs": [
+        "Noro is the companion inside Ding. In the beginning, its whole understanding of sadness was a list of about twelve words. If you were sad in any other word, good luck.",
+        "So every post, comment and caption is now split into words and sentences and scored from 0 to 100 in the background. The score builds a picture of your mood over time. When the negative side reaches 70, Noro says hello, and the feed starts to favour lighter posts."
+      ],
+      "flow": "You post → Score in the background → Mood over time → Noro checks in → Lighter feed",
+      "primaryImage": "/projects/ding/07-Noro-Ai-Chat.webp",
+      "imageAlt": "Noro, checking in"
+    },
+    {
+      "id": "two",
+      "title": "Two databases, because there were two questions",
+      "paragraphs": [
+        "“Is this true?” and “who knows whom?” are different questions. PostgreSQL answers the first: accounts, posts, orders. Neo4j answers the second: mutual friends, and what a friend of a friend may see.",
+        "Every write goes to PostgreSQL first, and you get your answer. A background job then copies the relationship into the graph."
+      ],
+      "experiments": [
+        {
+          "title": "The price of two",
+          "problem": "The same friendship now lived in two places.",
+          "idea": "Copy it in the background, so nobody waits.",
+          "whyItSeemedReasonable": "You should not wait for a graph to press “follow”.",
+          "whatFailed": "For a while, reels asked one database who you follow, and the other one had a different answer.",
+          "whatWeLearned": "Two databases can only work if one of them is the boss. PostgreSQL decides, and the graph follows."
+        }
+      ],
+      "primaryImage": "/projects/ding/06-Chat-Rooms.webp",
+      "imageAlt": "Chat rooms, in real time"
+    },
+    {
+      "id": "june",
+      "title": "5 June: 35 commits in one day",
+      "paragraphs": [
+        "Then the whole thing had to live on a real server. The first fix is at 01:52. At 02:35 there is a commit called “Ya Rab Hawen”, which means “God, make this easy”. It added four lines.",
+        "It was not easy. The upload folder did not exist. The database had another name inside the server. New posts did not appear, because the feed was proudly serving its saved copy. The last commit of the day is at 23:35."
+      ],
+      "evidence": [
+        "The health check asked for “localhost”, got an address nobody was listening on, and reported a healthy server as dead.",
+        "A new post stayed invisible until its author’s saved feed was cleared.",
+        "Search crashed when there was nothing to search yet. Nobody tests an empty shop."
+      ],
+      "primaryImage": "/projects/ding/04-Post-Screen-and-comments.webp",
+      "imageAlt": "The post that finally appeared"
+    },
+    {
+      "id": "turn",
+      "title": "I had been testing with a hundred posts.",
+      "paragraphs": [
+        "With a hundred rows everything is fast, including the mistakes. So I built the same tables with one million posts and one million notifications, and asked again."
+      ],
+      "turn": true
+    },
+    {
+      "id": "million",
+      "title": "A million rows tell the truth",
+      "paragraphs": [
+        "Without an index, the feed query took 136 milliseconds, because the database read the whole table to find a few posts. With the indexes the project uses, it took 5.7.",
+        "I also tried adding more indexes on top. The feed did not move at all. That was a useful answer too: an index is not a vitamin, you do not just take more of it."
+      ],
+      "primaryImage": "/projects/ding/09-User-Profile.webp",
+      "imageAlt": "A profile, from 101.5 to 1.57 ms"
+    },
+    {
+      "id": "open",
+      "title": "What I would do next",
+      "paragraphs": [
+        "I found and closed a hole of my own on the way: at one point, a crisis report could be sent in somebody else’s name. In a project about people’s wellbeing, that is not a small one.",
+        "My measurement covers the database alone, not the whole trip to a phone. That trip is the next thing to measure."
+      ],
+      "primaryImage": "/projects/ding/11-Privacy-Settings-and-Light.webp",
+      "imageAlt": "Who may see what"
+    }
+  ]
+}

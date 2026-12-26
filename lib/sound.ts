@@ -2,15 +2,14 @@ import { useSyncExternalStore } from 'react';
 
 /**
  * A few soft wooden notes made in the browser, and one real recording: a page being turned.
- * Off until the visitor asks for them. Their choice is remembered.
+ * Off on every fresh load, because browsers block sound until something is pressed.
+ * Turning it on is that press. It stays on while the visitor moves around the site.
  * The page turn plays when a drawing starts. Scrolling and typing are silent.
  */
 type Name = 'page' | 'stamp' | 'tick' | 'stop' | 'done';
 
-const KEY = 'sound-soft';
 const listeners = new Set<() => void>();
 let on = false;
-try { on = localStorage.getItem(KEY) === 'on'; } catch { /* storage blocked: stay silent */ }
 
 let ctx: AudioContext | undefined;
 let out: AudioNode;
@@ -71,8 +70,9 @@ export function play(name: Name) {
 /** The file played while something is drawn. Empty: drawing is silent. */
 const DRAW_SOUND = '/audio/page-turn.mp3' as string;
 let drawn: Promise<AudioBuffer> | undefined;
-const loadDraw = () => (drawn ??= fetch(DRAW_SOUND).then((r) => r.arrayBuffer()).then((b) => boot().decodeAudioData(b)));
-if (on && DRAW_SOUND) loadDraw().catch(() => {});
+const loadDraw = () => (drawn ??= fetch(DRAW_SOUND).then((r) => r.arrayBuffer()).then((b) => new OfflineAudioContext(1, 1, 44100).decodeAudioData(b)));
+/** Called when a pointer or the keyboard reaches the switch, so the recording is there when it is pressed. */
+export const warmUp = () => { loadDraw().catch(() => { drawn = undefined; }); };
 
 /** The page turn at the start of a drawing. Returns a way to cut it short. */
 export function playDraw(): () => void {
@@ -96,13 +96,16 @@ export function playDraw(): () => void {
 
 export function setSound(next: boolean) {
   on = next;
-  try { localStorage.setItem(KEY, next ? 'on' : 'off'); } catch { /* not remembered */ }
   listeners.forEach((l) => l());
   if (!next) return;
-  if (!DRAW_SOUND) { boot().resume().then(() => play('done')).catch(() => {}); return; }
-  // On the cover, the page answers by drawing itself again, with sound
-  loadDraw().catch(() => {}).then(() => { if (!window.dispatchEvent(new Event('draw-again', { cancelable: true }))) return; play('done'); });
-  boot().resume().catch(() => {});
+  // Wake the audio device and wait for the recording, but never for long
+  Promise.race([
+    Promise.all([boot().resume(), loadDraw()]).catch(() => {}),
+    new Promise((done) => setTimeout(done, 800)),
+  ]).then(() => {
+    // On the cover, the page answers by drawing itself again, with sound
+    if (on && window.dispatchEvent(new Event('draw-again', { cancelable: true }))) play('done');
+  });
 }
 
 export const useSound = () => useSyncExternalStore(
