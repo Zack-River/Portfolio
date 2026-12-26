@@ -1,0 +1,87 @@
+/* How ink arrives. Hidden states exist only under data-ink, set by motion.ts. */
+@property --a { syntax: '<angle>'; inherits: true; initial-value: 360deg; }
+@property --p { syntax: '<percentage>'; inherits: false; initial-value: 130%; }
+
+/* Hatching: loose strokes lead, solid ink follows. Drive it with --p, 0% to 130%. */
+.mg [data-ink='go'] :is(.art), .mg [data-ink='go']:is(h1, h2, .shot),
+.mg .cover .pencil, .mg .cover .inked, .mg .easel svg {
+  --lean: 105deg;
+  mask:
+    linear-gradient(var(--lean), #000 calc(var(--p) - 30%), transparent calc(var(--p) - 22%)) add,
+    repeating-linear-gradient(-52deg, #000 0 5px, transparent 5px 9px) intersect,
+    linear-gradient(var(--lean), #000 calc(var(--p) - 6%), transparent var(--p));
+}
+@keyframes mg-hatch { from { --p: 0%; } to { --p: 130%; } }
+@keyframes mg-rule { from { --a: 0deg; } to { --a: 360deg; } }
+@keyframes mg-pop { 0% { transform: scale(.2); opacity: 0; } 60% { transform: scale(1.07); opacity: 1; } 100% { transform: none; } }
+@keyframes mg-slam { 0% { opacity: 0; scale: 2.6; } 55% { opacity: 1; scale: .92; } 100% { scale: 1; } }
+@keyframes mg-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes mg-in { from { opacity: 0; } }
+@keyframes mg-grow { from { transform: scaleX(0); } }
+
+/* Waiting */
+.mg [data-ink='wait']:is(h1, h2, .bubble, .shot) { opacity: 0; }
+.mg [data-ink='wait']:is(.cell) > * { opacity: 0; }
+.mg [data-ink='wait']:is(.tile, .do li, .road li) { opacity: 0; }
+
+/* Titles and screenshots are hatched in */
+.mg [data-ink='go']:is(h1, h2, .shot) { animation: mg-hatch .9s var(--wait, 0ms) ease-out backwards; mask-clip: no-clip; }
+
+/* Panels: the frame is ruled, then the art is inked */
+.mg .frame { --line: var(--ink); }
+.mg .night .frame { --line: var(--paper); }
+.mg [data-ink='go'] > .frame { background: conic-gradient(from -45deg, var(--line) var(--a), transparent 0); animation: mg-rule .7s var(--wait, 0ms) ease-in-out backwards; }
+.mg [data-ink='go'] > .frame > .art { animation: mg-hatch 1.1s calc(var(--wait, 0ms) + .4s) ease-out backwards; }
+.mg [data-ink='go'] > .caption { animation: mg-in .3s 1.2s backwards; }
+
+/* Voices and sounds */
+.mg .bubble[data-ink='go'] { animation: mg-pop .45s calc(var(--wait, 0ms) + .15s) cubic-bezier(.3, .9, .4, 1) backwards; }
+.mg .cell .bubble[data-ink='go'] { animation-delay: .95s; }
+.mg .sfx { animation: mg-slam .32s cubic-bezier(.3, 0, .3, 1) backwards; }
+.mg [data-ink='wait'] > .sfx { animation: none; }
+.mg [data-ink='go'] > .sfx { animation-delay: 1.35s; }
+
+/* Small panels */
+.mg [data-ink='go']:is(.tile, .do li, .road li) { animation: mg-hatch-box .6s var(--wait, 0ms) ease-out backwards; }
+@keyframes mg-hatch-box { from { opacity: 0; clip-path: polygon(0 0, 0 0, -40% 100%, -40% 100%); } to { opacity: 1; clip-path: polygon(0 0, 145% 0, 105% 100%, 0 100%); } }
+
+/* Icons draw themselves */
+.mg .do path { stroke-dasharray: 1; }
+.mg [data-ink='go'] svg path[pathLength] { animation: mg-draw 1.1s calc(var(--wait, 0ms) + .35s) ease-in-out backwards; }
+.mg [data-ink='go'] svg path[pathLength]:nth-child(n + 2) { animation-delay: calc(var(--wait, 0ms) + .7s); }
+.mg [data-ink='go'] svg path[pathLength]:nth-child(n + 4) { animation-delay: calc(var(--wait, 0ms) + 1.05s); }
+
+/* The second layer is the first one turned a little, so the page carries it once */
+.mg .cover .r2 { rotate: 2.7deg; scale: 1.12; transform-origin: 70% 34%; }
+
+/* Opening page. Phones skip the pencil layer: one picture is quicker than two. */
+@media (max-width: 767px) { .mg .cover .pencil { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .mg .cover:not(.drawn) :is(.pencil, .inked) { --p: 0%; }
+  .mg .cover:not(.drawn) :is(.ray, .bubble, .edge, .letter, .caption, .go) { opacity: 0; }
+  .mg .cover.drawn .pencil { animation: mg-hatch .8s ease-out backwards; }
+  .mg .cover.drawn .inked { animation: mg-hatch 1s .35s ease-out backwards; }
+  .mg .cover.drawn .ray { transform-origin: 70% 34%; animation: mg-ray .45s .1s cubic-bezier(.1, .8, .2, 1) backwards; }
+  .mg .cover.drawn .r2 { animation-delay: .3s; }
+  @keyframes mg-ray { from { transform: scale(2.8); opacity: 0; } }
+  .mg .cover.drawn .letter { animation: mg-letter .8s calc(.1s + var(--i) * 60ms) ease-in-out backwards; }
+  .mg .cover.drawn .edge { animation: mg-in .25s calc(.5s + var(--i) * 60ms) backwards; }
+  @keyframes mg-letter { 0% { stroke-dashoffset: 1; stroke-width: 14; fill-opacity: 0; } 65% { stroke-dashoffset: 0; stroke-width: 14; fill-opacity: 0; } 100% { stroke-dashoffset: 0; stroke-width: 14; fill-opacity: 1; } }
+  .mg .cover.drawn .caption { animation: mg-in .3s .4s backwards; }
+  .mg .cover.drawn .go { animation: mg-in .3s .5s backwards; }
+  .mg .cover.drawn .bubble { animation: mg-pop .45s 1.4s cubic-bezier(.3, .9, .4, 1) backwards; }
+
+  @media (max-width: 767px) { .mg .cover.drawn .inked { animation-delay: .1s; } }
+
+  /* Turning the page */
+  .mg .turn { position: fixed; inset: 0; z-index: 20; pointer-events: none; background: var(--ink); border-inline-end: 14px solid var(--spot); animation: mg-turn .55s cubic-bezier(.6, 0, .3, 1) forwards; }
+  @keyframes mg-turn { from { transform: skewX(-8deg) translateX(-14%) scaleX(1.3); } to { transform: skewX(-8deg) translateX(-150%) scaleX(1.3); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mg .turn { display: none; }
+  .mg .sfx { animation: none; }
+}
+@media print { .mg .turn, .mg .meter { display: none; } }
+
+/* Reading progress */
+.mg .meter { position: fixed; inset: 0 0 auto; height: 6px; z-index: 15; background: var(--spot); border-bottom: 2px solid var(--ink); transform: scaleX(0); transform-origin: 0 0; pointer-events: none; }

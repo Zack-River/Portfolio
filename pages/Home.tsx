@@ -1,54 +1,70 @@
-import React from "react";
-import { Helmet } from "react-helmet-async";
-import Hero from "../components/Hero";
-// Lazy load components below the fold
-import LazySection from "../components/LazySection";
+import React, { Suspense } from 'react';
+import { PAGES } from '../data/pages';
+import { Link, useLanguage } from '../lib/i18n';
+import { HOME_WORK, VOICES } from '../data/profile';
+import { PROJECTS } from '../data/projects';
+import { Bubble, Panel } from '../components/art';
+import Cover from '../components/Cover';
+import Day from '../components/Day';
+import { VoiceNotes } from '../components/Sections';
+import Keys from '../components/Keys';
+import { pictureOf } from '../lib/pictures';
+import { usePage } from '../components/Layout';
 
-const LazyAbout = React.lazy(() => import("../components/About"));
-const LazySkills = React.lazy(() => import("../components/Skills"));
-const LazyProjects = React.lazy(() => import("../components/Projects"));
-const LazyTestimonials = React.lazy(() => import("../components/Testimonials"));
-const LazyServices = React.lazy(() => import("../components/Services"));
-const LazyFooter = React.lazy(() => import("../components/Footer"));
 const Home: React.FC = () => {
+  const { lang, t } = useLanguage();
+  usePage(...PAGES['/']);
   return (
-    <>
-      <Helmet>
-        <title>
-          Abdallah Wageeh (Zack River) | Software Engineer &amp; Full-Stack
-          Developer
-        </title>
-        <link rel="canonical" href="https://www.zackriver.com/" />
-        <meta property="og:url" content="https://www.zackriver.com/" />
-      </Helmet>
-      <div className="scroll-smooth">
-        <Hero />
-        <div className="border-t border-canvas-dark/10 w-full max-w-7xl mx-auto"></div>
-        <LazySection placeholderHeight="100vh" sectionId="about">
-          <LazyAbout />
-        </LazySection>
-        <div className="border-t border-canvas-dark/10 w-full max-w-7xl mx-auto"></div>
-        <LazySection placeholderHeight="100vh" sectionId="skills">
-          <LazySkills />
-        </LazySection>
-        <div className="border-t border-canvas-dark/10 w-full max-w-7xl mx-auto"></div>
-        <LazySection placeholderHeight="100vh" sectionId="projects">
-          <LazyProjects />
-        </LazySection>
-        <div className="border-t border-canvas-dark/10 w-full max-w-7xl mx-auto"></div>
-        <LazySection placeholderHeight="100vh" sectionId="testimonials">
-          <LazyTestimonials />
-        </LazySection>
-        <div className="border-t border-canvas-dark/10 w-full max-w-7xl mx-auto"></div>
-        <LazySection placeholderHeight="100vh" sectionId="services">
-          <LazyServices />
-        </LazySection>
-        <div className="border-t border-canvas-dark/10 w-full max-w-7xl mx-auto"></div>
-        <LazySection>
-          <LazyFooter />
-        </LazySection>
+  <>
+    <Cover />
+
+    <dl className="now">
+      <div><dt>{t('What is this?')}</dt><dd>{t('My portfolio, told as your first day at work with me.')}</dd></div>
+      <div><dt>{t('What do I do?')}</dt><dd>{t('Five small jobs from real projects, and no meetings. If you get stuck, press “Show me the answer”. I will not tell anyone.')}</dd></div>
+      <div><dt>{t('What do I get?')}</dt><dd>{t('A fair idea of how I work. The coffee is imaginary.')}</dd></div>
+    </dl>
+
+    {/* Each part wakes up on its own, so the page never freezes while it does */}
+    <Suspense fallback={null}><Day /></Suspense>
+
+    <Suspense fallback={null}>
+    <section className="page night" id="works">
+      <div className="desk-title"><h2>{t('Also on my desk')}</h2><Keys /></div>
+      {[HOME_WORK.slice(0, 2), HOME_WORK.slice(2)].map((pair, r) => (
+        <div className="row" key={r}>
+          {pair.map(({ id, cut }, i) => {
+            const project = PROJECTS.find((p) => p.id === id)!;
+            return (
+              <Panel key={id} cut={cut} className={`work ${(r + i) % 2 ? 'w4' : 'w6'}`}>
+                <Link to={`/projects/${id}`}>
+                  <img {...pictureOf(project.image, '800px')} loading="lazy" alt="" />
+                  <span className="caption"><b>{t(project.title)}</b>{t(project.kind)}</span>
+                </Link>
+              </Panel>
+            );
+          })}
+        </div>
+      ))}
+      <Link to="/projects" className="btn big">{t('See all work')}</Link>
+    </section>
+    </Suspense>
+
+    <Suspense fallback={null}>
+    <section className="page" id="voices">
+      <h2>{t('Do not take my word for it')}</h2>
+      <p className="lead voices-from">{t('Word for word from my Mostaql profile, translated from Arabic: 5.0 out of 5 from four reviews.')}</p>
+      <div className="voices">
+        {VOICES.map((v) => (
+          <figure key={v.name}>
+            <Bubble tail={lang === 'ar' ? 68 : 112} reach={62}>{t(v.text)}</Bubble>
+            <figcaption><img src={v.image} width="64" height="64" loading="lazy" alt="" /><span>{t(v.name)}<small>{t(v.about)}</small></span></figcaption>
+          </figure>
+        ))}
       </div>
-    </>
+      <VoiceNotes />
+    </section>
+    </Suspense>
+  </>
   );
 };
 

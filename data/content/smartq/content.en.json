@@ -2,17 +2,23 @@
   "project": {
     "id": "smartq",
     "title": "SmartQ",
-    "label": "Case Study / Gamified Quiz Platform",
     "language": "en",
     "direction": "ltr",
-    "subtitle": "A quiz product concept that makes the student loop visible while giving instructors a control surface for content and progress.",
-    "metaDescription": "The portfolio catalog describes SmartQ as an educational platform with interactive quizzes, student experiences, instructor management, and a gamification engine. The supplied local evidence is primarily the catalog and exported interface views.",
-    "role": [],
+    "subtitle": "A quiz platform where students play and compete, and teachers run their own question bank.",
+    "metaDescription": "How SmartQ works: a question bank per teacher, spreadsheet import, a leaderboard counted from real answers, and questions read aloud in Arabic.",
+    "role": [
+      "Backend",
+      "Frontend",
+      "Text to speech service"
+    ],
     "coreStack": [
       "React",
+      "TypeScript",
+      "Zustand",
       "Node.js",
       "Express",
-      "Gamification"
+      "Prisma",
+      "Python"
     ],
     "heroImage": "/projects/Smartq.webp",
     "heroImageAlt": "SmartQ project cover",
@@ -22,172 +28,121 @@
       "languageStatus": "Language",
       "switchLanguage": "العربية",
       "caseStudy": "Case Study",
-      "heroEyebrow": "Case Study / Gamified Quiz Platform",
       "roleLabel": "My role",
       "contextLabel": "Context",
-      "contextValue": "Portfolio catalog project",
-      "stackLabel": "Core stack"
+      "stackLabel": "Core stack",
+      "heroEyebrow": "Case Study",
+      "contextValue": "Freelance product"
     }
   },
   "sections": [
     {
       "id": "01",
-      "eyebrow": "01 / The hook",
-      "title": "The idea looked simple",
+      "eyebrow": "01",
+      "title": "A quiz can be correct and still be boring",
       "paragraphs": [
-        "A quiz can score an answer and still fail to make learning feel active."
+        "Scoring an answer is easy. Making a student want the next question is the real job. So the student side is built as a game: pick a category, answer, see the result, and find your place among everyone else."
       ],
-      "primaryImage": "SmartQ landing hero",
-      "imageAlt": "SmartQ landing hero presenting the interactive quiz platform for students and instructors",
-      "imageSubtitle": "Landing / the promise of a more active quiz experience"
+      "primaryImage": "/projects/smartq/07-Student-Quiz-Menu.webp",
+      "imageAlt": "The student quiz menu"
     },
     {
       "id": "02",
-      "eyebrow": "02 / The goal",
-      "title": "The experience the product needed",
+      "eyebrow": "02",
+      "title": "Two products in one",
       "paragraphs": [
-        "SmartQ was positioned around an engaging student quiz journey alongside instructor tools for managing quizzes, users, categories, playlists, and settings."
+        "The student and the teacher want opposite things. The student wants one question and no distractions. The teacher wants lists, filters and control. Each side has its own screens, and both use the same API behind role checks."
       ],
-      "primaryImage": "SmartQ student home",
-      "imageAlt": "SmartQ student home showing the learner dashboard and available progress paths",
-      "imageSubtitle": "Student home / the learner loop"
+      "primaryImage": "/projects/smartq/13-Admin-Dashboard-Home.webp",
+      "imageAlt": "The teacher dashboard",
+      "flow": [
+        "Student → menu, question, answer, result, leaderboard",
+        "Teacher → questions, categories, levels, playlists, users, settings"
+      ]
     },
     {
       "id": "03",
-      "eyebrow": "03 / Reality check",
-      "title": "The constraint underneath",
+      "eyebrow": "03",
+      "title": "Teachers already have their questions",
       "paragraphs": [
-        "The product has to balance game-like momentum with the clarity needed for answers, results, settings, and administration."
+        "Nobody wants to retype two hundred questions into a form. They are usually sitting in a spreadsheet, so the question bank accepts one.",
+        "Question numbers are unique per teacher, and the database enforces it. Two teachers can both have a question 1 without touching each other."
       ],
-      "primaryImage": "SmartQ quiz menu",
-      "imageAlt": "SmartQ quiz menu showing the available learning and quiz choices",
-      "imageSubtitle": "Quiz menu / momentum with clear choices"
+      "primaryImage": "/projects/smartq/14-Admin-Quizes-Manage.webp",
+      "imageAlt": "Managing the question bank"
     },
     {
       "id": "04",
-      "eyebrow": "04 / The original plan",
-      "title": "A credible first model",
+      "eyebrow": "04",
+      "title": "The leaderboard is counted, not stored",
       "paragraphs": [
-        "The available catalog and screens point to separate student and admin surfaces, with a quiz game loop, answer state, result view, leaderboard, and content-management views."
+        "There is no separate score to keep in step. Every answer is saved, and the leaderboard counts the correct ones. If the answers are right, the ranking is right."
       ],
-      "primaryImage": "SmartQ active quiz game",
-      "imageAlt": "SmartQ active quiz game showing a question, answer choices, and the game flow",
-      "imageSubtitle": "Quiz game / the core interaction loop"
+      "primaryImage": "/projects/smartq/08-Student-LeaderBoard.webp",
+      "imageAlt": "The leaderboard"
     },
     {
       "id": "05",
-      "eyebrow": "05 / When things started breaking",
-      "title": "The friction of real use",
+      "eyebrow": "05",
+      "title": "Questions that can be heard",
       "paragraphs": [
-        "The supplied project folder does not include the implementation source or test logs, so runtime behavior and backend decisions cannot be promoted to verified claims."
+        "The questions are Arabic, and not every student reads at the same speed. A small Python service turns text into speech, with six voices from Egypt, Saudi Arabia and the Emirates."
       ],
-      "primaryImage": "SmartQ answer state",
-      "imageAlt": "SmartQ answer state showing feedback after a learner responds to a question",
-      "imageSubtitle": "Answer state / feedback inside the loop"
+      "primaryImage": "/projects/smartq/10-Student-Quiz-Game.webp",
+      "imageAlt": "A quiz in progress"
     },
     {
       "id": "06",
-      "eyebrow": "06 / Failed experiments",
-      "title": "The reasonable fixes that needed revision",
+      "eyebrow": "06",
+      "title": "What is still open",
       "paragraphs": [
-        "The supplied project folder does not include the implementation source or test logs, so runtime behavior and backend decisions cannot be promoted to verified claims."
+        "The question cache lives in the memory of one server. That is fine at this size. Running several servers would mean moving it to Redis first."
       ],
-      "primaryImage": "SmartQ quiz result",
-      "imageAlt": "SmartQ quiz result screen showing completion feedback and the learner outcome",
-      "imageSubtitle": "Quiz result / making progress visible"
-    },
-    {
-      "id": "07",
-      "eyebrow": "07 / The turning point",
-      "title": "The deeper system problem",
-      "paragraphs": [
-        "For this project, the honest turning point is the evidence boundary: screenshots can show the intended experience, not prove the full system behind it."
-      ],
-      "primaryImage": "SmartQ admin dashboard",
-      "imageAlt": "SmartQ admin dashboard showing the content-management side of the product",
-      "imageSubtitle": "Admin surface / where the evidence boundary becomes visible"
-    },
-    {
-      "id": "08",
-      "eyebrow": "08 / One source of truth",
-      "title": "Rebuilding the boundaries",
-      "paragraphs": [
-        "This bundle treats the role-based screen map and quiz flow as the primary evidence and leaves API, persistence, scoring, and accessibility behavior open until source material is available."
-      ],
-      "primaryImage": "SmartQ quiz management",
-      "imageAlt": "SmartQ quiz management screen showing the instructor or administrator control surface",
-      "imageSubtitle": "Quiz management / the documented control boundary"
-    },
-    {
-      "id": "09",
-      "eyebrow": "09 / Performance or reliability",
-      "title": "Product quality under real conditions",
-      "paragraphs": [
-        "No benchmark or runtime performance evidence was supplied."
-      ],
-      "primaryImage": "SmartQ student settings",
-      "imageAlt": "SmartQ student settings screen showing account and preference controls",
-      "imageSubtitle": "Settings / a visible surface without an invented benchmark"
-    },
-    {
-      "id": "10",
-      "eyebrow": "10 / The product",
-      "title": "What emerged",
-      "paragraphs": [
-        "The visual product surface includes landing, authentication, student home, quiz menu, quiz game, answers, results, leaderboard, and administrator screens."
-      ],
-      "primaryImage": "SmartQ dark admin dashboard",
-      "imageAlt": "SmartQ administrator dashboard shown in a dark visual theme",
-      "imageSubtitle": "Product surface / student and admin views in one system"
-    },
-    {
-      "id": "11",
-      "eyebrow": "11 / The result",
-      "title": "What changed and what remains open",
-      "paragraphs": [
-        "SmartQ has a clear visual case-study foundation. A production narrative should be updated when repository source, QA notes, or deployed behavior are available."
-      ],
-      "primaryImage": "SmartQ light landing view",
-      "imageAlt": "SmartQ light landing view showing the alternate presentation of the product entry point",
-      "imageSubtitle": "Landing variation / the visual result that is currently evidenced"
+      "primaryImage": "/projects/smartq/21-Admin-Dashboard-Dark.webp",
+      "imageAlt": "The dashboard in dark mode"
     }
   ],
   "gallery": {
-    "eyebrow": "Gallery / selected views",
-    "title": "A few scenes from the journey",
-    "description": "Supporting visuals that reinforce the story without replacing evidence.",
+    "eyebrow": "",
+    "title": "More screens",
+    "description": "",
     "items": [
       {
-        "src": "/projects/smartq/01-Landing-Hero-Dark.webp",
-        "alt": "SmartQ dark landing hero",
-        "caption": "Landing / the product promise"
+        "src": "/projects/smartq/06-Student-Home.webp",
+        "alt": "The student home",
+        "caption": "The student home"
       },
       {
-        "src": "/projects/smartq/10-Student-Quiz-Game.webp",
-        "alt": "SmartQ student quiz game",
-        "caption": "Interaction / the quiz loop"
+        "src": "/projects/smartq/11-Student-Answer.webp",
+        "alt": "After an answer",
+        "caption": "After an answer"
       },
       {
-        "src": "/projects/smartq/08-Student-LeaderBoard.webp",
-        "alt": "SmartQ student leaderboard",
-        "caption": "Gamification / visible progress and comparison"
+        "src": "/projects/smartq/12-Student-Quiz-Result.webp",
+        "alt": "The result",
+        "caption": "The result"
       },
       {
-        "src": "/projects/smartq/13-Admin-Dashboard-Home.webp",
-        "alt": "SmartQ admin dashboard",
-        "caption": "Administration / the content control surface"
+        "src": "/projects/smartq/17-Admin-Categories-Manage.webp",
+        "alt": "Categories",
+        "caption": "Categories"
+      },
+      {
+        "src": "/projects/smartq/18-Admin-Playlists-Manage.webp",
+        "alt": "Playlists",
+        "caption": "Playlists"
+      },
+      {
+        "src": "/projects/smartq/20-Admin-Settings-Themes.webp",
+        "alt": "Theme settings",
+        "caption": "Theme settings"
       }
     ]
   },
   "cta": {
-    "eyebrow": "Next",
-    "title": "Should we solve the next problem?",
+    "eyebrow": "",
+    "title": "",
     "label": "Explore more projects",
     "href": "/projects"
-  },
-  "editorialGuardrails": [
-    "Source code, role implementation, data model, test evidence, exact ownership, and measured outcomes are not present in the supplied project directory.",
-    "Do not convert catalog descriptions into measured outcomes without a source.",
-    "Keep implementation role empty until a project source documents it."
-  ]
+  }
 }

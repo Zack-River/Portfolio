@@ -1,0 +1,61 @@
+import React from 'react';
+import { PAGES } from '../data/pages';
+import { Link, useLanguage } from '../lib/i18n';
+import { CV, SKILLS } from '../data/profile';
+import { PROJECTS } from '../data/projects';
+import { Habits } from '../components/Mind';
+import Process from '../components/Process';
+import { Panel } from '../components/art';
+import { Road } from '../components/Sections';
+import { usePage } from '../components/Layout';
+
+const About: React.FC = () => {
+  const { t, list } = useLanguage();
+  usePage(...PAGES['/about']);
+  return (
+    <>
+      <section className="head">
+        <h1>{t('About me')}</h1>
+        <p className="lead">{t('I am Abdallah Wageeh. Most people meet me as Zack River.')}</p>
+      </section>
+      <section className="page">
+        <div className="split about">
+          <Panel cut="cr"><picture><source type="image/avif" srcSet="/art/zack-about.avif" /><img src="/art/zack-ink-sm.webp" width="760" height="1140" {...{ fetchpriority: 'high' }} alt={t('Zack River as a manga character, hand to mouth, thinking by a train window')} /></picture></Panel>
+          <div className="prose">
+            <h2>{t('The person behind the panels')}</h2>
+            <p>{t('I am a software engineer in Qalyubia, and backends are where I am happiest: the data model, the rules about who may do what, and the jobs that run when nobody is looking.')}</p>
+            <p>{t('I also design and build the screens. It keeps me honest, because every decision in the backend is eventually something a person has to wait for, read or press.')}</p>
+            <p>{t('I studied computer science, and I have been freelancing since 2025. Along the way I have built {n} projects you can read about here, from an Arabic calligraphy studio to a music platform.', { n: PROJECTS.length })}</p>
+            <div className="go">
+              <Link to="/cv" className="btn big">{t('Read my CV')}</Link>
+              <Link to="/contact" className="btn big ghost">{t('Write to me')}</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+      <Habits />
+      <Process />
+      <Road />
+      <section className="page tone" id="skills">
+        <h2>{t('What I work with')}</h2>
+        <dl className="specs sheeted">{SKILLS.map(([k, v]) => <div key={k}><dt>{t(k)}</dt><dd>{list(v.split(', '))}</dd></div>)}</dl>
+      </section>
+      <section className="page">
+        <h2>{t('Education and training')}</h2>
+        <ul className="papers">
+          {[CV.education, ...CV.training].map((e) => (
+            <li key={e.place} className="tile">
+              <span>{t(e.period)}</span>
+              <h3>{t(e.role)}</h3>
+              <p className="where">{t(e.place)}</p>
+              <p>{t(e.note)}</p>
+              <a href={e.certificate} target="_blank" rel="noreferrer" className="btn" aria-label={t('Certificate from {place}', { place: t(e.place) })}>{t('See the certificate')}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
+};
+
+export default About;

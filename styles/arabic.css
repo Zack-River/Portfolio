@@ -1,0 +1,52 @@
+/*
+ * Arabic pages: html has dir="rtl". Margins and positions mirror by themselves,
+ * so only fonts, slants and movement need help here.
+ */
+[dir='rtl'] .mg {
+  --title: 'Lalezar', 'Arabic title stand-in', 'Linux title stand-in', 'Reggae One', sans-serif;
+  --text: 'IBM Plex Sans Arabic', 'IBM Plex Sans', 'Arabic stand-in', 'Linux stand-in', system-ui, sans-serif;
+  --voice: 'Playpen Sans Arabic', 'IBM Plex Sans', 'IBM Plex Sans Arabic', cursive;
+  line-height: 1.75;
+}
+[dir='rtl'] .mg :is(h1, h2, .logo, dt, b, .btn) { letter-spacing: 0; }
+[dir='rtl'] .mg .logo { font-family: 'Logo', 'Reggae One', 'Reggae stand-in', Impact, sans-serif; }
+[dir='rtl'] .mg h2 { line-height: 1.2; }
+[dir='rtl'] .mg .head h1 { line-height: 1.15; margin-bottom: 8px; }
+[dir='rtl'] .mg :is(h3, .bubble) { line-height: 1.45; }
+[dir='rtl'] .mg .bubble > div { font-weight: 600; }
+[dir='rtl'] .mg .turning .bubble h2 { font-weight: 700; line-height: 1.6; }
+[dir='rtl'] .mg .chapters section > p { font-size: 19px; }
+[dir='rtl'] .mg .cover h1 { margin-inline-start: 0; margin-inline-end: -6px; }
+[lang='ar'].btn { font-family: 'IBM Plex Sans Arabic', sans-serif; }
+[lang='ar'].tongue { font-family: 'Tongue', 'IBM Plex Sans Arabic', sans-serif; }
+[lang='en'].tongue { font-family: 'IBM Plex Sans', sans-serif; }
+
+/* Slants, seen in a mirror */
+[dir='rtl'] .mg .cr { --c: polygon(0 0, 100% 0, 100% 100%, var(--k) 100%); }
+[dir='rtl'] .mg .cl { --c: polygon(0 0, calc(100% - var(--k)) 0, 100% 100%, 0 100%); }
+[dir='rtl'] .mg .cover .portrait { margin: -5px 0 -5px -5px; }
+[dir='rtl'] .mg .truth .art { padding: 48px 32px 48px calc(var(--k) + 16px); }
+[dir='rtl'] .mg .work .caption { border-width: 3px 0 0 3px; }
+[dir='rtl'] .mg .work.cl .caption { border-width: 3px 3px 0 0; }
+
+/* Lines that grow start from the right */
+[dir='rtl'] .mg :is(.meter, .road::before, .track i) { transform-origin: 100% 0; }
+[dir='rtl'] .mg .cover .ray, [dir='rtl'] .mg .cover.drawn .ray { transform-origin: 30% 34%; }
+
+@media (max-width: 700px) {
+  [dir='rtl'] .mg .row > .cr { --c: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--k))); }
+  [dir='rtl'] .mg .row > .cl { --c: polygon(0 0, 100% var(--k), 100% 100%, 0 100%); }
+  [dir='rtl'] .mg .cover .portrait { --c: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 60px)); margin: -5px -5px 0; }
+  [dir='rtl'] .mg .b-cover .a { inset-inline-end: 62px; bottom: -16px; }
+  [dir='rtl'] .mg .b-cover .b { inset-inline-end: 52px; bottom: -30px; }
+  [dir='rtl'] .mg .truth .art { padding: 40px 16px 64px; }
+}
+@media print {
+  [dir='rtl'] .mg { --text: 'IBM Plex Sans Arabic', 'Plex Print', sans-serif; }
+  [dir='rtl'] .mg .cv { font-size: 8.8pt; line-height: 1.36; }
+  [dir="rtl"] .mg .cv section { margin-top: 5pt; }
+}
+[dir='rtl'] .mg .turn { scale: -1 1; }
+
+/* The menu stays on one line while the Arabic font is still loading, so the page does not jump */
+@media (min-width: 380px) and (max-width: 700px) { [dir='rtl'] .mg .top nav { flex-wrap: nowrap; white-space: nowrap; } }

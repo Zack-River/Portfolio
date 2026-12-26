@@ -1,157 +1,145 @@
 {
   "project": {
     "id": "karbala",
-    "title": "Karbala Awareness Platform",
-    "label": "Case Study / Educational Platform",
+    "title": "Qarbla",
     "language": "en",
     "direction": "ltr",
-    "subtitle": "An Arabic-first educational season that turns thirteen nights of content into a navigable, measurable learning experience.",
-    "metaDescription": "The Karbala source describes a Next.js platform with public content, timed quizzes, quiz analytics, visitor analytics, an admin dashboard, and a managed Supabase gallery.",
-    "role": [],
+    "subtitle": "Thirteen nights of Arabic content that visitors read, listen to and answer quizzes on.",
+    "metaDescription": "How Qarbla was built: an Arabic-first learning season with timed quizzes, answers protected by the database and grading on the server.",
+    "role": [
+      "Backend owner, working with a team"
+    ],
     "coreStack": [
       "Next.js",
       "TypeScript",
       "Tailwind CSS",
-      "Supabase PostgreSQL",
-      "Supabase Auth",
-      "Supabase Storage"
+      "Supabase",
+      "PostgreSQL"
     ],
     "heroImage": "/projects/QarbalaCover.webp",
-    "heroImageAlt": "Karbala Awareness Platform project cover",
+    "heroImageAlt": "Qarbla project cover",
     "ui": {
       "backToProjects": "Back to Projects",
       "back": "Back",
       "languageStatus": "Language",
       "switchLanguage": "العربية",
       "caseStudy": "Case Study",
-      "heroEyebrow": "Case Study / Educational Platform",
       "roleLabel": "My role",
       "contextLabel": "Context",
-      "contextValue": "Portfolio catalog project",
-      "stackLabel": "Core stack"
+      "stackLabel": "Core stack",
+      "heroEyebrow": "Case Study",
+      "contextValue": "Freelance product"
     }
   },
   "sections": [
     {
       "id": "01",
-      "eyebrow": "01 / The hook",
-      "title": "The idea looked simple",
+      "eyebrow": "01",
+      "title": "A season, not a website",
       "paragraphs": [
-        "A content season can be published as a set of pages, but that does not make it feel like a journey."
+        "The content arrives over thirteen nights. Each night has something to read, something to hear and something to answer, so the design had to guide a visitor through a sequence instead of leaving them in a menu."
       ],
-      "primaryImage": "Opening scene that establishes the product tension"
+      "primaryImage": "/projects/karbala/03-Home-Nights.webp",
+      "imageAlt": "The nights of the season"
     },
     {
       "id": "02",
-      "eyebrow": "02 / The goal",
-      "title": "The experience the product needed",
+      "eyebrow": "02",
+      "title": "Arabic from the first line",
       "paragraphs": [
-        "The product goal was to let visitors browse the season, explore all nights, read content, access resources, listen to recordings, view cards, and participate in timed quizzes while administrators manage the material."
+        "The product is read from right to left, mostly on phones. That was the starting point, not a translation added at the end."
       ],
-      "primaryImage": "Target user journey or primary product surface"
+      "primaryImage": "/projects/karbala/07-Magales-Page.webp",
+      "imageAlt": "The majalis page"
     },
     {
       "id": "03",
-      "eyebrow": "03 / Reality check",
-      "title": "The constraint underneath",
+      "eyebrow": "03",
+      "title": "A quiz is only fair if nobody can peek",
       "paragraphs": [
-        "Arabic-first, RTL-first, mobile-first content must remain readable while quiz timing, grading, media, and admin operations stay trustworthy."
+        "Hiding the answers in the interface is not enough, because anyone can open the network tab. So the rule sits in the database: questions cannot be read before the quiz opens.",
+        "When they are read, the field that marks the correct answer is removed before anything reaches the browser."
       ],
-      "primaryImage": "Domain constraint or edge-case visual"
+      "primaryImage": "/projects/karbala/12-Admin-Quizes.webp",
+      "imageAlt": "Managing the quizzes",
+      "flow": [
+        "Before opening → the database returns no questions",
+        "During the quiz → questions without the correct answers",
+        "On submit → the server grades, then saves"
+      ]
     },
     {
       "id": "04",
-      "eyebrow": "04 / The original plan",
-      "title": "A credible first model",
+      "eyebrow": "04",
+      "title": "The clock belongs to the server",
       "paragraphs": [
-        "The project combines Next.js App Router routes, Supabase PostgreSQL/Auth/Storage, public content components, quiz state, analytics, and an admin surface for the season's data."
+        "A timer in the browser can be paused. The time limit is checked again on the server when the answers arrive, with fifteen seconds of grace for a slow connection."
       ],
-      "primaryImage": "First flow or architecture diagram"
+      "primaryImage": "/projects/karbala/20-Admin-Quizes-Form.webp",
+      "imageAlt": "Setting up a timed quiz"
     },
     {
       "id": "05",
-      "eyebrow": "05 / When things started breaking",
-      "title": "The friction of real use",
+      "eyebrow": "05",
+      "title": "The people who run it are not developers",
       "paragraphs": [
-        "The documented system has to protect quiz answers until submission, enforce schedule and late-submit rules, manage gallery storage, and recover once from stale deployment chunks."
+        "Nights, cards, recordings, quizzes and the gallery are all managed from one admin area. A new night does not need a developer or a release."
       ],
-      "primaryImage": "Broken state, issue capture, or boundary case"
+      "primaryImage": "/projects/karbala/08-Admin-Home.webp",
+      "imageAlt": "The admin home"
     },
     {
       "id": "06",
-      "eyebrow": "06 / Failed experiments",
-      "title": "The reasonable fixes that needed revision",
+      "eyebrow": "06",
+      "title": "Permissions in one place",
       "paragraphs": [
-        "The documented system has to protect quiz answers until submission, enforce schedule and late-submit rules, manage gallery storage, and recover once from stale deployment chunks."
+        "46 row-level security policies cover 17 tables. Visitors can read what is published, administrators can change it, and the database refuses everything else, even if a page forgets to ask."
       ],
-      "primaryImage": "Before/after experiment or regression"
-    },
-    {
-      "id": "07",
-      "eyebrow": "07 / The turning point",
-      "title": "The deeper system problem",
-      "paragraphs": [
-        "The platform became more than a content site when each public interaction needed a corresponding state, policy, or operational workflow."
-      ],
-      "primaryImage": "Fragmented responsibility visual"
-    },
-    {
-      "id": "08",
-      "eyebrow": "08 / One source of truth",
-      "title": "Rebuilding the boundaries",
-      "paragraphs": [
-        "The source separates public routes, admin routes, API routes, Supabase migrations and RLS, storage helpers, quiz components, and shared types so content operations do not leak into the learner experience."
-      ],
-      "primaryImage": "Canonical architecture or workflow"
-    },
-    {
-      "id": "09",
-      "eyebrow": "09 / Performance or reliability",
-      "title": "Product quality under real conditions",
-      "paragraphs": [
-        "The documented deployment process explicitly treats standalone static assets as part of runtime correctness; missing them can cause ChunkLoadError or 404s."
-      ],
-      "primaryImage": "Scoped benchmark, test evidence, or reliability check"
-    },
-    {
-      "id": "10",
-      "eyebrow": "10 / The product",
-      "title": "What emerged",
-      "paragraphs": [
-        "The result is a public season experience with nights, cards, resources, quizzes, gallery, and an admin dashboard for managing the same content."
-      ],
-      "primaryImage": "Final product surface"
-    },
-    {
-      "id": "11",
-      "eyebrow": "11 / The result",
-      "title": "What changed and what remains open",
-      "paragraphs": [
-        "Karbala is best presented as a structured educational product whose trust comes from content flow, quiz safeguards, analytics, and operational control—not only from its visual theme."
-      ],
-      "primaryImage": "Outcome or handoff evidence"
+      "primaryImage": "/projects/karbala/11-Admin-Nights.webp",
+      "imageAlt": "Managing the nights"
     }
   ],
   "gallery": {
-    "eyebrow": "Gallery / selected views",
-    "title": "A few scenes from the journey",
-    "description": "Supporting visuals that reinforce the story without replacing evidence.",
+    "eyebrow": "",
+    "title": "More screens",
+    "description": "",
     "items": [
-      "Primary product view",
-      "Interaction detail",
-      "Constraint or issue view",
-      "Final result"
+      {
+        "src": "/projects/karbala/01-Home-Hero.webp",
+        "alt": "The opening screen",
+        "caption": "The opening screen"
+      },
+      {
+        "src": "/projects/karbala/06-Cards-Page.webp",
+        "alt": "Cards",
+        "caption": "Cards"
+      },
+      {
+        "src": "/projects/karbala/04-Home-Gallery.webp",
+        "alt": "The gallery",
+        "caption": "The gallery"
+      },
+      {
+        "src": "/projects/karbala/09-Admin-Season.webp",
+        "alt": "Season settings",
+        "caption": "Season settings"
+      },
+      {
+        "src": "/projects/karbala/17-Admin-Gallery.webp",
+        "alt": "Managing the gallery",
+        "caption": "Managing the gallery"
+      },
+      {
+        "src": "/projects/karbala/14-Admin-Resources.webp",
+        "alt": "Managing resources",
+        "caption": "Managing resources"
+      }
     ]
   },
   "cta": {
-    "eyebrow": "Next",
-    "title": "Should we solve the next problem?",
+    "eyebrow": "",
+    "title": "",
     "label": "Explore more projects",
     "href": "/projects"
-  },
-  "editorialGuardrails": [
-    "The source describes implementation and deployment checks but does not provide a public learning-outcome benchmark. Avoid claiming retention or conversion improvements as measured results.",
-    "Do not convert catalog descriptions into measured outcomes without a source.",
-    "Keep implementation role empty until a project source documents it."
-  ]
+  }
 }
