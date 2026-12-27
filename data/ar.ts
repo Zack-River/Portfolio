@@ -176,6 +176,7 @@ const AR: Words = {
   'Military service': 'الخدمة العسكرية', 'Serving now, expected to finish around April 2028.': 'أؤديها الآن، ومن المتوقع أن تنتهي قرب أبريل 2028.',
 
   // About
+  'Me, without the ink.': 'أنا، من غير حبر.', 'Photo of Abdallah Wageeh, smiling, with dark curly hair and a black shirt and jacket': 'صورة عبدالله وجيه مبتسمًا، بشعر أسود مجعد وقميص وسترة سوداوين',
   'About me': 'عني', 'I am Abdallah Wageeh. Most people meet me as Zack River.': 'أنا عبدالله وجيه، وأغلب الناس يعرفونني باسم Zack River.', 'The person behind the panels': 'الشخص الذي خلف اللوحات',
   'I am a software engineer in Qalyubia, and backends are where I am happiest: the data model, the rules about who may do what, and the jobs that run when nobody is looking.': 'أنا مهندس برمجيات في القليوبية، وأكثر ما أستمتع به هو الأنظمة الخلفية: نموذج البيانات، وقواعد من يحق له ماذا، والمهام التي تعمل دون أن يراها أحد.',
   'I also design and build the screens. It keeps me honest, because every decision in the backend is eventually something a person has to wait for, read or press.': 'وأصمم الشاشات وأبنيها أيضًا. هذا يبقيني واقعيًا، لأن كل قرار في الخلفية يصبح في النهاية شيئًا ينتظره شخص أو يقرؤه أو يضغط عليه.',

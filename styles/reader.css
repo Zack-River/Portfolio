@@ -93,6 +93,17 @@
 .mg .papers .btn { margin-top: auto; }
 
 /* About */
+/* The one real photo: grey beside the drawing, in colour under the pointer. Touch screens cannot hover, so they get the colour */
+.mg .about .photo { float: inline-end; width: clamp(170px, 19vw, 250px); margin: 4px 0 16px; margin-inline-start: 28px; }
+.mg .about .photo img { display: block; width: 100%; height: auto; border: 5px solid var(--ink); }
+.mg .about .photo figcaption { margin-top: 8px; font-weight: 700; }
+.mg .about .go { clear: both; }
+@media (hover: hover) {
+  .mg .about .photo img { filter: grayscale(1) contrast(1.1); transition: filter .35s; }
+  .mg .about .photo:hover img { filter: none; }
+}
+@media (prefers-reduced-motion: reduce) { .mg .about .photo img { transition: none; } }
+@media (max-width: 560px) { .mg .about .photo { float: none; width: 230px; margin-inline-start: 0; } }
 .mg .about .art { aspect-ratio: 4 / 5; }
 .mg .about .art img { position: absolute; inset: 0; object-position: 50% 20%; }
 .mg .prose p { font-size: 18px; max-width: 36em; }

@@ -101,6 +101,8 @@ They are always `aria-hidden`, and the same message must also exist as normal te
 
 **The character.** The portrait is inked by `art/ink.py`: solid blacks, dots for mid tones, clean lines. It appears in two places only: the home cover and the top of About, once each. Do not stretch it, recolour it or place it on a busy background.
 
+**The photo.** One real photo of me, greyscale and turning to colour on hover (always in colour on touch screens), with a 5px ink border, beside the drawing on About (`public/art/abdallah-photo.webp`). Nowhere else, and never on the CV.
+
 **Everything else is drawn.** A feeling is an object, not a face: a suitcase that will not close, a blown fuse, empty chairs (`components/Reactions.tsx`). A result is a place: the street in `components/story/Street.tsx`. Same 5 to 6px ink line, flat black, lime for the one thing to look at. If a sentence already says it, leave the drawing out.
 
 To ink new art, run it through the same script so every picture matches. Dot spacing is 9px at 1400px wide, 7px at 760px.
