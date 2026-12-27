@@ -408,13 +408,21 @@
 .mg .desk-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px; margin-bottom: 24px; }
 .mg .desk-title h2 { margin-bottom: 0; }
 .mg .keys { display: flex; align-items: center; gap: 12px; flex-direction: row-reverse; min-height: 72px; }
-.mg .keys button { width: 112px; height: 68px; cursor: pointer; transform: rotate(-9deg); }
+.mg .keys button { width: 72px; height: 72px; cursor: pointer; }
 .mg .keys button:disabled { cursor: default; }
-.mg .keys path { fill: #8a8a8a; }
-.mg .keys .ring { fill: none; stroke: #8a8a8a; stroke-width: 6; }
+.mg .keys svg { display: block; width: 100%; }
+.mg .keys path { fill: var(--paper); }
 .mg .keys button:is(:hover, :focus-visible, :disabled) path { fill: var(--spot); }
-.mg .keys button:is(:hover, :focus-visible, :disabled) .ring { fill: none; stroke: var(--spot); }
 .mg .keys p { color: var(--paper); font: 600 18px/1.35 var(--voice); max-width: 19em; }
+/* On phones and tablets the keys stay beside the title, and what I say goes under both */
+@media (max-width: 1000px) {
+  .mg .desk-title { gap: 0 12px; }
+  .mg .desk-title h2 { flex: 1 1 0; min-width: 0; }
+  .mg .keys { display: contents; }
+  .mg .keys button { flex: none; width: 60px; height: 60px; }
+  .mg .keys p { flex: 1 0 100%; max-width: none; }
+  .mg .keys p:not(:empty) { margin-top: 10px; }
+}
 .mg .keep { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--gut); margin-top: 24px; }
 .mg .keep :is(label, p) { grid-column: 1 / -1; }
 .mg .keep label { font-weight: 700; }
