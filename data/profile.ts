@@ -101,7 +101,7 @@ export const ROAD = [
   { when: 'Oct 2022', title: 'Computer science', text: 'Started my degree, focused on software engineering and backend architecture.' },
   { when: 'Apr 2024', title: 'DEPI', text: 'Six months of C#, ASP.NET and SQL Server. Built a full web application with ASP.NET MVC.' },
   { when: 'Jun 2025', title: 'NTI', text: 'The MEAN stack. Built an Instagram clone, a music streaming backend and, with a team, a food-delivery platform.' },
-  { when: '2025', title: 'Freelance', text: 'Client work begins: Streamflow and Qarbla, then BeePlayer, Ta3allam and a run of websites. From September, a remote role at Pointer Advertising too.' },
+  { when: '2025', title: 'Freelance', text: 'Client work begins: Qarbla, then BeePlayer, Ta3allam and a run of websites. Streamflow grows from a training project into a full-stack platform. From September, a remote role at Pointer Advertising too.' },
   { when: 'Jun 2026', title: 'Graduated', text: 'Finished with Very Good. Ding, the graduation project, was graded Excellent.' },
   { when: 'Late 2026', title: 'Military service', text: 'Serving now, expected to finish around April 2028.' },
 ];
