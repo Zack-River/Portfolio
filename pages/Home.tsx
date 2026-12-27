@@ -1,7 +1,7 @@
 import React, { Suspense } from 'react';
 import { PAGES } from '../data/pages';
 import { Link, useLanguage } from '../lib/i18n';
-import { HOME_WORK, VOICES } from '../data/profile';
+import { HOME_LEAD, HOME_WORK, VOICES } from '../data/profile';
 import { PROJECTS } from '../data/projects';
 import { Bubble, Panel } from '../components/art';
 import Cover from '../components/Cover';
@@ -10,6 +10,19 @@ import { VoiceNotes } from '../components/Sections';
 import Keys from '../components/Keys';
 import { pictureOf } from '../lib/pictures';
 import { usePage } from '../components/Layout';
+
+const Work: React.FC<{ id: string; cut?: string; className?: string }> = ({ id, cut, className = '' }) => {
+  const { t } = useLanguage();
+  const project = PROJECTS.find((p) => p.id === id)!;
+  return (
+    <Panel cut={cut} className={`work ${className}`}>
+      <Link to={`/projects/${id}`}>
+        <img {...pictureOf(project.image, '800px')} loading="lazy" alt="" />
+        <span className="caption"><b>{t(project.title)}</b>{t(project.kind)}</span>
+      </Link>
+    </Panel>
+  );
+};
 
 const Home: React.FC = () => {
   const { lang, t } = useLanguage();
@@ -30,19 +43,10 @@ const Home: React.FC = () => {
     <Suspense fallback={null}>
     <section className="page night" id="works">
       <div className="desk-title"><h2>{t('Also on my desk')}</h2><Keys /></div>
+      <div className="row"><Work id={HOME_LEAD} /></div>
       {[HOME_WORK.slice(0, 2), HOME_WORK.slice(2)].map((pair, r) => (
         <div className="row" key={r}>
-          {pair.map(({ id, cut }, i) => {
-            const project = PROJECTS.find((p) => p.id === id)!;
-            return (
-              <Panel key={id} cut={cut} className={`work ${(r + i) % 2 ? 'w4' : 'w6'}`}>
-                <Link to={`/projects/${id}`}>
-                  <img {...pictureOf(project.image, '800px')} loading="lazy" alt="" />
-                  <span className="caption"><b>{t(project.title)}</b>{t(project.kind)}</span>
-                </Link>
-              </Panel>
-            );
-          })}
+          {pair.map(({ id, cut }, i) => <Work key={id} id={id} cut={cut} className={(r + i) % 2 ? 'w4' : 'w6'} />)}
         </div>
       ))}
       <Link to="/projects" className="btn big">{t('See all work')}</Link>

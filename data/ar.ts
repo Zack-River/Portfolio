@@ -14,7 +14,7 @@ const AR: Words = {
   'Abdallah Wageeh (Zack River) | Software Engineer in Qalyubia, Egypt': 'عبدالله وجيه (Zack River) | مهندس برمجيات في القليوبية',
   'Abdallah Wageeh (Zack River) is a software engineer in Qalyubia, Egypt, building backend systems and full-stack products with Node.js, NestJS, React and PostgreSQL.': 'عبدالله وجيه (Zack River) مهندس برمجيات في القليوبية، يبني الأنظمة الخلفية والمنتجات الكاملة باستخدام Node.js وNestJS وReact وPostgreSQL.',
   'Projects and case studies | Zack River, Software Engineer': 'المشاريع ودراسات الحالة | Zack River، مهندس برمجيات',
-  'Fourteen case studies by Abdallah Wageeh (Zack River): backends, desktop apps and websites, each with the problem, the decisions and the measured result.': 'أربع عشرة دراسة حالة من عبدالله وجيه (Zack River): أنظمة خلفية وتطبيقات سطح مكتب ومواقع، مع المشكلة والقرارات والنتيجة المقيسة في كل منها.',
+  'Fifteen case studies by Abdallah Wageeh (Zack River): backends, desktop apps and websites, each with the problem, the decisions and the measured result.': 'خمس عشرة دراسة حالة من عبدالله وجيه (Zack River): أنظمة خلفية وتطبيقات سطح مكتب ومواقع، مع المشكلة والقرارات والنتيجة المقيسة في كل منها.',
   'Backend and full-stack development services | Zack River': 'خدمات تطوير الأنظمة الخلفية والمنتجات الكاملة | Zack River',
   'Backends and APIs, full-stack products, data design, interface design, security and deployment, by Abdallah Wageeh (Zack River).': 'أنظمة خلفية وواجهات برمجية، ومنتجات كاملة، وتصميم البيانات والواجهات، والحماية والنشر، مع عبدالله وجيه (Zack River).',
   'About Abdallah Wageeh (Zack River), Software Engineer in Egypt': 'عن عبدالله وجيه (Zack River)، مهندس برمجيات من مصر',
@@ -171,7 +171,7 @@ const AR: Words = {
   'Computer science': 'علوم الحاسب', 'Started my degree, focused on software engineering and backend architecture.': 'بدأت دراستي مع التركيز على هندسة البرمجيات وبنية الأنظمة الخلفية.',
   DEPI: 'مبادرة رواد مصر الرقمية', 'Six months of C#, ASP.NET and SQL Server. Built a full web application with ASP.NET MVC.': 'ستة أشهر مع C#‎ وASP.NET وSQL Server. بنيت تطبيق ويب كاملًا باستخدام ASP.NET MVC.',
   NTI: 'المعهد القومي للاتصالات', 'The MEAN stack. Built an Instagram clone, a music streaming backend and, with a team, a food-delivery platform.': 'تقنيات MEAN. بنيت نسخة من Instagram، ونظامًا خلفيًا لبث الموسيقى، ومع فريق منصة لتوصيل الطعام.',
-  Freelance: 'العمل الحر', 'Client work begins: Streamflow and Qarbla, then BeePlayer and a run of websites. From September, a remote role at Pointer Advertising too.': 'بداية العمل مع العملاء: Streamflow وQarbla، ثم BeePlayer ومجموعة من المواقع. ومن سبتمبر، وظيفة عن بُعد في Pointer Advertising أيضًا.',
+  Freelance: 'العمل الحر', 'Client work begins: Streamflow and Qarbla, then BeePlayer, Ta3allam and a run of websites. From September, a remote role at Pointer Advertising too.': 'بداية العمل مع العملاء: Streamflow وQarbla، ثم BeePlayer وTa3allam ومجموعة من المواقع. ومن سبتمبر، وظيفة عن بُعد في Pointer Advertising أيضًا.',
   Graduated: 'التخرج', 'Finished with Very Good. Ding, the graduation project, was graded Excellent.': 'تخرجت بتقدير جيد جدًا، وحصل مشروع التخرج Ding على ممتاز.',
   'Military service': 'الخدمة العسكرية', 'Serving now, expected to finish around April 2028.': 'أؤديها الآن، ومن المتوقع أن تنتهي قرب أبريل 2028.',
 
