@@ -1,4 +1,5 @@
 import fs from 'fs';
+import crypto from 'crypto';
 import path from 'path';
 import postcss from 'postcss';
 import { fileURLToPath, pathToFileURL } from 'url';
@@ -8,6 +9,9 @@ import { CV, SKILLS } from '../data/profile';
 import { PROJECTS } from '../data/projects';
 import STORY_AR from '../data/story.ar';
 import { STOPS } from '../data/story';
+import { projectTitle } from '../lib/titles';
+import { writePlainText } from './plain-text';
+import { structuredData } from './structured-data';
 import { missing as missingHere, pathIn, translator, type Lang } from '../lib/translate';
 
 /**
@@ -30,26 +34,31 @@ interface Page {
   code: string;
   image?: string;
   article?: boolean;
+  /** Another form of the same page, as plain text. */
+  text?: string;
+  /** Pictures on the page, for picture search. */
+  pictures?: string[];
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /** Every page in one language. `code` is the file that holds the page, so its script can be asked for early. */
+const words = { en: translator(), ar: translator({ ...AR, ...STORY_AR }) };
 function pagesIn(lang: Lang): Page[] {
-  const t = translator(lang === 'ar' ? { ...AR, ...STORY_AR } : undefined);
+  const t = words[lang];
   const plain: [keyof typeof PAGES, string][] = [
     ['/', 'Home'], ['/projects', 'Work'], ['/services', 'Services'], ['/about', 'About'], ['/cv', 'Cv'], ['/contact', 'Contact'], ['/story', 'Story'], ['/story/last', 'StoryLast'],
   ];
   const pages: Page[] = plain.map(([path, code]) => ({ path, lang, code, title: t(PAGES[path][0]), description: t(PAGES[path][1]) }));
   for (const s of STOPS) {
     const project = PROJECTS.find((x) => x.id === s.id)!;
-    pages.push({ path: `/story/${s.id}`, lang, code: 'StoryStop', image: project.cover, article: true, title: `${t(s.place)} | ${t(project.title)} | Zack River`, description: t(s.what) });
+    pages.push({ path: `/story/${s.id}`, lang, code: 'StoryStop', image: `/previews/${s.id}.jpg`, article: true, title: `${t(s.place)} | ${t(project.title)} | Zack River`, description: t(s.what) });
   }
   for (const x of PROJECTS) {
     const study = JSON.parse(fs.readFileSync(path.join(ROOT, `data/content/${x.id}/content.${lang}.json`), 'utf-8')).project;
     pages.push({
-      path: `/projects/${x.id}`, lang, code: 'ProjectPage', image: x.cover, article: true,
-      title: `${t(x.title)} | Zack River`, description: study.metaDescription,
+      path: `/projects/${x.id}`, lang, code: 'ProjectPage', image: `/previews/${x.id}.jpg`, article: true, text: `${pathIn(lang, `/projects/${x.id}`)}.md`,
+      pictures: [...new Set([x.image, ...x.screens.map((s) => s.src)])], title: projectTitle(t, x), description: study.metaDescription,
     });
   }
   return pages;
@@ -85,6 +94,21 @@ const fontsOf = (page: Page) => FONTS[page.lang].slice(0, page.path === '/' && p
 const pages = [...pagesIn('en'), ...pagesIn('ar')];
 const urlOf = (lang: Lang, path: string) => SITE_URL + pathIn(lang, path);
 
+/**
+ * The day the words of a page last changed. Search engines stop trusting dates that move with every build,
+ * so data/updated.json remembers what each page said. Commit it with the change.
+ */
+const UPDATED = path.join(ROOT, 'data/updated.json');
+const before: Record<string, [string, string]> = fs.existsSync(UPDATED) ? JSON.parse(fs.readFileSync(UPDATED, 'utf-8')) : {};
+const updated: Record<string, [string, string]> = {};
+const today = new Date().toISOString().slice(0, 10);
+function updatedOf(page: Page, body: string) {
+  const address = pathIn(page.lang, page.path);
+  const says = crypto.createHash('sha1').update(page.title + page.description + body.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')).digest('hex').slice(0, 12);
+  updated[address] = before[address]?.[0] === says ? before[address] : [says, today];
+  return updated[address][1];
+}
+
 function render(base: string, page: Page, body: string) {
   const url = urlOf(page.lang, page.path);
   const put = (html: string, pattern: RegExp, value: string) => {
@@ -101,6 +125,10 @@ function render(base: string, page: Page, body: string) {
   html = tag(html, 'property', 'og:url', url);
   if (page.article) html = tag(html, 'property', 'og:type', 'article');
   if (page.image) html = tag(html, 'property', 'og:image', SITE_URL + page.image);
+  html = tag(html, 'property', 'og:image:alt', page.title);
+  if (page.lang === 'ar') html = tag(html, 'property', 'og:locale', 'ar_EG');
+  html = put(html, /<!--facts-->/, `<script type="application/ld+json">${structuredData({ ...page, image: SITE_URL + (page.image ?? '/art/zack-cover.jpg'), updated: updatedOf(page, body) }, words[page.lang])}</script>`);
+  if (page.text) html = html.replace('</head>', () => `<link rel="alternate" type="text/markdown" href="${page.text}" /></head>`);
   html = put(html, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" />`);
   html = html.replace('</head>', () => `${(['en', 'ar'] as const).map((l) => `<link rel="alternate" hreflang="${l}" href="${urlOf(l, page.path)}" />`).join('')}<link rel="alternate" hreflang="x-default" href="${urlOf('en', page.path)}" /></head>`);
   if (page.lang === 'ar') html = put(html, /<html lang="en" dir="ltr"/, '<html lang="ar" dir="rtl"');
@@ -111,8 +139,7 @@ function render(base: string, page: Page, body: string) {
 }
 
 const indexPath = path.join(DIST, 'index.html');
-let base = fs.readFileSync(indexPath, 'utf-8')
-  .replace(/(<script type="application\/ld\+json">)([^]*?)(<\/script>)/, (_, open, json, close) => open + JSON.stringify(JSON.parse(json)) + close);
+let base = fs.readFileSync(indexPath, 'utf-8');
 
 // The rules a page needs at first go inside it, so the first paint waits for no other file.
 // The full stylesheet follows with the scripts.
@@ -161,7 +188,7 @@ for (const page of pages) {
 fs.writeFileSync(
   path.join(DIST, '404.html'),
   render(base, { path: '/404', lang: 'en', code: 'ProjectPage', title: 'Page not found | Zack River', description: 'This page does not exist.' }, await draw('/404'))
-    .replace(/<link rel="(canonical|alternate)"[^>]*>/g, '').replace('</title>', '</title><meta name="robots" content="noindex" />'),
+    .replace(/<link rel="(canonical|alternate)"[^>]*>|<script type="application\/ld\+json">[^]*?<\/script>/g, '').replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex" />'),
 );
 fs.rmSync(path.join(DIST, '.vite'), { recursive: true });
 
@@ -170,11 +197,13 @@ for (const page of pages) {
   if (/[\0\ufffd]/.test(text)) throw new Error(`Broken characters in ${pathIn(page.lang, page.path)}`);
 }
 
-const today = new Date().toISOString().slice(0, 10);
+delete updated['/404'];
+fs.writeFileSync(UPDATED, `{\n${Object.entries(updated).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}\n`);
+writePlainText(ROOT, DIST, words);
 fs.writeFileSync(
   path.join(DIST, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
-    .map((x) => `  <url><loc>${urlOf(x.lang, x.path)}</loc><lastmod>${today}</lastmod></url>`)
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${pages
+    .map((x) => `  <url><loc>${urlOf(x.lang, x.path)}</loc><lastmod>${updated[pathIn(x.lang, x.path)][1]}</lastmod>${[...(['en', 'ar'] as const).map((l) => [l, l] as const), ['x-default', 'en'] as const].map(([name, l]) => `<xhtml:link rel="alternate" hreflang="${name}" href="${urlOf(l, x.path)}"/>`).join('')}${(x.pictures ?? []).map((src) => `<image:image><image:loc>${SITE_URL}${encodeURI(src)}</image:loc></image:image>`).join('')}</url>`)
     .join('\n')}\n</urlset>\n`,
 );
 // Names of tools and products stay as they are in every language

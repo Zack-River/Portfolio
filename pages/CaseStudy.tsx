@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLanguage } from '../lib/i18n';
 import { loadStudy, VISUALS, type Locale, type Section, type Study } from '../data/caseStudy';
 import type { Project, Shot, TestCase } from '../data/projects';
+import { projectTitle } from '../lib/titles';
 import { briefOf, type Brief } from '../data/story';
 import { Bubble, FocusLines } from '../components/art';
 import { Numbers, UseCases, UserStory } from '../components/story/Record';
@@ -86,7 +87,7 @@ const Reader: React.FC<{ study: Study; project: Project; locale: Locale }> = ({ 
   const art = VISUALS[project.id];
   const stop = briefOf(project.id);
   const name = t(project.title);
-  usePage(`${name} | Zack River`, info.metaDescription);
+  usePage(projectTitle(t, project), info.metaDescription);
 
   const hero: Shot = { src: project.image, caption: `${name}${t(', ')}${locale === 'en' ? project.kind.toLowerCase() : t(project.kind)}` };
   const picture = (s: Section): Shot | undefined => {

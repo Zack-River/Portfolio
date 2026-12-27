@@ -109,7 +109,7 @@ const Contact: React.FC = () => {
           <div><dt>{t('Phone')}</dt><dd><a href={`tel:${PROFILE.phone.replace(/ /g, '')}`} dir="ltr">{PROFILE.phone}</a></dd></div>
           <div><dt>{t('WhatsApp')}</dt><dd><a href={PROFILE.whatsapp} target="_blank" rel="noreferrer">{t('Open a chat')}</a></dd></div>
           <div><dt>{t('Where')}</dt><dd>{t(PROFILE.city)}{t('. I work remotely.')}</dd></div>
-          <div><dt>{t('Elsewhere')}</dt><dd className="links">{SITE.social.map((s) => <a key={s.name} href={s.url} target="_blank" rel="noreferrer">{t(s.name)}</a>)}</dd></div>
+          <div><dt>{t('Elsewhere')}</dt><dd className="links">{SITE.social.map((s) => <a key={s.name} href={s.url} target="_blank" rel="me noreferrer">{t(s.name)}</a>)}</dd></div>
         </dl>
       </section>
     </>

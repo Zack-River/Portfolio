@@ -6,7 +6,7 @@
     "language": "en",
     "direction": "ltr",
     "subtitle": "How a simple idea for teaching Arabic letterforms grew into a desktop system that keeps the hand’s motion and the real type outline in the same story.",
-    "metaDescription": "An engineering case study about turning shaped Arabic text into replayable stroke lessons without losing the authentic type outline or control over export.",
+    "metaDescription": "How Abjad turns Arabic text into stroke lessons a student can replay, and how one frame went from 256.53 ms to 2.22 ms.",
     "role": [
       "Product Engineering",
       "Desktop Architecture",

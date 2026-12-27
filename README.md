@@ -46,3 +46,13 @@ Small copies of the character art come from `node scripts/phone-art.mjs`. Run it
 ## Built with
 
 React, TypeScript, Vite and plain CSS. Movement uses browser features only, and the sounds are generated in the browser, except one short recording of a page turn, so there are no animation or audio libraries.
+
+## Search engines and AI agents
+
+The build writes all of this from the same data as the pages, so there is nothing to update by hand:
+
+- Titles, descriptions, link previews and structured data for each page (`scripts/generate-html.ts`, `scripts/structured-data.ts`)
+- `sitemap.xml`, with both languages, pictures and real dates. The dates come from `data/updated.json`: commit it with your change
+- `llms.txt`, `llms-full.txt` and a Markdown copy of each project, such as `/projects/abjad.md` (`scripts/plain-text.ts`)
+
+After a deploy, `npm run announce` tells Bing and the other IndexNow search engines what changed.

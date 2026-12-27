@@ -53,7 +53,7 @@ const Cover: React.FC = () => {
       </Panel>
       <div className="title">
         <h1>
-          <span className="sr-only">Zack River</span>
+          <span className="sr-only">{t('Zack River (Abdallah Wageeh)')}</span>
           <svg viewBox="-10 -850 3200 1820" aria-hidden="true">
             {NAME.map((d, i) => <path key={`b${i}`} className="edge" style={{ '--i': i } as React.CSSProperties} d={d} />)}
             {NAME.map((d, i) => <path key={i} className="letter" pathLength={1} style={{ '--i': i } as React.CSSProperties} d={d} />)}

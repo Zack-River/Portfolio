@@ -3,6 +3,7 @@ import { PAGES } from '../data/pages';
 import { Link, useLanguage } from '../lib/i18n';
 import { CV, SKILLS } from '../data/profile';
 import { PROJECTS } from '../data/projects';
+import { QUESTIONS } from '../data/questions';
 import { Habits } from '../components/Mind';
 import Process from '../components/Process';
 import { Panel } from '../components/art';
@@ -36,6 +37,12 @@ const About: React.FC = () => {
       <Habits />
       <Process />
       <Road />
+      <section className="page" id="questions">
+        <h2>{t('Quick answers')}</h2>
+        <dl className="specs">
+          {QUESTIONS.map((q) => <div key={q.ask}><dt>{t(q.ask)}</dt><dd>{t(q.answer)}{q.link && <> <Link to={q.link[0]}>{t(q.link[1])}</Link></>}</dd></div>)}
+        </dl>
+      </section>
       <section className="page tone" id="skills">
         <h2>{t('What I work with')}</h2>
         <dl className="specs sheeted">{SKILLS.map(([k, v]) => <div key={k}><dt>{t(k)}</dt><dd>{list(v.split(', '))}</dd></div>)}</dl>
