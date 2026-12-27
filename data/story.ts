@@ -353,7 +353,7 @@ export const STOPS: Stop[] = [
     says: 'It works on my television. Case closed.',
     turn: '“It works” is a feeling. A test is a fact with a date.',
     story: { as: 'a viewer with only a remote', want: 'every button to do what it says', so: 'I can watch without thinking about the app' },
-    what: 'Quality assurance for a streaming app: the TV app on three systems, then the web app and its API, up to a signed release decision.',
+    what: 'Testing and code work for a streaming app: seven platforms, a backend review, a simpler video player, security fixes and a signed decision on the web release.',
     why: 'A television has no mouse and no keyboard. A lost focus means the viewer is stuck, and a small hole in an API is open to everyone.',
     how: ['Write what should happen before trying anything.', 'Try it, compare, and report only what differs.', 'Automate what must stay true, then sign with the limits written down.'],
     game: { title: 'Three bugs before release', goal: 'Use the remote. When something does not do what the note says, press Report. There are three bugs.', win: 'Three found. The release can be signed, with its limits written down.' },

@@ -472,7 +472,7 @@ Three systems. What happens when something goes wrong?
 
 **User story.** As a viewer with only a remote, I want every button to do what it says, so that I can watch without thinking about the app.
 
-**What.** Quality assurance for a streaming app: the TV app on three systems, then the web app and its API, up to a signed release decision.
+**What.** Testing and code work for a streaming app: seven platforms, a backend review, a simpler video player, security fixes and a signed decision on the web release.
 
 **Why.** A television has no mouse and no keyboard. A lost focus means the viewer is stuck, and a small hole in an API is open to everyone.
 

@@ -1,13 +1,15 @@
 {
   "project": {
-    "subtitle": "Testing a streaming app from the sofa: a remote, a big screen, and one word I had to take back.",
-    "metaDescription": "Quality testing for a streaming app on three TV systems and the web: stuck focus, a 4K screen with a small picture, and an honest sign-off.",
+    "subtitle": "Testing a streaming app from the sofa, then opening its code, and one word I had to take back.",
+    "metaDescription": "Testing a streaming app on seven platforms, then a backend review, a smaller video player, security fixes and an honest sign-off.",
     "role": [
       "Software engineer and QA specialist"
     ],
     "coreStack": [
       "Playwright",
       "TypeScript",
+      "Next.js",
+      "NestJS",
       "Samsung Tizen",
       "Hisense VIDAA",
       "LG webOS"
@@ -29,7 +31,8 @@
       "id": "tv",
       "title": "Three televisions, three opinions",
       "paragraphs": [
-        "Samsung, Hisense and LG all call it a “Back” button, and each one sends a different signal. The same app had to be tested again on each system, because passing on one says very little about the next."
+        "Samsung, Hisense and LG all call it a “Back” button, and each one sends a different signal. The same app had to be tested again on each system, because passing on one says very little about the next.",
+        "Android TV, Android and iPhone came next, each with its own round of tests."
       ],
       "evidence": [
         "Close the on-screen keyboard, and the focus stayed inside the text field. The arrows did nothing. The viewer was stuck.",
@@ -44,10 +47,23 @@
       "title": "Press it twice",
       "paragraphs": [
         "On the web player, the M key muted the sound. Press it again, and it stayed muted. Space had the same kind of problem. A test that presses once would have been happy.",
-        "The cause was a listener holding on to an old state. It was fixed, and a test now presses twice, every time the code changes."
+        "The cause was a listener holding on to an old state. The developer fixed it, and I wrote the test that presses twice."
       ],
       "primaryImage": "/projects/beeplayer/gallery/bug-3.webp",
       "imageAlt": "Bug report, third page"
+    },
+    {
+      "id": "code",
+      "title": "Then I opened the code",
+      "paragraphs": [
+        "The web video player was one file of 1,720 lines: streaming, buttons, menus and data, all together. I split it into smaller parts, and the main file went down to 906. My first version also changed library versions by accident. The developer caught it in review, and it was corrected before the merge.",
+        "All the apps depend on one backend, so I reviewed that too: how it is built, how it handles errors and how it protects data. I sent the findings with evidence. The developer checked them and made changes based on them."
+      ],
+      "evidence": [
+        "The reseller details page failed for valid resellers and broke two workflows. It was one bug. I fixed it, then tested a credit purchase from start to finish.",
+        "The server fetches video and images from outside addresses, so it must refuse unsafe ones. My first fix left a gap. The second passed an independent check.",
+        "Before deleting something, the site now asks a clear question in Arabic or English instead of showing the browser’s plain pop-up."
+      ]
     },
     {
       "id": "lab",

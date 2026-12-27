@@ -223,12 +223,12 @@ export const PROJECTS: Project[] = [
   {
     id: 'beeplayer-qa',
     title: 'BeePlayer',
-    kind: 'Quality assurance for a streaming app',
-    summary: 'Testing for a streaming player: first the TV app on Samsung Tizen, Hisense VIDAA and LG webOS, then the web app and its API, through to a signed release decision.',
+    kind: 'Testing and code fixes for a streaming app',
+    summary: 'A streaming player for TVs, phones and the web. I tested it on seven platforms, reviewed its backend, split up its web video player, wrote security fixes and signed off the web release with its limits.',
     group: 'product',
     role: 'Software engineer and QA specialist',
-    stack: ['Playwright', 'TypeScript', 'Samsung Tizen', 'Hisense VIDAA', 'LG webOS'],
-    built: ['API automation covering an inventory of 132 endpoints', 'Regression, security and performance checks, with limits written down', 'Test case execution log', 'Use case documentation', 'Bug report and certification audit'],
+    stack: ['Playwright', 'TypeScript', 'Next.js', 'NestJS', 'Samsung Tizen', 'Hisense VIDAA', 'LG webOS'],
+    built: ['Tested on Samsung, Hisense, LG, Android TV, Android, iPhone and the web', 'Web video player split into smaller parts: main file from 1,720 lines to 906', 'Backend review of architecture, error handling and security', 'Security fixes for outside video and image addresses, which passed an independent check', 'Playwright tests for the browser and the API, with 132 endpoints sorted by risk first', 'Bug reports, a test log and a web release sign-off with its limits written down'],
     image: '/projects/beeplayer/Cover.webp',
     cover: '/projects/beeplayer/Cover.webp',
     screens: [
