@@ -50,8 +50,8 @@ export const CV = {
       points: [
         'Qarbla, an Arabic learning platform: built the Supabase backend in a team of four, with 17 PostgreSQL tables, 46 row-level security policies and a timed quiz engine graded on the server.',
         'Ta3allam, a course platform built alone with Next.js and Supabase: payments, live sessions and an admin dashboard.',
-        'Streamflow, a music platform: designed 74 REST endpoints in Express and MongoDB, with byte-range audio streaming that answers a jump inside a 183 MB file in 14 ms, and four access roles.',
-        'BeePlayer, a streaming app: mapped 132 API endpoints, automated Playwright tests, and tested web and TV to sign-off.',
+        'Streamflow, a music platform: designed 74 REST endpoints in Express, MongoDB and PostgreSQL, with byte-range audio streaming that answers a jump inside a 183 MB file in 14 ms, and four access roles.',
+        'BeePlayer, a streaming app: tested 7 platforms, reviewed the backend, split up the video player and wrote security fixes.',
         'Websites for consultants, including new pages and about 47 fixes on a WordPress site.',
       ],
     },
