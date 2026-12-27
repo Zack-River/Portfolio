@@ -51,10 +51,10 @@ export const CV = {
       place: 'Independent, Qalyubia',
       period: '2025 – Present',
       points: [
-        'Qarbla, an Arabic learning platform: built the Supabase backend in a team of four, with 17 PostgreSQL tables, 46 row-level security policies and a timed quiz engine graded on the server.',
+        'Qarbla, an Arabic learning platform: Supabase backend in a team of four, 46 security policies, timed quizzes.',
         'Ta3allam, a course platform built alone with Next.js and Supabase: payments, live sessions and an admin dashboard.',
-        'Streamflow, a music platform: designed 74 REST endpoints in Express, MongoDB and PostgreSQL, with byte-range audio streaming that answers a jump inside a 183 MB file in 14 ms, and four access roles.',
-        'BeePlayer, a streaming app: tested 7 platforms, reviewed the backend, split up the video player and wrote security fixes.',
+        'BeePlayer, a streaming app: tested 7 platforms, reviewed the backend, split up the player, wrote security fixes.',
+        'OmniPOS, an offline point of sale built for a customer with .NET: a sale is never half saved.',
         'Websites for consultants, including new pages and about 47 fixes on a WordPress site.',
       ],
     },
@@ -67,8 +67,8 @@ export const CV = {
   ] as { role: string; place?: string; period: string; note?: string; points?: string[] }[],
   projects: [
     { id: 'ding', points: ['Led a team of eight and architected the backend: 224 REST endpoints and 67 PostgreSQL models. Indexes cut the feed query from 136 ms to 6 ms on a million test posts.', 'Built a feed on a Neo4j social graph with Redis caching, real-time chat, sentiment analysis and a local AI companion.'] },
+    { id: 'streamflow', points: ['Personal project: grew from Ghanily, my training backend, into a full-stack app with a frontend teammate.', 'Designed 74 REST endpoints and four roles. Audio streaming answers a jump inside a 183 MB file in 14 ms.', 'Built uploads with admin review and the player, and tripled search speed in a local test on 50,000 songs.'] },
     { id: 'abjad', points: ['Unified text shaping, stroke data and rendering in one pipeline shared by the studio and every export format.', 'Cut frame generation from 256.53 ms to 2.22 ms in a documented benchmark by moving work out of the frame loop.'] },
-    { id: 'omnipos', points: ['Built an offline-first point of sale with atomic transactions and thermal printing that retries in the background.'] },
   ],
   training: [
     { role: 'MEAN Stack Trainee', place: 'National Telecommunication Institute (NTI)', period: 'Jun 2025 – Sep 2025', note: 'Built an Instagram clone, a music streaming backend and, with a team, a food-delivery platform.', certificate: 'https://drive.google.com/file/d/1jctAU3yMyxMliebGVIpWO-4S_IOPUSBF/view?usp=sharing' },
@@ -101,7 +101,7 @@ export const ROAD = [
   { when: 'Oct 2022', title: 'Computer science', text: 'Started my degree, focused on software engineering and backend architecture.' },
   { when: 'Apr 2024', title: 'DEPI', text: 'Six months of C#, ASP.NET and SQL Server. Built a full web application with ASP.NET MVC.' },
   { when: 'Jun 2025', title: 'NTI', text: 'The MEAN stack. Built an Instagram clone, a music streaming backend and, with a team, a food-delivery platform.' },
-  { when: '2025', title: 'Freelance', text: 'Client work begins: Qarbla, then BeePlayer, Ta3allam and a run of websites. Streamflow grows from a training project into a full-stack platform. From September, a remote role at Pointer Advertising too.' },
+  { when: '2025', title: 'Freelance', text: 'Client work begins: Qarbla, then BeePlayer, OmniPOS, Ta3allam and a run of websites. In my own time, Streamflow grows from a training project into a full-stack platform. From September, a remote role at Pointer Advertising too.' },
   { when: 'Jun 2026', title: 'Graduated', text: 'Finished with Very Good. Ding, the graduation project, was graded Excellent.' },
   { when: 'Late 2026', title: 'Military service', text: 'Serving now, expected to finish around April 2028.' },
 ];
