@@ -3,7 +3,7 @@ import { PAGES } from '../data/pages';
 import { Link, useLanguage } from '../lib/i18n';
 import { PROJECTS, type Project } from '../data/projects';
 import { Panel } from '../components/art';
-import { briefOf } from '../data/story';
+import { briefOf, hasStop } from '../data/story';
 import { useDone } from '../lib/progress';
 import Headline from '../components/story/Headline';
 import { UserStory } from '../components/story/Record';
@@ -50,7 +50,7 @@ const All: React.FC = () => {
               <UserStory stop={stopOf(p)} />
               <Headline stop={stopOf(p)} />
               <div className="go">
-                <Link to={`/story/${p.id}`} className="btn play-it">{t(done.includes(p.id) ? 'Play again' : 'Play this chapter')}</Link>
+                {hasStop(p.id) && <Link to={`/story/${p.id}`} className="btn play-it">{t(done.includes(p.id) ? 'Play again' : 'Play this chapter')}</Link>}
                 <Link to={`/projects/${p.id}`} className="btn">{t('Read the case')}</Link>
               </div>
             </div>

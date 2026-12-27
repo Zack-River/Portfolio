@@ -391,8 +391,31 @@ export const PAST: Brief = {
   note: { title: 'Ask why there is a wait', text: 'Before you make the waiting nicer, check if anyone has to wait at all.' },
 };
 
+/** A project with a full page and no stop in the street, so it has no puzzle. */
+export const TA3ALLAM: Brief = {
+  id: 'ta3allam',
+  what: 'An Arabic course platform for a trainer: courses, payments, live sessions, certificates and an admin area.',
+  story: { as: 'a trainer who sells courses', want: 'one place to teach, sell and follow my students', so: 'I can spend my time on the lessons' },
+  results: [
+    { label: 'Admin home opens', before: '1,239 ms', after: '288 ms', bars: [1239, 288] },
+    { label: 'Images on the first visit', before: '960 KB', after: '270 KB', bars: [960, 270] },
+  ],
+  facts: [['26', 'tables, each with row-level security'], ['56', 'payment checks in the test run'], ['34', 'steps in the history of the database']],
+  method: 'One run of the same script on the live site, on 11 and 12 October 2026, so a guide and not a promise. The tables were counted from the project’s own files. The payment checks used a simulated provider.',
+  open: 'Refunds, and continuing a video from the exact second, are not built yet.',
+  cases: [
+    { who: 'A student', does: 'pays, then closes the page too early', gets: 'the course, because the server hears it from the provider' },
+    { who: 'A visitor', does: 'opens the success address without paying', gets: 'nothing' },
+    { who: 'An administrator', does: 'gives a course for one month', gets: 'access that ends by itself, with the notes kept' },
+  ],
+  note: { title: 'Ask the source', text: 'When the answer opens a door, do not take it from the person at the door.' },
+};
+
+/** Only these projects can be played. */
+export const hasStop = (id: string) => STOPS.some((s) => s.id === id);
+
 /** The user story, use cases and numbers of any project. */
-export const briefOf = (id: string): Brief => STOPS.find((s) => s.id === id) ?? PAST;
+export const briefOf = (id: string): Brief => [...STOPS, TA3ALLAM].find((s) => s.id === id) ?? PAST;
 
 /** The last panel: six faults, and the notes that answer them. The first option is the right one. */
 export const FINALE: { says: string; notes: [string, string, string] }[] = [

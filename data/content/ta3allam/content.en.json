@@ -1,0 +1,149 @@
+{
+  "project": {
+    "subtitle": "A site that sells lessons. Then I asked who is allowed to say “paid”.",
+    "metaDescription": "The story of Ta3allam: an Arabic course platform with payments, live sessions, certificates and an admin area, built from the design system to the database.",
+    "role": [
+      "Design system, frontend, backend, database and payments"
+    ],
+    "coreStack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Fawaterak",
+      "Cloudinary",
+      "Playwright"
+    ],
+    "language": "en",
+    "direction": "ltr"
+  },
+  "sections": [
+    {
+      "id": "idea",
+      "title": "It started as two websites",
+      "paragraphs": [
+        "Mohammed Khattab teaches video editing, design and freelancing. There was a personal site, and there was a place for lessons. In October 2026 I joined them into one platform.",
+        "The first version could show a course. A student also needs to buy it, watch it, take notes, join a live session and get a certificate."
+      ],
+      "imageAlt": "The home page",
+      "primaryImage": "/projects/ta3allam/01-home.webp"
+    },
+    {
+      "id": "people",
+      "title": "One course, four points of view",
+      "paragraphs": [
+        "Everyone looks at the same course and needs something else from it. The screen can hide a button. Only the database can refuse."
+      ],
+      "flow": [
+        "Visitor → sees the course, the price and the free lessons",
+        "Student → pays, watches, takes notes, earns the certificate",
+        "Administrator → builds courses, runs offers, helps students",
+        "Owner → sees growth, income and who changed what"
+      ],
+      "imageAlt": "The admin home page, with test data",
+      "primaryImage": "/projects/ta3allam/08-admin-home.webp"
+    },
+    {
+      "id": "paid",
+      "title": "A success page is not a payment",
+      "turn": true,
+      "paragraphs": [
+        "After paying, the browser comes back to a success address. Anyone can type an address. So in Ta3allam that page opens nothing.",
+        "The payment provider sends a signed message. The server checks the signature, then asks the provider itself whether the money arrived. The order, transaction, currency and amount must all match. Only then does one database step record the payment and open the course."
+      ],
+      "imageAlt": "Checkout, with a test course",
+      "primaryImage": "/projects/ta3allam/04-checkout.webp"
+    },
+    {
+      "id": "failed",
+      "title": "The reasonable ideas that failed",
+      "experiments": [
+        {
+          "title": "Trust the documentation",
+          "problem": "Checkout had to recognise a real payment link.",
+          "idea": "Accept only the link and key formats in the provider’s documentation.",
+          "whyItSeemedReasonable": "Strict checks are safer, and the documentation was clear.",
+          "whatFailed": "The live service sent a shorter link and an 18-character key. My check refused both. My first fix covered only the link.",
+          "whatWeLearned": "Be strict about where a link leads, not about how a key looks. The test provider now copies the real replies."
+        },
+        {
+          "title": "Lock what you need, when you need it",
+          "problem": "Starting a checkout and confirming a payment touch the same rows.",
+          "idea": "Let each one lock its rows in its own order.",
+          "whyItSeemedReasonable": "Each was correct when it ran alone.",
+          "whatFailed": "Together, each waited for the other, and PostgreSQL stopped one. I reproduced it with two connections.",
+          "whatWeLearned": "Two processes that share rows need one order for their locks."
+        },
+        {
+          "title": "Check the login in the browser",
+          "problem": "The dashboard must stay closed to guests.",
+          "idea": "Hide the page until the browser confirms the session.",
+          "whyItSeemedReasonable": "Nothing private can appear by mistake.",
+          "whatFailed": "Every visit began with about a second of nothing.",
+          "whatWeLearned": "Check on the server, before the page leaves it. The wait went away and the door stayed locked."
+        }
+      ],
+      "imageAlt": "Coupons in the admin area, with test data",
+      "primaryImage": "/projects/ta3allam/09-admin-coupons.webp"
+    },
+    {
+      "id": "data",
+      "title": "An order remembers its price",
+      "paragraphs": [
+        "Prices change and offers end. An order must not change with them. So each order keeps its own copy of the price, the discount and the courses inside it.",
+        "An order is for one course or one bundle, never both. That rule is in the database, where no screen can forget it."
+      ],
+      "imageAlt": "The buying tables. Links to shared tables are simplified",
+      "primaryImage": "/projects/ta3allam/erd-buying.webp"
+    },
+    {
+      "id": "access",
+      "title": "Access that ends without an alarm clock",
+      "paragraphs": [
+        "An administrator can give a course for a day, a month or for ever. I did not add a job that runs at midnight to close the old ones, because a job can fail.",
+        "Instead, the database asks one question each time a lesson, a file or a live link is opened: is this still valid? Notes and progress stay, so a renewal continues where the student stopped."
+      ],
+      "imageAlt": "The learning tables. Links to shared tables are simplified",
+      "primaryImage": "/projects/ta3allam/erd-learning.webp"
+    },
+    {
+      "id": "speed",
+      "title": "The server was on another continent",
+      "paragraphs": [
+        "The database was in London. The app was running in Washington. Every question crossed the Atlantic.",
+        "I moved the app to London, checked the login on the server and let charts and video players wait until needed. The admin home went from 1,239 to 288 milliseconds."
+      ],
+      "imageAlt": "The student dashboard, with a test account",
+      "primaryImage": "/projects/ta3allam/05-student-dashboard.webp"
+    },
+    {
+      "id": "certificate",
+      "title": "The certificate that lost its font",
+      "paragraphs": [
+        "The certificate carries its own Arabic font. The code was right, and the letters were still wrong: my own security rules were blocking the font.",
+        "I allowed that one font inside that one document and left the rest of the site strict. The test now asks the browser if the font really loaded."
+      ],
+      "imageAlt": "A certificate with a test name",
+      "primaryImage": "/projects/ta3allam/07-certificate.webp"
+    },
+    {
+      "id": "live",
+      "title": "A link that appears on time",
+      "paragraphs": [
+        "Everyone may see when a live session starts. The meeting link is stored in a separate table. It is given only to enrolled students, and only between the start and the end."
+      ],
+      "imageAlt": "Live sessions, certificates and records",
+      "primaryImage": "/projects/ta3allam/erd-live-certificates.webp"
+    },
+    {
+      "id": "open",
+      "title": "What is still open",
+      "paragraphs": [
+        "Refunds are not built into the platform yet. “Continue” opens the next unfinished lesson, not the exact second. And a certificate says someone finished the lessons, not that they mastered them. The certificate itself says it is not an accreditation."
+      ],
+      "imageAlt": "A lesson, with a test account",
+      "primaryImage": "/projects/ta3allam/06-lesson.webp"
+    }
+  ]
+}

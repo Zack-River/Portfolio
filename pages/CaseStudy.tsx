@@ -3,7 +3,7 @@ import { Link, useLanguage } from '../lib/i18n';
 import { loadStudy, VISUALS, type Locale, type Section, type Study } from '../data/caseStudy';
 import type { Project, Shot, TestCase } from '../data/projects';
 import { projectTitle } from '../lib/titles';
-import { briefOf, type Brief } from '../data/story';
+import { briefOf, hasStop, type Brief } from '../data/story';
 import { Bubble, FocusLines } from '../components/art';
 import { Numbers, UseCases, UserStory } from '../components/story/Record';
 import StoryWords from '../components/story/StoryWords';
@@ -114,7 +114,7 @@ const Reader: React.FC<{ study: Study; project: Project; locale: Locale }> = ({ 
         <h1>{name}</h1>
         <p className="lead">{info.subtitle}</p>
         <ProjectLinks project={project}>
-          {project.group !== 'past' && <Link to={`/story/${project.id}`} className="btn big ghost">{t('Play this chapter')}</Link>}
+          {hasStop(project.id) && <Link to={`/story/${project.id}`} className="btn big ghost">{t('Play this chapter')}</Link>}
         </ProjectLinks>
       </header>
 
