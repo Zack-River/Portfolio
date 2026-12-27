@@ -58,7 +58,7 @@ export const PROJECTS: Project[] = [
     lead: true,
     proof: { value: '14 ms', label: 'to answer a jump inside a 183 MB file, in a local test. 74 REST endpoints behind four roles' },
     role: 'Backend architecture and APIs, then playback and state on the frontend, alongside a frontend teammate',
-    stack: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'Cloudinary', 'JWT'],
+    stack: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'PostgreSQL', 'Cloudinary', 'JWT'],
     built: ['Persistent playback with queue, shuffle and repeat', 'Byte-range audio streaming, so seeking never needs the whole file', 'Uploads, approvals and moderation', 'Server-side search with compound and text indexes'],
     live: 'https://streamflow-online.vercel.app/',
     // The public repository is an older version (26 routes, two roles). Push the current server before linking it.
