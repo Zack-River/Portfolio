@@ -73,10 +73,9 @@ export const CV = {
   ],
   education: {
     role: 'Bachelor of Computer Science',
-    place: 'SHA Academy Higher Institute, College of Computer Science',
+    place: 'Higher Institute of Computers and Information Technology, El Shorouk Academy',
     period: 'Oct 2022 – Jun 2026',
     note: 'Grade: Very Good. Graduation project, Ding: Excellent.',
-    certificate: 'https://drive.google.com/file/d/1-BtKyydcWBVWHrPoVE5LGvUwUq_VO1G8/view?usp=drive_link',
   },
   skills: [
     ['Programming', 'JavaScript, TypeScript, C#, PHP, SQL, HTML, CSS'],

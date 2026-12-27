@@ -50,13 +50,13 @@ const About: React.FC = () => {
       <section className="page">
         <h2>{t('Education and training')}</h2>
         <ul className="papers">
-          {[CV.education, ...CV.training].map((e) => (
+          {([CV.education, ...CV.training] as { role: string; place: string; period: string; note: string; certificate?: string }[]).map((e) => (
             <li key={e.place} className="tile">
               <span>{t(e.period)}</span>
               <h3>{t(e.role)}</h3>
               <p className="where">{t(e.place)}</p>
               <p>{t(e.note)}</p>
-              <a href={e.certificate} target="_blank" rel="noreferrer" className="btn" aria-label={t('Certificate from {place}', { place: t(e.place) })}>{t('See the certificate')}</a>
+              {e.certificate && <a href={e.certificate} target="_blank" rel="noreferrer" className="btn" aria-label={t('Certificate from {place}', { place: t(e.place) })}>{t('See the certificate')}</a>}
             </li>
           ))}
         </ul>
