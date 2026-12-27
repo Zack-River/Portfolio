@@ -21,7 +21,7 @@ export const JOBS: Job[] = [
     id: 'ahmed-hakim', project: 'ahmed-hakim', hour: '09:00', title: 'The page that packed everything',
     they: 'I only wanted the lawyer’s phone number. I could have walked to his office by now.',
     me: 'The page needs five icons. It brought the whole shop, just in case.',
-    after: 'On my copy of the real site, the first text now arrives six seconds sooner. In six seconds, people find another lawyer.',
+    after: 'On the live sample site, the first text now arrives six seconds sooner. In six seconds, people find another lawyer.',
     next: 'a million posts, and Mona is not happy', paid: 'Packed five icons, left the shop at home',
   },
   {

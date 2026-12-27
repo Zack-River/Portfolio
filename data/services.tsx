@@ -39,7 +39,7 @@ export const SERVICES: Service[] = [
   {
     title: 'Frontend engineering',
     text: 'Fast, responsive screens with motion that helps, for phones first.',
-    includes: ['React and Next.js', '3D with Three.js', 'Motion and interaction', 'Loading speed'],
+    includes: ['React and Next.js', 'Arabic and right-to-left layouts', 'Motion and interaction', 'Loading speed'],
     art: <><path {...line} d="M16 24h150v104H16zM16 46h150" /><path {...line} d="M28 35h.1M38 35h.1M48 35h.1" className="dot" /><path {...line} d="M58 70l-18 18 18 18M88 66l-14 44M104 70l18 18-18 18" /><path {...line} d="M140 92l44 18-18 8-8 20z" className="solid" /></>,
   },
 ];

@@ -7,7 +7,6 @@
     ],
     "coreStack": [
       "Playwright",
-      "k6",
       "TypeScript",
       "Samsung Tizen",
       "Hisense VIDAA",

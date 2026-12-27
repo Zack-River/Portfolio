@@ -10,7 +10,7 @@ Six websites. What does a page have to carry before someone can read it?
 
 **User story.** As a person looking for a lawyer, I want to see who he is and how to reach him, so that I can decide before I lose patience.
 
-**What.** A portfolio for a lawyer: practice areas, his story, his case record and a way to contact him.
+**What.** A sample site for a fictional lawyer: practice areas, his story, his case record and a way to contact him.
 
 **Why.** Icons came from a font file of 1.1 MB. The browser held back the page while it downloaded, so a phone stayed empty for about eight seconds.
 
@@ -36,7 +36,7 @@ Six websites. What does a page have to carry before someone can read it?
 | First text on screen | 7.97 s | 1.97 s |
 | Page weight | 1,530 KB | 459 KB |
 
-**Method.** Lighthouse 12 on a simulated phone, from a local server. The middle result of three runs. The improved version is not published yet.
+**Method.** Lighthouse 12 on a simulated phone, from a local server. The middle result of three runs.
 
 **Still open.** The accessibility score stays at 96. The remaining warning is white text on a dark photo, which the tool cannot judge.
 
@@ -146,7 +146,7 @@ Six websites. What does a page have to carry before someone can read it?
 | First text on screen | 4.68 s | 1.68 s |
 | Page weight | 702 KB | 273 KB |
 
-**Method.** Lighthouse 12 on a simulated phone, from a local server. The middle result of three runs. The improved version is not published yet.
+**Method.** Lighthouse 12 on a simulated phone, from a local server. The middle result of three runs.
 
 **Still open.** Nothing is free: the 3D scene now runs while the page is already visible, and blocks it for 238 ms. Before, that work was hidden behind the empty screen.
 
@@ -156,7 +156,7 @@ Six websites. What does a page have to carry before someone can read it?
 
 **User story.** As a patient with tired eyes, I want to read the button that books my visit, so that I do not have to ask someone for help.
 
-**What.** A clinic site in Arabic and English, light and dark, with treatments, prices and booking.
+**What.** A sample clinic site in Arabic and English, light and dark, with treatments, prices and booking.
 
 **Why.** The main colour was too pale behind white text. Text needs a contrast of at least 4.5 to 1, so that people with weaker sight can read it.
 
@@ -183,7 +183,7 @@ Six websites. What does a page have to carry before someone can read it?
 | Largest picture or text | 4.22 s | 3.31 s |
 | Time the page ignores a finger | 247 ms | 126 ms |
 
-**Method.** Lighthouse 12 on a simulated phone, from a local server. The middle result of three runs. The improved version is not published yet.
+**Method.** Lighthouse 12 on a simulated phone, from a local server. The middle result of three runs.
 
 **Still open.** The first text now appears 0.37 s later than before, while the page as a whole is ready sooner. That trade can still be improved.
 

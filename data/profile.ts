@@ -42,27 +42,34 @@ export const CV = {
   summary:
     'Software engineer focused on backend development with Node.js, NestJS and Express, PostgreSQL, MongoDB and Redis. Builds real-time applications, recommendation feeds and REST APIs that stay maintainable.',
   experience: [
-    { role: 'Military service', period: '2026 – Present', note: 'Expected to finish in April 2028.' },
+    { role: 'Military service', period: '2026 – Present, expected to finish in April 2028' },
     {
       role: 'Freelance Software Engineer',
       place: 'Independent, Qalyubia',
-      period: '2025 – 2026',
+      period: '2025 – Present',
       points: [
-        'Qarbla, an Arabic learning platform: owned the backend on Supabase, with 17 PostgreSQL tables, 46 row-level security policies and a timed quiz engine graded on the server.',
+        'Qarbla, an Arabic learning platform: built the Supabase backend in a team of four, with 17 PostgreSQL tables, 46 row-level security policies and a timed quiz engine graded on the server.',
+        'Ta3allam, a course platform built alone with Next.js and Supabase: payments, live sessions and an admin dashboard.',
         'Streamflow, a music platform: designed 74 REST endpoints in Express and MongoDB, with byte-range audio streaming that answers a jump inside a 183 MB file in 14 ms, and four access roles.',
-        'BeePlayer, a streaming app: mapped 132 API endpoints, automated tests with Playwright and k6, and tested the web and TV apps through to release sign-off.',
-        'Designed and launched websites for consultants, a clinic and a law practice.',
+        'BeePlayer, a streaming app: mapped 132 API endpoints, automated Playwright tests, and tested web and TV to sign-off.',
+        'Websites for consultants, including new pages and about 47 fixes on a WordPress site.',
       ],
     },
-  ],
+    {
+      role: 'Junior Software Engineer',
+      place: 'Pointer Advertising, Remote',
+      period: 'Sep 2025 – Apr 2026',
+      points: ['Full-stack work with React, NestJS, Express.js, PostgreSQL, MySQL and MongoDB.'],
+    },
+  ] as { role: string; place?: string; period: string; note?: string; points?: string[] }[],
   projects: [
-    { id: 'ding', points: ['Architected the backend: 224 REST endpoints and 67 PostgreSQL models. Indexes cut the feed query from 136 ms to 6 ms on a million test posts.', 'Built the feed on a Neo4j social graph with Redis caching, and real-time chat over WebSockets.', 'Added sentiment analysis, mood profiles and an AI companion on a locally hosted language model.'] },
+    { id: 'ding', points: ['Led a team of eight and architected the backend: 224 REST endpoints and 67 PostgreSQL models. Indexes cut the feed query from 136 ms to 6 ms on a million test posts.', 'Built a feed on a Neo4j social graph with Redis caching, real-time chat, sentiment analysis and a local AI companion.'] },
     { id: 'abjad', points: ['Unified text shaping, stroke data and rendering in one pipeline shared by the studio and every export format.', 'Cut frame generation from 256.53 ms to 2.22 ms in a documented benchmark by moving work out of the frame loop.'] },
     { id: 'omnipos', points: ['Built an offline-first point of sale with atomic transactions and thermal printing that retries in the background.'] },
   ],
   training: [
-    { role: 'Full Stack Trainee, MEAN Stack', place: 'National Telecommunication Institute (NTI)', period: 'Jun 2025 – Sep 2025', note: 'Built a full-stack Instagram clone and the backend of a Spotify clone.', certificate: 'https://drive.google.com/file/d/1jctAU3yMyxMliebGVIpWO-4S_IOPUSBF/view?usp=sharing' },
-    { role: 'Full Stack Developer, ASP.NET Core and Angular', place: 'Digital Egypt Pioneers Initiative (DEPI)', period: 'Apr 2024 – May 2025', note: 'Built an e-commerce platform with .NET Core, Angular, Stripe and Redis.', certificate: 'https://drive.google.com/file/d/1oJ6ODnjqUaUBpa0eDuUPOJVJDa0yJN7z/view?usp=sharing' },
+    { role: 'MEAN Stack Trainee', place: 'National Telecommunication Institute (NTI)', period: 'Jun 2025 – Sep 2025', note: 'Built an Instagram clone, a music streaming backend and, with a team, a food-delivery platform.', certificate: 'https://drive.google.com/file/d/1jctAU3yMyxMliebGVIpWO-4S_IOPUSBF/view?usp=sharing' },
+    { role: '.NET Web Developer Trainee', place: 'Digital Egypt Pioneers Initiative (DEPI)', period: 'Apr 2024 – Oct 2024', note: 'Built a full web application with ASP.NET MVC, Entity Framework and SQL Server.', certificate: 'https://drive.google.com/file/d/1oJ6ODnjqUaUBpa0eDuUPOJVJDa0yJN7z/view?usp=sharing' },
   ],
   education: {
     role: 'Bachelor of Computer Science',
@@ -74,11 +81,10 @@ export const CV = {
   skills: [
     ['Programming', 'JavaScript, TypeScript, C#, PHP, SQL, HTML, CSS'],
     ['Backend', 'Node.js, NestJS, Express.js, Laravel, ASP.NET Core, Prisma, Mongoose, REST APIs, WebSockets, JWT, OAuth2'],
-    ['Frontend', 'React, Next.js, Angular, Redux, Zustand, Three.js'],
-    ['Databases', 'PostgreSQL, MySQL, MongoDB, Neo4j, Redis'],
-    ['Infrastructure', 'Docker, Linux, Nginx, CI/CD, Git, Kubernetes, Terraform, RabbitMQ, BullMQ, AWS'],
-    ['Integrations', 'Stripe, Paymob, Salla, Cloudinary, Ollama'],
-    ['Practice', 'System design, SOLID, database design, query optimisation, Playwright, k6, SRS documentation, Agile'],
+    ['Frontend', 'React, Next.js, Angular, Redux, Tailwind CSS'],
+    ['Databases', 'PostgreSQL, Supabase, MySQL, MongoDB, Neo4j, Redis'],
+    ['Tools', 'Docker, Linux, Nginx, CI/CD, Git, Kubernetes, Terraform, RabbitMQ, BullMQ, AWS, Stripe, Paymob, Salla, Cloudinary'],
+    ['Practice', 'System design, SOLID, database design, query optimisation, Playwright, SRS documentation, Agile'],
     ['Languages', 'Arabic (native), English (fluent)'],
   ],
 };
@@ -91,17 +97,17 @@ export const VOICE_NOTES = [
 
 export const ROAD = [
   { when: 'Oct 2022', title: 'Computer science', text: 'Started my degree, focused on software engineering and backend architecture.' },
-  { when: 'Apr 2024', title: 'DEPI', text: 'A year of ASP.NET Core and Angular. Built an e-commerce platform with Stripe and Redis.' },
-  { when: 'Jun 2025', title: 'NTI', text: 'The MEAN stack. Built an Instagram clone and the backend of a Spotify clone.' },
-  { when: '2025', title: 'Freelance', text: 'Client work begins: Streamflow and Qarbla, then BeePlayer and a run of websites.' },
+  { when: 'Apr 2024', title: 'DEPI', text: 'Six months of C#, ASP.NET and SQL Server. Built a full web application with ASP.NET MVC.' },
+  { when: 'Jun 2025', title: 'NTI', text: 'The MEAN stack. Built an Instagram clone, a music streaming backend and, with a team, a food-delivery platform.' },
+  { when: '2025', title: 'Freelance', text: 'Client work begins: Streamflow and Qarbla, then BeePlayer and a run of websites. From September, a remote role at Pointer Advertising too.' },
   { when: 'Jun 2026', title: 'Graduated', text: 'Finished with Very Good. Ding, the graduation project, was graded Excellent.' },
   { when: 'Late 2026', title: 'Military service', text: 'Serving now, expected to finish around April 2028.' },
 ];
 
 export const SKILLS: [string, string][] = [
   ['Backend', 'NestJS, Express.js, Laravel, ASP.NET Core, REST APIs, authentication, authorization, JWT, OAuth2, Google sign-in, Bcrypt'],
-  ['Frontend and design', 'React, Next.js, Angular, Redux, Zustand, Three.js, Figma, wireframes, prototypes, design systems'],
-  ['Databases', 'PostgreSQL, MySQL, MongoDB, Neo4j, Redis'],
+  ['Frontend and design', 'React, Next.js, Angular, Redux, Tailwind CSS, Figma, wireframes, prototypes, design systems'],
+  ['Databases', 'PostgreSQL, Supabase, MySQL, MongoDB, Neo4j, Redis'],
   ['Infrastructure', 'Docker, Kubernetes, Terraform, Nginx, PM2, RabbitMQ, BullMQ, AWS'],
   ['Architecture', 'Multi-tenant SaaS, clean architecture, performance, security, production deployment'],
   ['Real time', 'WebSockets, Socket.IO, WebRTC'],
