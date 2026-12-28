@@ -25,7 +25,7 @@ const About: React.FC = () => {
           <div className="prose">
             <h2>{t('The person behind the panels')}</h2>
             <figure className="photo">
-              <img src="/art/abdallah-photo.webp" width="560" height="560" alt={t('Photo of Abdallah Wageeh, smiling, with dark curly hair and a black shirt and jacket')} />
+              <img src="/art/abdallah-portrait.webp" width="640" height="640" alt={t('Photo of Abdallah Wageeh, smiling, with dark curly hair and a black shirt and jacket')} />
               <figcaption>{t('Me, without the ink.')}</figcaption>
             </figure>
             <p>{t('I am a software engineer in Qalyubia, and backends are where I am happiest: the data model, the rules about who may do what, and the jobs that run when nobody is looking.')}</p>
