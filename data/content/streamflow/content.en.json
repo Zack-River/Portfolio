@@ -121,7 +121,7 @@
       "paragraphs": [
         "So each thing got one owner. The session belongs to the server. What is playing belongs to the player. Everything saved belongs to the database, and a fresh answer always beats a remembered one.",
         "Remembering is still allowed, but with a time limit: the same search is kept for 30 seconds. That took it from 32.8 to 780.7 answers a second.",
-        "Then the database itself changed. A playlist is a list of links to songs, and links are what PostgreSQL is good at, so everything saved moved there from MongoDB. MongoDB kept one small job: where each listener stopped. The same test, repeated on the new version, gave 144 different searches a second where the first version managed 28."
+        "Then the database itself changed. A playlist is a list of links to songs, and links are what PostgreSQL is good at, so everything saved moved there from MongoDB. MongoDB kept one small job: where each listener stopped. The same test, repeated on the new version, gave 110 different searches a second where the first version managed 29."
       ],
       "primaryImage": "/projects/streamflow/streamflow-architecture-before-after.webp",
       "imageAlt": "Before, and after"

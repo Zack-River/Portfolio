@@ -64,6 +64,22 @@ Before and after screenshots at 1280 and 390 pixels had the same page heights. T
 
 The site keeps the earlier 14 ms for the jump: the first try is slower than that, the next ones are faster.
 
+**28 December 2026, after search learned parts of words.** The same songs, words and pages, first version and live version in turns. Finding parts of words made different searches slower than in the test above.
+
+| Test | First version, round 1 / 2 | Live version, round 1 / 2 |
+|---|---|---|
+| Different searches | 28.6 / 27.5 a second, median 717 / 746 ms | 115.9 / 113 a second, median 185 / 198 ms |
+| The same search | 34.6 / 32.4 a second | 645.9 / 662 a second |
+| Public song list | 44.9 / 44.5 a second, median 445 / 428 ms | 153.5 / 145.7 a second, median 124 / 133 ms |
+
+**29 December 2026, after artists and genres got their own tables.** Same songs, words and pages, live version `a0dbe48`, in turns. The site shows round 1, which has the smaller gain in different searches.
+
+| Test | First version, round 1 / 2 | Live version, round 1 / 2 |
+|---|---|---|
+| Different searches | 29.1 / 28.3 a second, median 694 / 716 ms | 110.3 / 115.6 a second, median 199 / 186 ms |
+| The same search | 38.6 / 37 a second | 668.1 / 615.9 a second |
+| Public song list | 44.2 / 44.4 a second, median 456 / 449 ms | 152.9 / 147.8 a second, median 127 / 130 ms |
+
 The first attempt at a faster search ran several queries at once and was slower. It was replaced by one pass over the data.
 
 ## Ding database

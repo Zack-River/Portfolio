@@ -67,7 +67,7 @@ export const CV = {
   ] as { role: string; place?: string; period: string; note?: string; points?: string[] }[],
   projects: [
     { id: 'ding', points: ['Led a team of eight and architected the backend: 224 REST endpoints and 67 PostgreSQL models. Indexes cut the feed query from 136 ms to 6 ms on a million test posts.', 'Built a feed on a Neo4j social graph with Redis caching, real-time chat, sentiment analysis and a local AI companion.'] },
-    { id: 'streamflow', points: ['Personal project: grew from Ghanily, my training backend, into a full-stack app with a frontend teammate.', 'Designed 71 REST endpoints and four roles. Audio streaming answers a jump inside a 183 MB file in 14 ms.', 'Made search 5 times faster on 50,000 songs in a local test. Added 180 API tests that run on every push to main.'] },
+    { id: 'streamflow', points: ['Personal project: grew from Ghanily, my training backend, into a full-stack app with a frontend teammate.', 'Designed 71 REST endpoints and four roles. Audio streaming answers a jump inside a 183 MB file in 14 ms.', 'Made search about 4 times faster on 50,000 songs in a local test. Added 200 API tests that run on every push to main.'] },
     { id: 'abjad', points: ['Unified text shaping, stroke data and rendering in one pipeline shared by the studio and every export format.', 'Cut frame generation from 256.53 ms to 2.22 ms in a documented benchmark by moving work out of the frame loop.'] },
   ],
   training: [

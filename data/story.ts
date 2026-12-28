@@ -210,9 +210,9 @@ export const STOPS: Stop[] = [
     how: ['Send only the piece of the file that is about to play.', 'Let the database keep a word index, so a search never reads the whole catalogue.', 'Keep a fresh answer for 30 seconds, so the same question is not worked out twice.'],
     game: { title: 'Send only the piece', goal: 'The song is stored in 24 pieces of ten seconds. Three times, a listener jumps somewhere. Send the piece they need.', win: 'Three jumps, three pieces. The other 21 stayed home.' },
     results: [
-      { label: 'Different searches a second', before: '28.2', after: '144.2', bars: [28.2, 144.2] },
-      { label: 'The same search again, a second', before: '30.6', after: '616.5', bars: [30.6, 616.5] },
-      { label: 'Usual wait for the song list', before: '453 ms', after: '123 ms', bars: [453, 123] },
+      { label: 'Different searches a second', before: '29.1', after: '110.3', bars: [29.1, 110.3] },
+      { label: 'The same search again, a second', before: '38.6', after: '668.1', bars: [38.6, 668.1] },
+      { label: 'Usual wait for the song list', before: '456 ms', after: '127 ms', bars: [456, 127] },
       { label: 'App weight on a phone', before: '1,730 KB', after: '278 KB', bars: [1730, 278] },
       { label: 'Accessibility score', before: '81', after: '100', bars: [81, 100] },
     ],

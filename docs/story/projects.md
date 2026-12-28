@@ -253,9 +253,9 @@ Four systems. How much work should one question cost?
 
 | | Before | After |
 |---|---|---|
-| Different searches a second | 28.2 | 144.2 |
-| The same search again, a second | 30.6 | 616.5 |
-| Usual wait for the song list | 453 ms | 123 ms |
+| Different searches a second | 29.1 | 110.3 |
+| The same search again, a second | 38.6 | 668.1 |
+| Usual wait for the song list | 456 ms | 127 ms |
 | App weight on a phone | 1,730 KB | 278 KB |
 | Accessibility score | 81 | 100 |
 
