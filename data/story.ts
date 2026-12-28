@@ -216,7 +216,7 @@ export const STOPS: Stop[] = [
       { label: 'App weight on a phone', before: '1,730 KB', after: '290 KB', bars: [1730, 290] },
       { label: 'Accessibility score', before: '81', after: '100', bars: [81, 100] },
     ],
-    facts: [['14 ms', 'to answer a jump inside a 183 MB file'], ['77', 'REST endpoints'], ['4', 'roles']],
+    facts: [['14 ms', 'to answer a jump inside a 183 MB file'], ['71', 'REST endpoints'], ['4', 'roles']],
     method: 'My own computer, 50,000 invented songs, 20 listeners asking at the same time for ten seconds. The app was measured on a simulated phone.', waiting: true,
     open: 'The settings offer sound quality, but true delivery at several qualities is not built yet.',
     cases: [

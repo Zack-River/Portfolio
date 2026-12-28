@@ -86,7 +86,7 @@ export const PROJECTS: Project[] = [
     summary: 'Listeners discover and keep music, artists manage their uploads, and administrators review everything, all on one set of rules.',
     group: 'product',
     lead: true,
-    proof: { value: '14 ms', label: 'to answer a jump inside a 183 MB file, in a local test. 77 REST endpoints behind four roles' },
+    proof: { value: '14 ms', label: 'to answer a jump inside a 183 MB file, in a local test. 71 REST endpoints behind four roles' },
     role: 'Backend architecture and APIs, then playback and state on the frontend, alongside a frontend teammate',
     stack: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'PostgreSQL', 'Cloudinary', 'JWT'],
     built: ['Persistent playback with queue, shuffle and repeat', 'Byte-range audio streaming, so seeking never needs the whole file', 'Uploads, approvals and moderation', 'Server-side search with compound and text indexes'],
