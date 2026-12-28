@@ -1,10 +1,10 @@
 {
   "project": {
     "subtitle": "My graduation project, graded Excellent: a social network that notices when you are having a bad week.",
-    "metaDescription": "How I built the backend of Ding: a feed that pays attention, two databases, a million test posts, and one very long day in June.",
+    "metaDescription": "How we built the backend of Ding: a feed that pays attention, two databases, a million test posts, and one very long day in June.",
     "role": [
-      "All of the backend: 257 commits",
-      "with teammates on the interface and the model service"
+      "Led the team, designed the backend and built it with a teammate",
+      "while others built the interface and the model service"
     ],
     "coreStack": [
       "NestJS",

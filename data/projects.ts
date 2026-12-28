@@ -122,10 +122,9 @@ export const PROJECTS: Project[] = [
     group: 'product',
     lead: true,
     proof: { value: '136 to 6 ms', label: 'for the feed query, on a million test posts. 67 data models and 224 REST endpoints' },
-    role: 'Backend architecture and development, with teammates on the frontend and the model service',
+    role: 'Led the team, designed the backend and built it with a teammate. Others built the interface and the model service',
     stack: ['NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'Neo4j', 'Redis', 'Bull', 'Socket.IO', 'MeiliSearch', 'Ollama', 'Docker'],
     built: ['Real-time chat with reactions and read receipts', 'A feed built on a social graph', 'Sentiment scoring, mood profiles and an AI companion called Noro'],
-    repo: 'https://github.com/Ding-Platform/Ding-Platform-Backend',
     image: '/projects/ding/01-Landing-Page.webp',
     cover: '/projects/Ding.webp',
     screens: [
