@@ -5,7 +5,7 @@ import { useLanguage } from '../../lib/i18n';
 export const Numbers: React.FC<{ stop: Brief }> = ({ stop }) => {
   const { t } = useLanguage();
   return (
-    <div className="numbers">
+    <div className={`numbers ${(stop.results?.length ?? 0) % 2 && stop.facts ? 'odd' : ''}`}>
       {stop.results && (
         <dl className="gains">
           {stop.results.map((r) => {

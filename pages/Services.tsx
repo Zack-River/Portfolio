@@ -27,7 +27,7 @@ const Services: React.FC = () => {
         <ul className="do offers">
           {SERVICES.map((s) => (
             <li key={s.title}>
-              <svg viewBox="0 0 200 160" aria-hidden="true">{s.art}</svg>
+              <svg viewBox={s.box} aria-hidden="true">{s.art}</svg>
               <h2>{t(s.title)}</h2>
               <p>{t(s.text)}</p>
               <ul>{s.includes.map((x) => <li key={x}>{t(x)}</li>)}</ul>

@@ -53,6 +53,7 @@ All are open fonts (SIL Open Font License). The site serves its own copies from 
 | Body | 17px, line height 1.55, at most 38em wide |
 | Smallest | 15px on screen, 9.5pt in print |
 
+- A title and the line under it belong together: 16px between them, the same on every page. Titles, buttons and text start on the same edge.
 - Sentence case everywhere. No all capitals, no letter spacing.
 - Reggae One is for short lines, up to about eight words. Never for paragraphs.
 - If it is not spoken by someone, it is not in the Voice font.
@@ -64,6 +65,7 @@ All are open fonts (SIL Open Font License). The site serves its own copies from 
 - Slant only an edge that two panels share, or the free edge of a lead image. Both sides stay parallel.
 - On phones, panels stack and the slant moves to the top and bottom edges.
 - Vary widths 6:4, 5:5, 4:6. Two rows in a row never use the same split.
+- No holes: pick a number of columns that the cards fill. Two cards get two columns.
 - Text panels, tables, screenshots on project pages and the CV are never slanted.
 
 ```tsx
@@ -107,7 +109,7 @@ They are always `aria-hidden`, and the same message must also exist as normal te
 
 To ink new art, run it through the same script so every picture matches. Dot spacing is 9px at 1400px wide, 7px at 760px.
 
-**Screenshots.** Greyscale in lists and on the home page, turning to colour on hover. Full colour, whole and unslanted on the project page, because there they are evidence. Lead images on the work page keep their colour.
+**Screenshots.** Greyscale in lists and on the home page, turning to colour on hover. Full colour, whole and unslanted on the project page, because there they are evidence. That includes the thumbnails under Every screen. In the chapters every frame is as wide as the column, and a tall picture stands in the middle of dots. Lead images on the work page keep their colour.
 
 Every screenshot gets a caption that says what the screen is, not what to feel about it. Show real screens with data in them, not empty states.
 

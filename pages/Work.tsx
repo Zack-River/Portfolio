@@ -51,7 +51,7 @@ const All: React.FC = () => {
               <Headline stop={stopOf(p)} />
               <div className="go">
                 {hasStop(p.id) && <Link to={`/story/${p.id}`} className="btn play-it">{t(done.includes(p.id) ? 'Play again' : 'Play this chapter')}</Link>}
-                <Link to={`/projects/${p.id}`} className="btn">{t('Read the case')}</Link>
+                <Link to={`/projects/${p.id}`} className={hasStop(p.id) ? 'btn' : 'btn play-it'}>{t('Read the case')}</Link>
               </div>
             </div>
           </article>
@@ -59,7 +59,7 @@ const All: React.FC = () => {
       </section>
       <section className="page tone">
         <h2>{t('More products and systems')}</h2>
-        <ul className="tiles">{rest.filter((p) => p.group === 'product').map((p) => <Tile key={p.id} project={p} />)}</ul>
+        <ul className="tiles two">{rest.filter((p) => p.group === 'product').map((p) => <Tile key={p.id} project={p} />)}</ul>
         <h2 className="sub">{t('Websites')}</h2>
         <ul className="tiles">{rest.filter((p) => p.group === 'website').map((p) => <Tile key={p.id} project={p} />)}</ul>
       </section>
@@ -73,7 +73,7 @@ const All: React.FC = () => {
               <p className="kind">{t(p.kind)}</p>
               <p>{t(p.summary)}</p>
               <Headline stop={stopOf(p)} />
-              <div className="go"><Link to={`/projects/${p.id}`} className="btn">{t('Read the case')}</Link></div>
+              <div className="go"><Link to={`/projects/${p.id}`} className="btn play-it">{t('Read the case')}</Link></div>
             </div>
           </article>
         </section>

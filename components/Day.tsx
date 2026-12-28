@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { JOBS, type Job } from '../data/day';
+import { JOBS, PLACES, type Job } from '../data/day';
 import { PROJECTS } from '../data/projects';
 import { Link, useLanguage } from '../lib/i18n';
 import { finish, useDone } from '../lib/progress';
@@ -97,7 +97,7 @@ const Payslip: React.FC = () => {
         </div>
         <div className="bonus">
           <Near className="bonus-art"><Street act="next" /></Near>
-          <p>{t('There is a bonus. Every solved problem inks one place on my street: {n} of {all} so far. The rest is overtime.', { n: places, all: PROJECTS.length })}</p>
+          <p>{t('There is a bonus. Every solved problem inks one place on my street: {n} of {all} so far. The rest is overtime.', { n: places, all: PLACES })}</p>
           <Link to="/story" className="btn big">{t('Do the overtime')}</Link>
         </div>
       </div>

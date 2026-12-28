@@ -16,6 +16,9 @@ export interface Job {
   paid: string;
 }
 
+/** Places on the street in the story. The other projects have no stop there, and counting them here would load the whole story on the home page. */
+export const PLACES = 13;
+
 export const JOBS: Job[] = [
   {
     id: 'ahmed-hakim', project: 'ahmed-hakim', hour: '09:00', title: 'The page that packed everything',

@@ -12,7 +12,7 @@ export const Services: React.FC = () => {
     <ul className="do">
       {SERVICES.slice(0, 4).map((s) => (
         <li key={s.title}>
-          <svg viewBox="0 0 200 160" aria-hidden="true">{s.art}</svg>
+          <svg viewBox={s.box} aria-hidden="true">{s.art}</svg>
           <h3>{t(s.title)}</h3>
           <p>{t(s.text)}</p>
         </li>

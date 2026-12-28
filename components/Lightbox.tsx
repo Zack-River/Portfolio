@@ -81,13 +81,16 @@ export const Zoom: React.FC<{ shot: Shot; onOpen: () => void; eager?: boolean; c
 /** Every screen, as a contact sheet. */
 export const Sheet: React.FC<{ shots: Shot[]; onOpen: (index: number) => void }> = ({ shots, onOpen }) => (
   <ul className="contact-sheet">
-    {shots.map((s, i) => (
+    {shots.map((s, i) => {
+      const picture = pictureOf(s.src, '420px');
+      return (
       <li key={s.src}>
         <button type="button" className="tile" onClick={() => onOpen(i)}>
-          <img {...pictureOf(s.src, '420px')} loading="lazy" alt="" />
+          <img {...picture} className={picture.height > picture.width ? 'tall' : undefined} loading="lazy" alt="" />
           <span>{s.caption}</span>
         </button>
       </li>
-    ))}
+      );
+    })}
   </ul>
 );
