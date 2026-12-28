@@ -25,6 +25,7 @@ Lighthouse 12, simulated phone, local server with compression. Each row is the m
 | SmartQ app | First pass | 96 (97/95/96) | 100 | 100 | 1912 | 2320 | 79 | 0.002 | 196 |
 | Streamflow app | Before | 83 (78/83/83) | 81 | 90 | 2858 | 3277 | 145 | 0.108 | 1730 |
 | Streamflow app | Second pass | 88 (85/88/88) | 100 | 100 | 2637 | 3156 | 133 | 0.01 | 290 |
+| Streamflow app | After the design system | 89 (88/89/89) | 100 | 100 | 2571 | 3143 | 97 | 0.001 | 278 |
 | Mostafa Nawareg (live, unchanged) | Only check | 67 (66/67/79) | 97 | 92 | 2598 | 4654 | 412 | 0 | 801 |
 
 What each round changed:
@@ -51,6 +52,17 @@ Before and after screenshots at 1280 and 390 pixels had the same page heights. T
 | The same search | 32.8 a second | 780.7 a second (30-second cache) |
 | Public song list | 27.6 a second, median 721 ms, 23 KB | 123 a second, median 156 ms, 2.9 KB |
 | Jump inside a 183 MB file | about 14 ms for 64 KB | unchanged |
+
+**28 December 2026, after the move to PostgreSQL.** The same songs, words and pages as above (every version found 14,631 songs for one search). The first version was measured again on the same day, because the computer was less busy than before. The site shows round 1, which has the smaller gain in search.
+
+| Test | First version, round 1 / 2 | MongoDB version, round 1 | Live version, round 1 / 2 |
+|---|---|---|---|
+| Different searches | 28.2 / 20.9 a second, median 711 / 987 ms | 46.1 a second, median 479 ms | 144.2 / 124.9 a second, median 152 / 173 ms |
+| The same search | 30.6 / 28.3 a second | 480.2 a second | 616.5 / 524.2 a second |
+| Public song list | 42.8 / 35.9 a second, median 453 / 544 ms, 23 KB | 141.5 a second, median 136 ms, 2.9 KB | 157 / 154.1 a second, median 123 / 127 ms, 3 KB |
+| Jump inside a 183 MB file, five tries | first 134 / 144 ms, then 4 to 63 ms | first 15 ms, then 4 to 6 ms | first 29 / 27 ms, then 3 to 5 ms |
+
+The site keeps the earlier 14 ms for the jump: the first try is slower than that, the next ones are faster.
 
 The first attempt at a faster search ran several queries at once and was slower. It was replaced by one pass over the data.
 

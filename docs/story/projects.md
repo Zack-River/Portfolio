@@ -238,7 +238,7 @@ Four systems. How much work should one question cost?
 **How.**
 
 1. Send only the piece of the file that is about to play.
-2. Look through the catalogue once per search, not once per kind of result.
+2. Let the database keep a word index, so a search never reads the whole catalogue.
 3. Keep a fresh answer for 30 seconds, so the same question is not worked out twice.
 
 **Use cases**
@@ -253,19 +253,19 @@ Four systems. How much work should one question cost?
 
 | | Before | After |
 |---|---|---|
-| Different searches a second | 12.7 | 38.4 |
-| The same search again, a second | 32.8 | 780.7 |
-| Usual wait for the song list | 721 ms | 156 ms |
-| App weight on a phone | 1,730 KB | 290 KB |
+| Different searches a second | 28.2 | 144.2 |
+| The same search again, a second | 30.6 | 616.5 |
+| Usual wait for the song list | 453 ms | 123 ms |
+| App weight on a phone | 1,730 KB | 278 KB |
 | Accessibility score | 81 | 100 |
 
 **Facts**
 
 - 14 ms to answer a jump inside a 183 MB file
-- 74 REST endpoints
+- 71 REST endpoints
 - 4 roles
 
-**Method.** My own computer, 50,000 invented songs, 20 listeners asking at the same time for ten seconds. The app was measured on a simulated phone. The improved version is not published yet.
+**Method.** My own computer, 50,000 invented songs, 20 listeners asking at the same time for ten seconds. The first version against the one that is live now, on the same day. Of two rounds, this is the one with the smaller gain in search. The app was measured on a simulated phone, before any covers load.
 
 **Still open.** The settings offer sound quality, but true delivery at several qualities is not built yet.
 

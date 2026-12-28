@@ -6,11 +6,11 @@ import { Sfx } from './art';
 const ROLES = ['Visitor', 'Listener', 'Artist', 'Moderator', 'Admin'] as const;
 
 const ACTIONS = [
-  { label: 'Search the catalogue', level: 0, store: 'Compound and text indexes find the match.', reply: '200. Tracks, playlists, artists and albums in one answer.' },
-  { label: 'Save a playlist', level: 1, store: 'MongoDB keeps the playlist.', reply: '200. Saved to the library.' },
-  { label: 'Upload a track', level: 2, store: 'Cloudinary takes the audio, MongoDB the details.', reply: '201. Uploaded, waiting for review.' },
-  { label: 'Review pending tracks', level: 3, store: 'MongoDB returns the moderation queue.', reply: '200. The queue is open.' },
-  { label: 'Change a user role', level: 4, store: 'MongoDB updates the account.', reply: '200. The new role applies.' },
+  { label: 'Search the catalogue', level: 0, store: 'A text index in PostgreSQL finds the match.', reply: '200. Tracks, playlists, artists and albums in one answer.' },
+  { label: 'Save a playlist', level: 1, store: 'PostgreSQL keeps the playlist.', reply: '200. Saved to the library.' },
+  { label: 'Upload a track', level: 2, store: 'Cloudinary takes the audio, PostgreSQL the details.', reply: '201. Uploaded, waiting for review.' },
+  { label: 'Review pending tracks', level: 3, store: 'PostgreSQL returns the moderation queue.', reply: '200. The queue is open.' },
+  { label: 'Change a user role', level: 4, store: 'PostgreSQL updates the account.', reply: '200. The new role applies.' },
 ] as const;
 
 /** Index of the step that refuses the request, or -1 when it goes through. */
