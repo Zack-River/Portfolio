@@ -11,7 +11,9 @@ const CACHE = path.join(ROOT, 'node_modules/.cache/small-pictures');
 const SMALL = 760;
 const LEAST = 900;
 
-const wide = Object.entries(sizes as Record<string, number[]>).filter(([, [width]]) => width > LEAST).map(([src]) => src);
+/** A .png beside a .webp of the same name would write the same small file, so the .webp wins. */
+const hasWebp = (src: string) => !src.endsWith('.webp') && src.replace(/\.\w+$/, '.webp') in sizes;
+const wide = Object.entries(sizes as Record<string, number[]>).filter(([src, [width]]) => width > LEAST && !hasWebp(src)).map(([src]) => src);
 const queue = [...wide];
 async function work() {
   for (let src = queue.pop(); src; src = queue.pop()) {
