@@ -62,7 +62,7 @@ export const CV = {
   ] as { role: string; place?: string; period: string; note?: string; points?: string[] }[],
   projects: [
     { id: 'ding', points: ['Led a team of eight, designed the backend and built it with a teammate: 224 REST endpoints and 67 PostgreSQL models.', 'Indexes cut the feed query from 136 to 6 ms on a million test posts. Neo4j feed, real-time chat, a local AI companion.'] },
-    { id: 'kids-clinic', points: ['Built one app for a clinic or a large hospital, as a personal project: 243 endpoints, 69 tables and 584 automated tests.', 'Predicts turns, plans beds and surgeries. Turns were off by 4.6 minutes in simulated clinics, against 7.5 for the usual rule.'] },
+    { id: 'kids-clinic', points: ['Built one app for a clinic or a large hospital, as a personal project: 243 endpoints, 69 tables and 586 automated tests.', 'Predicts turns, plans beds and surgeries. Turns were off by 4.6 minutes in simulated clinics, against 7.5 for the usual rule.'] },
     { id: 'streamflow', points: ['Built a personal project with a frontend teammate: 71 REST endpoints, four roles, and a jump in a 183 MB file in 14 ms.', 'Made search about 4 times faster on 50,000 songs in a local test. Added 200 API tests that run on every push to main.'] },
     { id: 'abjad', points: ['Built one pipeline from text shaping to every export. One frame fell from 256.53 to 2.22 ms in a documented benchmark.'] },
   ],

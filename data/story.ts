@@ -423,7 +423,7 @@ export const KIDS_CLINIC: Brief = {
     { label: 'Average error in predicting a turn', before: '7.5 min', after: '4.6 min', bars: [7.5, 4.6] },
     { label: 'Steady weeks with a false illness warning', before: '51.4%', after: '2.5%', bars: [51.4, 2.5] },
   ],
-  facts: [['584', 'automated tests, all passing'], ['69', 'tables, filled with 120,000 invented patients'], ['12', 'screen sizes checked in both languages']],
+  facts: [['586', 'automated tests, all passing'], ['69', 'tables, filled with 120,000 invented patients'], ['12', 'screen sizes checked in both languages']],
   method: 'Every clinic and patient is invented, so the numbers show that the methods work, not how exact they are in a real clinic. The simple rule is what a person would do without the app.',
   open: 'No real clinic uses it. A doctor must enter and approve the doses, vaccine dates and warning scores first.',
   cases: [

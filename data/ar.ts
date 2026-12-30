@@ -437,7 +437,7 @@ const AR: Words = {
   'Bed and theatre planners, tested against simple rules': 'تخطيط للأسرّة وغرف العمليات، مقارنًا بقواعد بسيطة',
   'Prescriptions checked for dose, allergy and medicines that harm together': 'فحص الروشتة للجرعة والحساسية والأدوية التي تضر معًا',
   'Infection tracing from bed to bed': 'تتبع العدوى من سرير إلى سرير',
-  'Built one app for a clinic or a large hospital, as a personal project: 243 endpoints, 69 tables and 584 automated tests.': 'بنيت كمشروع شخصي تطبيقًا واحدًا لعيادة أو مستشفى كبير: 243 نقطة وصول و69 جدولًا و584 اختبارًا آليًا.',
+  'Built one app for a clinic or a large hospital, as a personal project: 243 endpoints, 69 tables and 586 automated tests.': 'بنيت كمشروع شخصي تطبيقًا واحدًا لعيادة أو مستشفى كبير: 243 نقطة وصول و69 جدولًا و586 اختبارًا آليًا.',
   'Predicts turns, plans beds and surgeries. Turns were off by 4.6 minutes in simulated clinics, against 7.5 for the usual rule.': 'يتوقع الأدوار ويخطط الأسرّة والعمليات. أخطأ توقع الدور 4.6 دقيقة في عيادات محاكاة، مقابل 7.5 للقاعدة المعتادة.',
   'Today’s visits, each with an expected turn': 'زيارات اليوم، ولكل منها دور متوقع',
   'One room, with each bed in the colour of its state': 'غرفة واحدة، وكل سرير بلون حالته',

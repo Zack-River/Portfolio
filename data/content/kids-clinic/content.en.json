@@ -83,7 +83,7 @@
           "idea": "Ask for both in one condition over two tables.",
           "whyItSeemedReasonable": "It was one short line.",
           "whatFailed": "With 120,000 patients, the database read every family. It took 1,430 ms.",
-          "whatWeLearned": "Ask each index its own question. The next measurement was under 100 ms, and later full runs stayed under 250."
+          "whatWeLearned": "Ask each index its own question. The next measurement was under 100 ms, and later full runs stayed under 300."
         }
       ],
       "imageAlt": "Early warnings, with invented data",
@@ -134,7 +134,7 @@
       "title": "Two people, one bed, one second",
       "paragraphs": [
         "The hard promises are tested: two people who press at the same moment never get the same time, bed or theatre. The backup is encrypted, restored and compared in the same run.",
-        "584 automated tests cover the API, a real browser and the production setup."
+        "586 automated tests cover the API, a real browser and the production setup."
       ],
       "imageAlt": "The surgery plan beside first come, first served. Invented data",
       "primaryImage": "/projects/kids-clinic/surgery-plan.webp"
