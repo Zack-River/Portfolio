@@ -54,7 +54,7 @@ const Glance: React.FC<{ stop: Brief }> = ({ stop }) => {
   return (
     <section>
       <dl className="glance">
-        {gains.map((r) => <div key={r.label}><dt>{t(r.label)}</dt><dd><b dir="ltr">{r.after}</b> <span>{t('Before')} <bdi dir="ltr">{r.before}</bdi></span></dd></div>)}
+        {gains.map((r) => <div key={r.label}><dt>{t(r.label)}</dt><dd><b dir="ltr">{r.after}</b> <span>{t(stop.compared ? 'Simple rule' : 'Before')} <bdi dir="ltr">{r.before}</bdi></span></dd></div>)}
         {facts.map(([n, what]) => <div key={what}><dt>{t(what)}</dt><dd><b dir="auto">{t(n)}</b></dd></div>)}
       </dl>
       <p className="glance-note">{stop.waiting && <>{t('Measured on my improved copy, which is not on the live site yet.')} </>}<a href="#numbers">{t(stop.results ? 'How I measured' : 'Behind the numbers')}</a></p>

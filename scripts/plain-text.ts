@@ -29,7 +29,7 @@ export function projectText(root: string, p: Project, lang: Lang, t: Translate, 
       `[${lang === 'ar' ? 'الصفحة' : 'Page'}](${SITE.url}${pathIn(lang, `/projects/${p.id}`)})`,
     ]),
     `${level}# ${t('What changed, in numbers')}`,
-    list([...(brief.results ?? []).map((r) => `${t(r.label)}${t(': ')}${r.before} → ${r.after}`), ...(brief.facts ?? []).map(([n, what]) => `${t(n)} ${t(what)}`)]),
+    list([...(brief.results ?? []).map((r) => `${t(r.label)}${t(': ')}${brief.compared ? `${t('Simple rule')} ${r.before}, ${t('This app')} ${r.after}` : `${r.before} → ${r.after}`}`), ...(brief.facts ?? []).map(([n, what]) => `${t(n)} ${t(what)}`)]),
     [brief.waiting && t('Measured on my improved copy, which is not on the live site yet.'), brief.method && t(brief.method)].filter(Boolean).join(' '),
     ...sections.flatMap((s: any) => [
       `${level}# ${s.title ?? s.titleLines.join(' ')}`,

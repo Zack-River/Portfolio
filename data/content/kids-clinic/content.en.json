@@ -1,0 +1,153 @@
+{
+  "project": {
+    "subtitle": "It stored every visit. Then a parent asked: when is my turn?",
+    "metaDescription": "The story of Kids Clinic: one app for a doctor or a hospital, with predicted turns, bed and surgery planners and safer prescriptions, each measured against a simple rule.",
+    "role": [
+      "Personal project: product, database, API, screens and tests"
+    ],
+    "coreStack": [
+      "NestJS",
+      "Fastify",
+      "TypeScript",
+      "React",
+      "MySQL",
+      "Prisma",
+      "Redis",
+      "Docker",
+      "Playwright"
+    ],
+    "language": "en",
+    "direction": "ltr"
+  },
+  "sections": [
+    {
+      "id": "idea",
+      "title": "A place to type",
+      "paragraphs": [
+        "The first Kids Clinic was freelance work, in Laravel. In December 2026 I rebuilt it from zero in NestJS and React, for any medical place.",
+        "My first rebuild had forms and tables for everything, and that was the problem. It stored the work and left the thinking to tired people. So I started again from their questions."
+      ],
+      "imageAlt": "The map of beds: each room is a home, each dot a bed. Invented data",
+      "primaryImage": "/projects/kids-clinic/beds.webp"
+    },
+    {
+      "id": "people",
+      "title": "Five people, five questions",
+      "paragraphs": [
+        "Nobody in a clinic asks for a table. They ask for an answer."
+      ],
+      "flow": [
+        "Family → when is our turn?",
+        "Reception → the doctor is late, whom do I call?",
+        "Nurse → who needs me first?",
+        "Doctor → is this dose safe for this child?",
+        "Owner → is the place full, and is it earning?"
+      ],
+      "imageAlt": "Today’s visits, each with an expected turn. Invented data",
+      "primaryImage": "/projects/kids-clinic/today-plan.webp"
+    },
+    {
+      "id": "turn",
+      "title": "“When is my turn?”",
+      "turn": true,
+      "paragraphs": [
+        "The usual answer is the booked length times the people ahead. It forgets who comes late, and that a check-up is not a first visit.",
+        "So the app plays the rest of the day a thousand times, from how long visits really take, and gives the family a range. In simulated clinics it was off by 4.6 minutes on average. The usual rule was off by 7.5."
+      ],
+      "imageAlt": "A family follows its turn on a phone, without a name",
+      "primaryImage": "/projects/kids-clinic/turn.webp"
+    },
+    {
+      "id": "failed",
+      "title": "The reasonable ideas that failed",
+      "experiments": [
+        {
+          "title": "Twice as many is a warning",
+          "problem": "The clinic should notice an illness on the rise.",
+          "idea": "Warn when an illness is seen twice as often as usual.",
+          "whyItSeemedReasonable": "It is what a careful person would do.",
+          "whatFailed": "Small numbers double by luck. In steady weeks, 51.4% raised a false alarm.",
+          "whatWeLearned": "Ask how surprising the number is, not how big. False alarms fell to 2.5% of weeks. The price: an illness that only doubles is found in 12% of weeks."
+        },
+        {
+          "title": "The most urgent first, always",
+          "problem": "Emergency has five levels and two doctors.",
+          "idea": "Always take the most urgent level next.",
+          "whyItSeemedReasonable": "It sounds like the definition of fair.",
+          "whatFailed": "One in twenty of the least urgent waited more than 419 minutes, because someone more urgent kept arriving.",
+          "whatWeLearned": "Weigh how much of their own limit each person has used. That 419 fell to 233, but fewer level 3 patients were seen in time: 72% against 97%. A hospital must choose."
+        },
+        {
+          "title": "One search box, one query",
+          "problem": "Reception searches by a name or a phone number.",
+          "idea": "Ask for both in one condition over two tables.",
+          "whyItSeemedReasonable": "It was one short line.",
+          "whatFailed": "With 120,000 patients, the database read every family. It took 1,430 ms.",
+          "whatWeLearned": "Ask each index its own question. The next measurement was under 100 ms, and later full runs stayed under 250."
+        }
+      ],
+      "imageAlt": "Early warnings, with invented data",
+      "primaryImage": "/projects/kids-clinic/warnings.webp"
+    },
+    {
+      "id": "beds",
+      "title": "The first bed that fits",
+      "paragraphs": [
+        "Giving each patient the first bed that fits feels right. Then the last patient needs the bed you gave to the first.",
+        "The app weighs all the beds and everyone who waits together. With as many patients as free beds, 92.5% got one, against 88.4% by hand. A nurse still decides, by dragging the patient."
+      ],
+      "imageAlt": "A room, with each bed in the colour of its state. Invented data",
+      "primaryImage": "/projects/kids-clinic/room.webp"
+    },
+    {
+      "id": "medicine",
+      "title": "The other doctor’s prescription",
+      "paragraphs": [
+        "A dose is checked against the child’s weight, age and daily limit. An unusual one needs a written reason, and an allergy stops it.",
+        "The harder case is two safe medicines that harm together. The app compares a new one with everything the patient already takes, from any doctor here, and for days after it ends."
+      ],
+      "imageAlt": "A dose above the limit for the child’s weight. Dummy values",
+      "primaryImage": "/projects/kids-clinic/dose-warning.webp"
+    },
+    {
+      "id": "infection",
+      "title": "A bed has a memory",
+      "paragraphs": [
+        "Every bed remembers who lay in it. When a major disease is found, the app names everyone who shared the room or took the bed next.",
+        "It also marks the bed. Taking it needs a clear yes, until a nurse records a full disinfection."
+      ],
+      "imageAlt": "A warning before a patient is moved beside someone with COVID-19. Invented data",
+      "primaryImage": "/projects/kids-clinic/bed-warning.webp"
+    },
+    {
+      "id": "any-place",
+      "title": "A dentist does not need a growth chart",
+      "paragraphs": [
+        "The owner picks a kind of place, and twelve ready starts turn the right parts on. A part that is off is gone from the screens, and the server refuses it too.",
+        "A place can add its own questions, such as a tooth number or the pressure of an eye, without a programmer."
+      ],
+      "imageAlt": "Setting up the place",
+      "primaryImage": "/projects/kids-clinic/setup.webp"
+    },
+    {
+      "id": "proof",
+      "title": "Two people, one bed, one second",
+      "paragraphs": [
+        "The hard promises are tested: two people who press at the same moment never get the same time, bed or theatre. The backup is encrypted, restored and compared in the same run.",
+        "584 automated tests cover the API, a real browser and the production setup."
+      ],
+      "imageAlt": "The surgery plan beside first come, first served. Invented data",
+      "primaryImage": "/projects/kids-clinic/surgery-plan.webp"
+    },
+    {
+      "id": "open",
+      "title": "What is still open",
+      "paragraphs": [
+        "No real clinic uses it, and every name in the pictures is invented. A doctor must enter and approve the doses, the vaccine dates and the scores before one could.",
+        "In a steady ward, my bed forecast is no better than “as many as today”. Reminders are prepared but sent by hand. No laboratory machine or insurer is connected."
+      ],
+      "imageAlt": "The emergency board, with invented patients",
+      "primaryImage": "/projects/kids-clinic/emergency.webp"
+    }
+  ]
+}

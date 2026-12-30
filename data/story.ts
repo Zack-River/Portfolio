@@ -32,13 +32,15 @@ export interface Stop {
   method: string;
   /** Improved here, but not on the live site yet. Delete this line after publishing. */
   waiting?: boolean;
+  /** The bars compare a simple rule with this app, not before with after. */
+  compared?: boolean;
   open: string;
   cases: { who: string; does: string; gets: string }[];
   note: { title: string; text: string };
 }
 
 /** What a project page needs. A stop has all of it, and the old portfolio has only this. */
-export type Brief = Pick<Stop, 'id' | 'what' | 'story' | 'results' | 'facts' | 'method' | 'waiting' | 'open' | 'cases' | 'note'>;
+export type Brief = Pick<Stop, 'id' | 'what' | 'story' | 'results' | 'facts' | 'method' | 'waiting' | 'compared' | 'open' | 'cases' | 'note'>;
 
 export const ACTS = [
   { title: 'Arrive quickly', text: 'Six websites. What does a page have to carry before someone can read it?' },
@@ -411,11 +413,32 @@ export const TA3ALLAM: Brief = {
   note: { title: 'Ask the source', text: 'When the answer opens a door, do not take it from the person at the door.' },
 };
 
+/** Also without a stop. Its results compare two methods, not two dates. */
+export const KIDS_CLINIC: Brief = {
+  id: 'kids-clinic',
+  what: 'A clinic and hospital system in Arabic and English: turns, beds, surgeries, emergency, prescriptions and bills.',
+  story: { as: 'a parent in a waiting room', want: 'to know when our turn will come', so: 'my child can wait at home or outside' },
+  compared: true,
+  results: [
+    { label: 'Average error in predicting a turn', before: '7.5 min', after: '4.6 min', bars: [7.5, 4.6] },
+    { label: 'Steady weeks with a false illness warning', before: '51.4%', after: '2.5%', bars: [51.4, 2.5] },
+  ],
+  facts: [['584', 'automated tests, all passing'], ['69', 'tables, filled with 120,000 invented patients'], ['12', 'screen sizes checked in both languages']],
+  method: 'Every clinic and patient is invented, so the numbers show that the methods work, not how exact they are in a real clinic. The simple rule is what a person would do without the app.',
+  open: 'No real clinic uses it. A doctor must enter and approve the doses, vaccine dates and warning scores first.',
+  cases: [
+    { who: 'A family', does: 'opens a private link on the phone', gets: 'a time to come, and no patient names' },
+    { who: 'A doctor', does: 'prescribes two medicines that harm each other', gets: 'a warning, even if another doctor here wrote the first one' },
+    { who: 'A nurse', does: 'moves a patient into a bed that may carry a disease', gets: 'a question that needs a clear yes' },
+  ],
+  note: { title: 'Beat the simple rule', text: 'Before you trust a clever method, compare it with what a person would do anyway.' },
+};
+
 /** Only these projects can be played. */
 export const hasStop = (id: string) => STOPS.some((s) => s.id === id);
 
 /** The user story, use cases and numbers of any project. */
-export const briefOf = (id: string): Brief => [...STOPS, TA3ALLAM].find((s) => s.id === id) ?? PAST;
+export const briefOf = (id: string): Brief => [...STOPS, TA3ALLAM, KIDS_CLINIC].find((s) => s.id === id) ?? PAST;
 
 /** The last panel: six faults, and the notes that answer them. The first option is the right one. */
 export const FINALE: { says: string; notes: [string, string, string] }[] = [

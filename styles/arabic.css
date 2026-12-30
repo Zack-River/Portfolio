@@ -43,8 +43,9 @@
 }
 @media print {
   [dir='rtl'] .mg { --text: 'IBM Plex Sans Arabic', 'Plex Print', sans-serif; }
-  [dir='rtl'] .mg .cv { font-size: 8.8pt; line-height: 1.36; }
+  [dir='rtl'] .mg .cv { font-size: 8.8pt; line-height: 1.32; }
   [dir="rtl"] .mg .cv section { margin-top: 5pt; }
+  [dir='rtl'] .mg .cv .entry { margin-bottom: 2pt; }
 }
 [dir='rtl'] .mg .turn { scale: -1 1; }
 

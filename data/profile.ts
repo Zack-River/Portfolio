@@ -29,7 +29,7 @@ export const HOME_LEAD = 'ta3allam';
 /** The other projects on the home page. `cut` is the panel edge that slants. */
 export const HOME_WORK = [
   { id: 'streamflow', cut: 'cr' },
-  { id: 'smartq', cut: 'cl' },
+  { id: 'kids-clinic', cut: 'cl' },
   { id: 'karbala', cut: 'cr' },
   { id: 'beeplayer-qa', cut: 'cl' },
 ];
@@ -43,7 +43,7 @@ export const VOICES = [
 
 export const CV = {
   summary:
-    'Software engineer focused on backend development with Node.js, NestJS and Express, PostgreSQL, MongoDB and Redis. Builds real-time applications, recommendation feeds and REST APIs that stay maintainable.',
+    'Backend-focused software engineer: Node.js, NestJS, PostgreSQL, MongoDB and Redis. Real-time apps and REST APIs.',
   experience: [
     { role: 'Military service', period: '2026 – Present, expected to finish in April 2028' },
     {
@@ -66,9 +66,10 @@ export const CV = {
     },
   ] as { role: string; place?: string; period: string; note?: string; points?: string[] }[],
   projects: [
-    { id: 'ding', points: ['Led a team of eight, designed the backend and built it with a teammate: 224 REST endpoints and 67 PostgreSQL models. Indexes cut the feed query from 136 ms to 6 ms on a million test posts.', 'Built a feed on a Neo4j social graph with Redis caching, real-time chat, sentiment analysis and a local AI companion.'] },
-    { id: 'streamflow', points: ['Personal project: grew from Ghanily, my training backend, into a full-stack app with a frontend teammate.', 'Designed 71 REST endpoints and four roles. Audio streaming answers a jump inside a 183 MB file in 14 ms.', 'Made search about 4 times faster on 50,000 songs in a local test. Added 200 API tests that run on every push to main.'] },
-    { id: 'abjad', points: ['Unified text shaping, stroke data and rendering in one pipeline shared by the studio and every export format.', 'Cut frame generation from 256.53 ms to 2.22 ms in a documented benchmark by moving work out of the frame loop.'] },
+    { id: 'ding', points: ['Led a team of eight, designed the backend and built it with a teammate: 224 REST endpoints and 67 PostgreSQL models.', 'Neo4j feed, real-time chat, a local AI companion. Indexes cut the feed query from 136 to 6 ms on a million test posts.'] },
+    { id: 'kids-clinic', points: ['Personal project: one app for a single clinic or a large hospital, with 243 endpoints, 69 tables and 584 automated tests.', 'Plans turns, beds and surgeries. In simulated clinics, turns were off by 4.6 minutes, against 7.5 for the usual rule.'] },
+    { id: 'streamflow', points: ['Personal, with a frontend teammate: 71 REST endpoints, four roles, and a jump in a 183 MB file answered in 14 ms.', 'Made search about 4 times faster on 50,000 songs in a local test. Added 200 API tests that run on every push to main.'] },
+    { id: 'abjad', points: ['One pipeline from text shaping to every export. One frame went from 256.53 to 2.22 ms in a documented benchmark.'] },
   ],
   training: [
     { role: 'MEAN Stack Trainee', place: 'National Telecommunication Institute (NTI)', period: 'Jun 2025 – Sep 2025', note: 'Built an Instagram clone, a music streaming backend and, with a team, a food-delivery platform.', certificate: 'https://drive.google.com/file/d/1jctAU3yMyxMliebGVIpWO-4S_IOPUSBF/view?usp=sharing' },

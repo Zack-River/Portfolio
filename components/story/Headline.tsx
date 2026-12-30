@@ -10,9 +10,9 @@ const Headline: React.FC<{ stop: Brief }> = ({ stop }) => {
     const top = Math.max(...r.bars);
     return (
       <div className="headline">
-        <p><s dir="ltr"><span className="sr-only">{t('Before')} </span>{r.before}</s> <b dir="ltr"><span className="sr-only">{t('After')} </span>{r.after}</b></p>
+        <p><s dir="ltr"><span className="sr-only">{t(stop.compared ? 'Simple rule' : 'Before')} </span>{r.before}</s> <b dir="ltr"><span className="sr-only">{t(stop.compared ? 'This app' : 'After')} </span>{r.after}</b></p>
         <div aria-hidden="true"><i style={{ width: `${(r.bars[0] / top) * 100}%` }} /><i className="hot" style={{ width: `${(r.bars[1] / top) * 100}%` }} /></div>
-        <small>{t(r.label)}{stop.waiting && <>{t('. ')}{t('Measured, not live yet.')}</>}</small>
+        <small>{t(r.label)}{stop.compared && t(', against the simple rule')}{stop.waiting && <>{t('. ')}{t('Measured, not live yet.')}</>}</small>
       </div>
     );
   }

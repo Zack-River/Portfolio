@@ -13,8 +13,8 @@ export const Numbers: React.FC<{ stop: Brief }> = ({ stop }) => {
             return (
               <div key={r.label}>
                 <dt>{t(r.label)}</dt>
-                <dd><span>{t('Before')}</span><i style={{ width: `${(r.bars[0] / top) * 100}%` }} /><b dir="ltr">{r.before}</b></dd>
-                <dd className="hot"><span>{t('After')}</span><i style={{ width: `${(r.bars[1] / top) * 100}%` }} /><b dir="ltr">{r.after}</b></dd>
+                <dd><span>{t(stop.compared ? 'Simple rule' : 'Before')}</span><i style={{ width: `${(r.bars[0] / top) * 100}%` }} /><b dir="ltr">{r.before}</b></dd>
+                <dd className="hot"><span>{t(stop.compared ? 'This app' : 'After')}</span><i style={{ width: `${(r.bars[1] / top) * 100}%` }} /><b dir="ltr">{r.after}</b></dd>
               </div>
             );
           })}
