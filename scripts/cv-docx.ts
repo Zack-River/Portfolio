@@ -39,7 +39,7 @@ function build(lang: Lang) {
 
   const children = [
     new Paragraph({ heading: HeadingLevel.TITLE, bidirectional: rtl, children: runs(t(PROFILE.realName)) }),
-    line(runs(t(PROFILE.title), true), 40),
+    line(runs(t(CV.title), true), 40),
     line([...runs(t(PROFILE.city)), gap(), link(PROFILE.email, `mailto:${PROFILE.email}`), gap(), new TextRun(PROFILE.phone)]),
     line([link(PROFILE.website, `https://${PROFILE.website}`), gap(), link(PROFILE.linkedin, `https://${PROFILE.linkedin}`), gap(), link(PROFILE.github, `https://${PROFILE.github}`)]),
     section('Summary'), line(runs(t(CV.summary))),
@@ -51,7 +51,7 @@ function build(lang: Lang) {
     }),
     section('Skills'), ...CV.skills.map(([k, v]) => line([...runs(`${t(k)}: `, true), ...runs(list(v.split(', ')))])),
     section('Education'), ...entry(CV.education),
-    section('Training'), ...CV.training.flatMap(entry),
+    section('Training and Certifications'), ...CV.training.flatMap(entry),
   ];
 
   const size = 20;

@@ -123,4 +123,8 @@
   .mg .cv h3 { font-size: 10pt; }
   .mg .entry { margin-bottom: 3.5pt; break-inside: avoid; }
   .mg .cv section > p + p { margin-top: 0; }
+  /* Real bullet characters: list markers are left out when software reads the PDF */
+  .mg .cv ul { list-style: none; padding-inline-start: 1em; }
+  .mg .cv li { text-indent: -1em; }
+  .mg .cv li::before { content: '\2022'; display: inline-block; width: 1em; text-indent: 0; }
 }

@@ -42,8 +42,9 @@ export const VOICES = [
 ];
 
 export const CV = {
+  title: 'Software Engineer, Backend and Full-Stack',
   summary:
-    'Backend-focused full-stack software engineer: REST APIs and real-time apps with Node.js, NestJS, React and PostgreSQL.',
+    'Backend-focused full-stack software engineer. I build REST APIs and real-time apps with Node.js, NestJS, React and PostgreSQL, improve database performance, and test what I ship.',
   experience: [
     { role: 'Military service', period: 'Dec 2026 – Present, expected to finish in April 2028' },
     {
@@ -55,7 +56,7 @@ export const CV = {
         'Built Ta3allam, a course platform, alone with Next.js and Supabase: payments, live sessions and an admin dashboard.',
         'Tested BeePlayer, a streaming app, on 7 platforms, reviewed its backend, split up its player and wrote security fixes.',
         'Built OmniPOS, an offline point of sale, for a customer with .NET and SQLite: each sale is saved whole or not at all.',
-        'Built websites for consultants, and added new pages and about 47 fixes to a WordPress site.',
+        "Built sites for consultants, a landing page for Dr. Sara Ragab's AI guide, and about 47 fixes for a WordPress site.",
       ],
     },
   ] as { role: string; place?: string; period: string; note?: string; points?: string[] }[],
@@ -77,11 +78,13 @@ export const CV = {
   },
   skills: [
     ['Programming', 'JavaScript, TypeScript, C#, PHP, SQL, HTML, CSS'],
-    ['Backend', 'Node.js, NestJS, Express.js, Laravel, ASP.NET Core, Prisma, Mongoose, REST APIs, WebSockets, JWT, OAuth2'],
+    ['Backend', 'Node.js, NestJS, Express.js, Fastify, Laravel, ASP.NET Core, REST APIs, WebSockets, Prisma ORM, Mongoose'],
+    ['Security', 'Authentication, role-based access control (RBAC), JWT, OAuth2, row-level security'],
     ['Frontend', 'React, Next.js, Angular, Redux, Tailwind CSS'],
-    ['Databases and queues', 'PostgreSQL, Supabase, MySQL, MongoDB, Neo4j, Redis, RabbitMQ, BullMQ'],
-    ['Tools', 'Docker, Linux, Nginx, CI/CD, GitHub Actions, Git, Kubernetes, Terraform, AWS, Stripe, Paymob, Salla, Cloudinary'],
-    ['Practice', 'System design, SOLID, database design, query optimization, API testing, Playwright, SRS documentation, Agile'],
+    ['Databases and queues', 'PostgreSQL, Supabase, MySQL, SQL Server, MongoDB, Neo4j, Redis caching, RabbitMQ, BullMQ'],
+    ['Testing', 'Unit testing, integration testing, end-to-end testing, API testing, Jest, Vitest, Playwright'],
+    ['Tools', 'Docker, Linux, Nginx, CI/CD, GitHub Actions, Git, Kubernetes, Terraform, AWS, Stripe, Paymob, Salla'],
+    ['Practice', 'System design, SOLID, database design, query optimization, code review, SRS documentation, Agile'],
     ['Languages', 'Arabic (native), English (fluent)'],
   ],
 };

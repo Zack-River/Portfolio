@@ -35,7 +35,7 @@ const Cv: React.FC = () => {
         <article className="cv">
           <header>
             <h1>{t(PROFILE.realName)}</h1>
-            <p className="cv-title">{t(PROFILE.title)}</p>
+            <p className="cv-title">{t(CV.title)}</p>
             <p className="cv-links">
               <span>{t(PROFILE.city)}</span>
               <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
@@ -65,7 +65,7 @@ const Cv: React.FC = () => {
             {CV.skills.map(([k, v]) => <p key={k}><b>{t(k)}{t(': ').trim()}</b> {list(v.split(', '))}</p>)}
           </section>
           <section><h2>{t('Education')}</h2><Entry {...CV.education} /></section>
-          <section><h2>{t('Training')}</h2>{CV.training.map((x) => <Entry key={x.place} {...x} />)}</section>
+          <section><h2>{t('Training and Certifications')}</h2>{CV.training.map((x) => <Entry key={x.place} {...x} />)}</section>
         </article>
       </div>
     </>
