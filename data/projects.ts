@@ -33,6 +33,8 @@ export interface Project {
   cover: string;
   film?: Film;
   screens: Shot[];
+  /** Where the rest are, when the page shows only some of them. */
+  allScreens?: { href: string; count: number };
   tests?: TestCase[];
 }
 
@@ -95,6 +97,7 @@ export const PROJECTS: Project[] = [
     stack: ['NestJS', 'TypeScript', 'React', 'MySQL', 'Prisma', 'Redis', 'Docker', 'Playwright'],
     built: ['Turn prediction, and a new plan when the doctor runs late', 'Bed and theatre planners, tested against simple rules', 'Prescriptions checked for dose, allergy and medicines that harm together', 'Infection tracing from bed to bed'],
     repo: 'https://github.com/Zack-River/kids-clinic-app',
+    allScreens: { href: 'https://github.com/Zack-River/kids-clinic-app/blob/main/docs/SCREENS.md', count: 102 },
     image: '/projects/kids-clinic/beds.webp',
     cover: '/projects/kids-clinic/Cover.webp',
     film: { src: 'https://res.cloudinary.com/dfaylabxu/video/upload/kids-clinic-film-web_c3gsdn.mp4', cover: '/projects/kids-clinic/film.webp', seconds: 176, caption: 'The whole system in one film, with invented patients' },
@@ -110,7 +113,23 @@ export const PROJECTS: Project[] = [
       { src: '/projects/kids-clinic/setup.webp', caption: 'Set up for any medical place' },
       { src: '/projects/kids-clinic/dashboard.webp', caption: 'The owner’s dashboard' },
       { src: '/projects/kids-clinic/waiting-room.webp', caption: 'The waiting-room screen' },
+      { src: '/projects/kids-clinic/room-drag.webp', caption: 'Dragging a patient to another bed' },
+      { src: '/projects/kids-clinic/timeline.webp', caption: 'Who is in each bed, and who comes next' },
+      { src: '/projects/kids-clinic/beds-waiting.webp', caption: 'Everyone who needs a bed, each with the best one' },
+      { src: '/projects/kids-clinic/ward-work.webp', caption: 'Who the nurse should check first' },
+      { src: '/projects/kids-clinic/disease-case.webp', caption: 'Who may have caught an infection' },
+      { src: '/projects/kids-clinic/bed-history.webp', caption: 'The history of one bed' },
+      { src: '/projects/kids-clinic/medicines-warning.webp', caption: 'Two medicines that must never go together' },
+      { src: '/projects/kids-clinic/possible.webp', caption: 'What the symptoms may be. The doctor decides' },
+      { src: '/projects/kids-clinic/surgery-one.webp', caption: 'The safety checklist of one surgery' },
+      { src: '/projects/kids-clinic/patient-growth.webp', caption: 'A child’s growth beside others of the same age' },
+      { src: '/projects/kids-clinic/gate.webp', caption: 'Checking in at the entrance' },
+      { src: '/projects/kids-clinic/today-ar.webp', caption: 'The same day in Arabic' },
+      { src: '/projects/kids-clinic/bills-claims.webp', caption: 'Claims sent to insurers' },
+      { src: '/projects/kids-clinic/log.webp', caption: 'The log of who did what' },
       { src: '/projects/kids-clinic/turn.webp', caption: 'A family follows its turn on a phone, in Arabic' },
+      { src: '/projects/kids-clinic/parent-ar.webp', caption: 'A parent’s page on a phone' },
+      { src: '/projects/kids-clinic/play.webp', caption: 'A game for those who wait' },
     ],
   },
   {

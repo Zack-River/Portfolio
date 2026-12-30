@@ -208,8 +208,9 @@ const Reader: React.FC<{ study: Study; project: Project; locale: Locale }> = ({ 
         {project.tests && <Tests tests={project.tests} />}
 
         <section>
-          <h2>{t(project.tests ? 'From the report' : 'Every screen')}</h2>
+          <h2>{t(project.tests ? 'From the report' : project.allScreens ? 'Some of the screens' : 'Every screen')}</h2>
           <Sheet shots={screens} onOpen={(i) => show(screens[i].src)} />
+          {project.allScreens && <p className="all-screens"><a className="btn big ghost" href={project.allScreens.href}>{t('See all {n} screens', { n: project.allScreens.count })}</a></p>}
         </section>
       </div>
       <Link to={`/projects/${next.id}`} className="next"><span>{t('Next project')}</span><b>{t(next.title)}</b></Link>
