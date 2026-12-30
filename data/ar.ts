@@ -171,7 +171,7 @@ const AR: Words = {
   'Computer science': 'علوم الحاسب', 'Started my degree, focused on software engineering and backend architecture.': 'بدأت دراستي مع التركيز على هندسة البرمجيات وبنية الأنظمة الخلفية.',
   DEPI: 'مبادرة رواد مصر الرقمية', 'Six months of C#, ASP.NET and SQL Server. Built a full web application with ASP.NET MVC.': 'ستة أشهر مع C#‎ وASP.NET وSQL Server. بنيت تطبيق ويب كاملًا باستخدام ASP.NET MVC.',
   NTI: 'المعهد القومي للاتصالات', 'The MEAN stack. Built an Instagram clone, a music streaming backend and, with a team, a food-delivery platform.': 'تقنيات MEAN. بنيت نسخة من Instagram، ونظامًا خلفيًا لبث الموسيقى، ومع فريق منصة لتوصيل الطعام.',
-  Freelance: 'العمل الحر', 'Client work begins: Qarbla, then BeePlayer, OmniPOS, Ta3allam and a run of websites. In my own time, Streamflow grows from a training project into a full-stack platform. From September, a remote role at Pointer Advertising too.': 'بداية العمل مع العملاء: Qarbla، ثم BeePlayer وOmniPOS وTa3allam ومجموعة من المواقع. وفي وقتي الخاص، تتحول Streamflow من مشروع تدريبي إلى منصة متكاملة. ومن سبتمبر، وظيفة عن بُعد في Pointer Advertising أيضًا.',
+  Freelance: 'العمل الحر', 'Client work begins: Qarbla, then BeePlayer, OmniPOS, Ta3allam and a run of websites. In my own time, Streamflow grows from a training project into a full-stack platform.': 'بداية العمل مع العملاء: Qarbla، ثم BeePlayer وOmniPOS وTa3allam ومجموعة من المواقع. وفي وقتي الخاص، تتحول Streamflow من مشروع تدريبي إلى منصة متكاملة.',
   Graduated: 'التخرج', 'Finished with Very Good. Ding, the graduation project, was graded Excellent.': 'تخرجت بتقدير جيد جدًا، وحصل مشروع التخرج Ding على ممتاز.',
   'Military service': 'الخدمة العسكرية', 'Serving now, expected to finish around April 2028.': 'أؤديها الآن، ومن المتوقع أن تنتهي قرب أبريل 2028.',
 
@@ -192,10 +192,6 @@ const AR: Words = {
   // CV
   Zustand: 'Zustand',
   'Built Ta3allam, a course platform, alone with Next.js and Supabase: payments, live sessions and an admin dashboard.': 'بنيت وحدي منصة الدورات Ta3allam باستخدام Next.js وSupabase: مدفوعات وجلسات مباشرة ولوحة إدارة.',
-  'Junior Software Engineer': 'مهندس برمجيات مبتدئ',
-  'Pointer Advertising, Remote': 'Pointer Advertising، عن بُعد',
-  'Sep 2025 – Apr 2026': 'سبتمبر 2025 – أبريل 2026',
-  'Worked across the full stack with React, NestJS, Express.js, PostgreSQL, MySQL and MongoDB.': 'عملت على الواجهة والنظام الخلفي باستخدام React وNestJS وExpress.js وPostgreSQL وMySQL وMongoDB.',
   'Tools': 'الأدوات',
   'My CV, on one sheet. Take the PDF to read, or the Word file for a hiring system.': 'سيرتي الذاتية في ورقة واحدة. خذ ملف PDF للقراءة، أو ملف Word لنظام التوظيف.', 'Word version': 'نسخة Word', 'Download PDF': 'حمّل PDF',
   'Software Engineer': 'مهندس برمجيات', Summary: 'نبذة', Experience: 'الخبرة', Projects: 'المشاريع', Skills: 'المهارات', Training: 'التدريب', Certificate: 'الشهادة',
