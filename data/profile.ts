@@ -45,11 +45,11 @@ export const CV = {
   summary:
     'Backend-focused full-stack software engineer: REST APIs and real-time apps with Node.js, NestJS, React and PostgreSQL.',
   experience: [
-    { role: 'Military service', period: '2026 – Present, expected to finish in April 2028' },
+    { role: 'Military service', period: 'Dec 2026 – Present, expected to finish in April 2028' },
     {
       role: 'Freelance Software Engineer',
       place: 'Independent, Qalyubia',
-      period: '2025 – Present',
+      period: 'Sep 2025 – Present',
       points: [
         'Built the Supabase backend of Qarbla, an Arabic learning platform, in a team of four: 46 security policies, timed quizzes.',
         'Built Ta3allam, a course platform, alone with Next.js and Supabase: payments, live sessions and an admin dashboard.',
@@ -96,9 +96,9 @@ export const ROAD = [
   { when: 'Oct 2022', title: 'Computer science', text: 'Started my degree, focused on software engineering and backend architecture.' },
   { when: 'Apr 2024', title: 'DEPI', text: 'Six months of C#, ASP.NET and SQL Server. Built a full web application with ASP.NET MVC.' },
   { when: 'Jun 2025', title: 'NTI', text: 'The MEAN stack. Built an Instagram clone, a music streaming backend and, with a team, a food-delivery platform.' },
-  { when: '2025', title: 'Freelance', text: 'Client work begins: Qarbla, then BeePlayer, OmniPOS, Ta3allam and a run of websites. In my own time, Streamflow grows from a training project into a full-stack platform.' },
+  { when: 'Sep 2025', title: 'Freelance', text: 'Client work begins: Qarbla, then BeePlayer, OmniPOS, Ta3allam and a run of websites. In my own time, Streamflow grows from a training project into a full-stack platform.' },
   { when: 'Jun 2026', title: 'Graduated', text: 'Finished with Very Good. Ding, the graduation project, was graded Excellent.' },
-  { when: 'Late 2026', title: 'Military service', text: 'Serving now, expected to finish around April 2028.' },
+  { when: 'Dec 2026', title: 'Military service', text: 'Serving now, expected to finish around April 2028.' },
 ];
 
 export const SKILLS: [string, string][] = [

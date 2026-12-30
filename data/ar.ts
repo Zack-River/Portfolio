@@ -167,7 +167,7 @@ const AR: Words = {
   'Hear it in their own voice': 'اسمعها بأصواتهم', 'Voice note': 'رسالة صوتية', '{at} of {length}': '{at} من {length}', 'Play the voice note from {name}': 'شغّل الرسالة الصوتية من {name}', 'Pause the voice note from {name}': 'أوقف الرسالة الصوتية من {name}', 'Ahmed Sobhy': 'أحمد صبحي',
 
   // Road
-  'The road so far': 'الطريق حتى الآن', 'Oct 2022': 'أكتوبر 2022', 'Apr 2024': 'أبريل 2024', 'Jun 2025': 'يونيو 2025', 'Jun 2026': 'يونيو 2026', 'Late 2026': 'أواخر 2026',
+  'The road so far': 'الطريق حتى الآن', 'Oct 2022': 'أكتوبر 2022', 'Apr 2024': 'أبريل 2024', 'Jun 2025': 'يونيو 2025', 'Jun 2026': 'يونيو 2026', 'Sep 2025': 'سبتمبر 2025', 'Dec 2026': 'ديسمبر 2026',
   'Computer science': 'علوم الحاسب', 'Started my degree, focused on software engineering and backend architecture.': 'بدأت دراستي مع التركيز على هندسة البرمجيات وبنية الأنظمة الخلفية.',
   DEPI: 'مبادرة رواد مصر الرقمية', 'Six months of C#, ASP.NET and SQL Server. Built a full web application with ASP.NET MVC.': 'ستة أشهر مع C#‎ وASP.NET وSQL Server. بنيت تطبيق ويب كاملًا باستخدام ASP.NET MVC.',
   NTI: 'المعهد القومي للاتصالات', 'The MEAN stack. Built an Instagram clone, a music streaming backend and, with a team, a food-delivery platform.': 'تقنيات MEAN. بنيت نسخة من Instagram، ونظامًا خلفيًا لبث الموسيقى، ومع فريق منصة لتوصيل الطعام.',
@@ -196,7 +196,7 @@ const AR: Words = {
   'My CV, on one sheet. Take the PDF to read, or the Word file for a hiring system.': 'سيرتي الذاتية في ورقة واحدة. خذ ملف PDF للقراءة، أو ملف Word لنظام التوظيف.', 'Word version': 'نسخة Word', 'Download PDF': 'حمّل PDF',
   'Software Engineer': 'مهندس برمجيات', Summary: 'نبذة', Experience: 'الخبرة', Projects: 'المشاريع', Skills: 'المهارات', Training: 'التدريب', Certificate: 'الشهادة',
   'Backend-focused full-stack software engineer: REST APIs and real-time apps with Node.js, NestJS, React and PostgreSQL.': 'مهندس برمجيات متكامل يركز على الأنظمة الخلفية: واجهات REST وتطبيقات فورية باستخدام Node.js وNestJS وReact وPostgreSQL.',
-  '2026 – Present': '2026 – الآن', '2026 – Present, expected to finish in April 2028': '2026 – الآن، ومن المتوقع أن تنتهي في أبريل 2028', Programming: 'لغات البرمجة', 'Freelance Software Engineer': 'مهندس برمجيات مستقل', 'Independent, Qalyubia': 'عمل حر، القليوبية', '2025 – Present': '2025 – الآن',
+  '2026 – Present': '2026 – الآن', 'Dec 2026 – Present, expected to finish in April 2028': 'ديسمبر 2026 – الآن، ومن المتوقع أن تنتهي في أبريل 2028', Programming: 'لغات البرمجة', 'Freelance Software Engineer': 'مهندس برمجيات مستقل', 'Independent, Qalyubia': 'عمل حر، القليوبية', 'Sep 2025 – Present': 'سبتمبر 2025 – الآن',
   'Built the Supabase backend of Qarbla, an Arabic learning platform, in a team of four: 46 security policies, timed quizzes.': 'بنيت النظام الخلفي لمنصة Qarbla التعليمية على Supabase ضمن فريق من أربعة: 46 سياسة حماية واختبارات مؤقتة.',
   'Made search about 4 times faster on 50,000 songs in a local test. Added 200 API tests that run on every push to main.': 'جعلت البحث أسرع نحو 4 مرات على 50 ألف أغنية في اختبار محلي، وأضفت 200 اختبار لواجهات API تعمل مع كل رفع على main.',
   'Tested BeePlayer, a streaming app, on 7 platforms, reviewed its backend, split up its player and wrote security fixes.': 'اختبرت تطبيق البث BeePlayer على سبع منصات، وراجعت نظامه الخلفي، وقسمت مشغله، وكتبت إصلاحات حماية.',
