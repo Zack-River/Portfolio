@@ -225,6 +225,7 @@ const AR: Words = {
   // Work and project pages
   'Products I built, alone and with teams, then the websites around them.': 'منتجات بنيتها وحدي ومع فرق، ثم المواقع من حولها.', 'More products and systems': 'منتجات وأنظمة أخرى', Websites: 'المواقع', 'Read the case': 'اقرأ الدراسة',
   'This page was never drawn': 'هذه الصفحة لم تُرسم', 'The link may be old.': 'ربما الرابط قديم.', 'Start from the cover': 'ابدأ من الغلاف',
+  'Watch it work': 'شاهده وهو يعمل', 'Play the film. {length}': 'شغّل الفيلم. {length}', 'The film did not load. Open it here.': 'لم يُحمَّل الفيلم. افتحه من هنا.', 'The whole system in one film, with invented patients': 'النظام كله في فيلم واحد، بمرضى من الخيال',
   'All work': 'كل الأعمال', 'What it is': 'ما هو', 'My part': 'دوري', 'Built with': 'الأدوات', Highlights: 'أبرز ما فيه', 'Expected:': 'المتوقع:', 'Next project': 'المشروع التالي', 'Open the live site': 'افتح الموقع', 'View the code': 'اعرض الكود', 'From the report': 'من التقرير', 'Every screen': 'كل الشاشات', '{n} of the test cases': '{n} من حالات الاختبار',
   // Project pages: screens and highlights
   'Product Engineering': 'هندسة المنتج',

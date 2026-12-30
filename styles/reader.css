@@ -37,6 +37,14 @@
 .mg .viewer figcaption span { margin-inline-start: 12px; font-variant-numeric: tabular-nums; }
 .mg .viewer :focus-visible { outline-color: var(--spot); }
 
+/* A film: the cover first, the video only after a press */
+.mg .film button { position: relative; display: block; width: 100%; cursor: pointer; }
+.mg .film :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 5px solid var(--ink); background: var(--ink); }
+/* Right of the middle and low, so it hides none of the cover's words. The cover is never mirrored */
+.mg .film .play { position: absolute; left: 50%; bottom: 6%; width: clamp(48px, 7vw, 84px); height: clamp(48px, 7vw, 84px); display: grid; place-items: center; }
+.mg .film button:hover .play { background: var(--spot); color: var(--ink); }
+.mg .film figcaption { margin-top: 8px; font-size: 15px; font-weight: 500; }
+
 /* Case study: a list of chapters beside the story */
 .mg .reader { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
 .mg .contents { position: sticky; top: 24px; border-top: 5px solid var(--ink); padding-top: 12px; font-size: 15px; max-height: calc(100svh - 40px); overflow-y: auto; }

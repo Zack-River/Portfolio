@@ -3,6 +3,9 @@ export type Group = 'product' | 'website' | 'past';
 
 export interface Shot { src: string; caption: string }
 
+/** Kept outside the site, so it costs a visitor nothing until they press play. */
+export interface Film { src: string; cover: string; seconds: number; caption: string }
+
 export interface TestCase { id: string; title: string; text: string; steps: string[]; expected: string }
 
 export interface Project {
@@ -28,6 +31,7 @@ export interface Project {
   image: string;
   /** Used for link previews. */
   cover: string;
+  film?: Film;
   screens: Shot[];
   tests?: TestCase[];
 }
@@ -93,6 +97,7 @@ export const PROJECTS: Project[] = [
     repo: 'https://github.com/Zack-River/kids-clinic-app',
     image: '/projects/kids-clinic/beds.webp',
     cover: '/projects/kids-clinic/Cover.webp',
+    film: { src: 'https://res.cloudinary.com/dfaylabxu/video/upload/kids-clinic-film-web_c3gsdn.mp4', cover: '/projects/kids-clinic/film.webp', seconds: 176, caption: 'The whole system in one film, with invented patients' },
     screens: [
       { src: '/projects/kids-clinic/today-plan.webp', caption: 'Today’s visits, each with an expected turn' },
       { src: '/projects/kids-clinic/room.webp', caption: 'One room, with each bed in the colour of its state' },

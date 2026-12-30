@@ -8,6 +8,7 @@ import { Bubble, FocusLines } from '../components/art';
 import { Numbers, UseCases, UserStory } from '../components/story/Record';
 import StoryWords from '../components/story/StoryWords';
 import { Sheet, useLightbox, Zoom } from '../components/Lightbox';
+import Film from '../components/Film';
 import { usePage } from '../components/Layout';
 import { nextOf, ProjectLinks } from './ProjectPage';
 
@@ -134,6 +135,11 @@ const Reader: React.FC<{ study: Study; project: Project; locale: Locale }> = ({ 
           <UserStory stop={stop} />
           <UseCases stop={stop} />
         </section>
+
+        {project.film && <section>
+          <h2>{t('Watch it work')}</h2>
+          <Film film={project.film} />
+        </section>}
 
         <div className="reader">
           <nav className="contents" aria-label={t('In this case')}>
