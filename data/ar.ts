@@ -412,6 +412,7 @@ const AR: Words = {
   'Database: live sessions and certificates': 'قاعدة البيانات: المحاضرات المباشرة والشهادات',
   // Kids Clinic
   'Some of the screens': 'بعض الشاشات', 'See all {n} screens': 'شاهد كل الشاشات، وعددها {n}',
+  'The map of rooms and beds': 'خريطة الغرف والأسرّة',
   'Dragging a patient to another bed': 'سحب مريض إلى سرير آخر',
   'Who is in each bed, and who comes next': 'من في كل سرير، ومن بعده',
   'Everyone who needs a bed, each with the best one': 'كل من ينتظر سريرًا، ومعه السرير الأنسب',

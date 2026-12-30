@@ -98,11 +98,12 @@ export const PROJECTS: Project[] = [
     built: ['Turn prediction, and a new plan when the doctor runs late', 'Bed and theatre planners, tested against simple rules', 'Prescriptions checked for dose, allergy and medicines that harm together', 'Infection tracing from bed to bed'],
     repo: 'https://github.com/Zack-River/kids-clinic-app',
     allScreens: { href: 'https://github.com/Zack-River/kids-clinic-app/blob/main/docs/SCREENS.md', count: 102 },
-    image: '/projects/kids-clinic/beds.webp',
+    image: '/projects/kids-clinic/Cover.webp',
     cover: '/projects/kids-clinic/Cover.webp',
     film: { src: 'https://res.cloudinary.com/dfaylabxu/video/upload/kids-clinic-film-web_c3gsdn.mp4', cover: '/projects/kids-clinic/film.webp', seconds: 176, caption: 'The whole system in one film, with invented patients' },
     screens: [
       { src: '/projects/kids-clinic/today-plan.webp', caption: 'Today’s visits, each with an expected turn' },
+      { src: '/projects/kids-clinic/beds.webp', caption: 'The map of rooms and beds' },
       { src: '/projects/kids-clinic/room.webp', caption: 'One room, with each bed in the colour of its state' },
       { src: '/projects/kids-clinic/dose-warning.webp', caption: 'A prescription above the safe dose' },
       { src: '/projects/kids-clinic/bed-warning.webp', caption: 'A warning before a patient is moved' },
