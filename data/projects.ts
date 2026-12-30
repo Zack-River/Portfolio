@@ -147,9 +147,10 @@ export const PROJECTS: Project[] = [
     live: 'https://streamflow-online.vercel.app/',
     // The public repository is an older version (26 routes, two roles). Push the current server before linking it.
     // repo: 'https://github.com/Zack-River/Stream_Flow',
-    image: '/projects/streamflow/01-Home-Logged-In-Hero.webp',
+    image: '/projects/streamflow/Cover.webp',
     cover: '/projects/streamflow/Cover.webp',
     screens: [
+      { src: '/projects/streamflow/01-Home-Logged-In-Hero.webp', caption: 'Home for members' },
       { src: '/projects/streamflow/02-Home-Landing.webp', caption: 'Home for visitors' },
       { src: '/projects/streamflow/03-Artist-Dashboard.webp', caption: 'Artist: dashboard' },
       { src: '/projects/streamflow/04-Artist-Uploads.webp', caption: 'Artist: uploads' },
@@ -240,9 +241,10 @@ export const PROJECTS: Project[] = [
     built: ['Timed quizzes, with the clock and the grading on the server', '17 tables behind 46 row-level security policies', 'Right-to-left reading, designed for phones first', 'An admin area for nights, cards, recordings and quizzes'],
     // Stopped by its owner after about four months, so there is no live site.
     repo: 'https://github.com/Zack-River/Karbala',
-    image: '/projects/karbala/01-Home-Hero.webp',
-    cover: '/projects/QarbalaCover.webp',
+    image: '/projects/karbala/Cover.webp',
+    cover: '/projects/karbala/Cover.webp',
     screens: [
+      { src: '/projects/karbala/01-Home-Hero.webp', caption: 'Home: opening' },
       { src: '/projects/karbala/02-Home-About.webp', caption: 'Home: about' },
       { src: '/projects/karbala/03-Home-Nights.webp', caption: 'Home: nights' },
       { src: '/projects/karbala/04-Home-Gallery.webp', caption: 'Home: gallery' },
