@@ -43,7 +43,7 @@ export const VOICES = [
 
 export const CV = {
   summary:
-    'Backend-focused software engineer: Node.js, NestJS, PostgreSQL, MongoDB and Redis. Real-time apps and REST APIs.',
+    'Backend-focused full-stack software engineer: REST APIs and real-time apps with Node.js, NestJS, React and PostgreSQL.',
   experience: [
     { role: 'Military service', period: '2026 – Present, expected to finish in April 2028' },
     {
@@ -51,25 +51,25 @@ export const CV = {
       place: 'Independent, Qalyubia',
       period: '2025 – Present',
       points: [
-        'Qarbla, an Arabic learning platform: Supabase backend in a team of four, 46 security policies, timed quizzes.',
-        'Ta3allam, a course platform built alone with Next.js and Supabase: payments, live sessions and an admin dashboard.',
-        'BeePlayer, a streaming app: tested 7 platforms, reviewed the backend, split up the player, wrote security fixes.',
-        'OmniPOS, an offline point of sale built for a customer with .NET: a sale is never half saved.',
-        'Websites for consultants, including new pages and about 47 fixes on a WordPress site.',
+        'Built the Supabase backend of Qarbla, an Arabic learning platform, in a team of four: 46 security policies, timed quizzes.',
+        'Built Ta3allam, a course platform, alone with Next.js and Supabase: payments, live sessions and an admin dashboard.',
+        'Tested BeePlayer, a streaming app, on 7 platforms, reviewed its backend, split up its player and wrote security fixes.',
+        'Built OmniPOS, an offline point of sale, for a customer with .NET and SQLite: each sale is saved whole or not at all.',
+        'Built websites for consultants, and added new pages and about 47 fixes to a WordPress site.',
       ],
     },
     {
       role: 'Junior Software Engineer',
       place: 'Pointer Advertising, Remote',
       period: 'Sep 2025 – Apr 2026',
-      points: ['Full-stack work with React, NestJS, Express.js, PostgreSQL, MySQL and MongoDB.'],
+      points: ['Worked across the full stack with React, NestJS, Express.js, PostgreSQL, MySQL and MongoDB.'],
     },
   ] as { role: string; place?: string; period: string; note?: string; points?: string[] }[],
   projects: [
-    { id: 'ding', points: ['Led a team of eight, designed the backend and built it with a teammate: 224 REST endpoints and 67 PostgreSQL models.', 'Neo4j feed, real-time chat, a local AI companion. Indexes cut the feed query from 136 to 6 ms on a million test posts.'] },
-    { id: 'kids-clinic', points: ['Personal project: one app for a single clinic or a large hospital, with 243 endpoints, 69 tables and 584 automated tests.', 'Plans turns, beds and surgeries. In simulated clinics, turns were off by 4.6 minutes, against 7.5 for the usual rule.'] },
-    { id: 'streamflow', points: ['Personal, with a frontend teammate: 71 REST endpoints, four roles, and a jump in a 183 MB file answered in 14 ms.', 'Made search about 4 times faster on 50,000 songs in a local test. Added 200 API tests that run on every push to main.'] },
-    { id: 'abjad', points: ['One pipeline from text shaping to every export. One frame went from 256.53 to 2.22 ms in a documented benchmark.'] },
+    { id: 'ding', points: ['Led a team of eight, designed the backend and built it with a teammate: 224 REST endpoints and 67 PostgreSQL models.', 'Indexes cut the feed query from 136 to 6 ms on a million test posts. Neo4j feed, real-time chat, a local AI companion.'] },
+    { id: 'kids-clinic', points: ['Built one app for a clinic or a large hospital, as a personal project: 243 endpoints, 69 tables and 584 automated tests.', 'Predicts turns, plans beds and surgeries. Turns were off by 4.6 minutes in simulated clinics, against 7.5 for the usual rule.'] },
+    { id: 'streamflow', points: ['Built a personal project with a frontend teammate: 71 REST endpoints, four roles, and a jump in a 183 MB file in 14 ms.', 'Made search about 4 times faster on 50,000 songs in a local test. Added 200 API tests that run on every push to main.'] },
+    { id: 'abjad', points: ['Built one pipeline from text shaping to every export. One frame fell from 256.53 to 2.22 ms in a documented benchmark.'] },
   ],
   training: [
     { role: 'MEAN Stack Trainee', place: 'National Telecommunication Institute (NTI)', period: 'Jun 2025 – Sep 2025', note: 'Built an Instagram clone, a music streaming backend and, with a team, a food-delivery platform.', certificate: 'https://drive.google.com/file/d/1jctAU3yMyxMliebGVIpWO-4S_IOPUSBF/view?usp=sharing' },
@@ -85,9 +85,9 @@ export const CV = {
     ['Programming', 'JavaScript, TypeScript, C#, PHP, SQL, HTML, CSS'],
     ['Backend', 'Node.js, NestJS, Express.js, Laravel, ASP.NET Core, Prisma, Mongoose, REST APIs, WebSockets, JWT, OAuth2'],
     ['Frontend', 'React, Next.js, Angular, Redux, Tailwind CSS'],
-    ['Databases', 'PostgreSQL, Supabase, MySQL, MongoDB, Neo4j, Redis'],
-    ['Tools', 'Docker, Linux, Nginx, CI/CD, Git, Kubernetes, Terraform, RabbitMQ, BullMQ, AWS, Stripe, Paymob, Salla, Cloudinary'],
-    ['Practice', 'System design, SOLID, database design, query optimisation, API testing, Playwright, SRS documentation, Agile'],
+    ['Databases and queues', 'PostgreSQL, Supabase, MySQL, MongoDB, Neo4j, Redis, RabbitMQ, BullMQ'],
+    ['Tools', 'Docker, Linux, Nginx, CI/CD, GitHub Actions, Git, Kubernetes, Terraform, AWS, Stripe, Paymob, Salla, Cloudinary'],
+    ['Practice', 'System design, SOLID, database design, query optimization, API testing, Playwright, SRS documentation, Agile'],
     ['Languages', 'Arabic (native), English (fluent)'],
   ],
 };

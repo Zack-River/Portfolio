@@ -5,7 +5,7 @@
     "label": "Case Study / Desktop Product",
     "language": "en",
     "direction": "ltr",
-    "subtitle": "How a simple idea for teaching Arabic letterforms grew into a desktop system that keeps the hand’s motion and the real type outline in the same story.",
+    "subtitle": "I wanted students to watch an Arabic letter being written. It took a desktop app, and five reasonable ideas that failed.",
     "metaDescription": "How Abjad turns Arabic text into stroke lessons a student can replay, and how one frame went from 256.53 ms to 2.22 ms.",
     "role": [
       "Product Engineering",
@@ -42,17 +42,17 @@
       "eyebrow": "01 / The Hook",
       "title": "The idea looked simple",
       "paragraphs": [
-        "I started Abjad with a direct question: what if a student could watch an Arabic letter being written instead of only meeting it when it was finished?",
-        "At first, the answer sounded almost too easy: enter a word, show its real shape, and reveal the ink in an approved drawing order. Then I touched the first stroke and found the hard part. It was not moving a line. It was deciding what that line was allowed to reveal, and when."
+        "Students usually meet an Arabic letter when it is already finished. I wanted them to watch it being written.",
+        "It sounded easy: type a word, show its real shape, and reveal the ink in an approved drawing order. Then I tried the first stroke. Moving a line was the easy part. The hard part was deciding what that line may reveal, and when."
       ],
       "primaryImage": "Abjad Studio — guided Arabic stroke drawing"
     },
     {
       "id": "goal",
       "eyebrow": "02 / The Goal",
-      "title": "The experience I wanted to reach",
+      "title": "What I wanted to end up with",
       "paragraphs": [
-        "Before I thought about renderers, I wanted the experience to be clear: real Arabic text in, correct shaping, a guided drawing that can pause and replay, full control over the timeline, and exports I can actually use."
+        "Before thinking about how to draw it, I wanted this: real Arabic text goes in, the letters join correctly, the drawing can pause and replay, the timeline is under my control, and I can export the result and use it."
       ],
       "flow": "Text → Shaping → Guided drawing → Playback control → Export",
       "primaryImage": "desired learner journey — input text to animated Arabic calligraphy to export"
@@ -62,8 +62,8 @@
       "eyebrow": "03 / Reality Check",
       "title": "Arabic is not a row of independent letters",
       "paragraphs": [
-        "Arabic is not a row of independent letters. A glyph changes with its position and its neighbors. Joining, initial, medial, and final forms, ligatures, dots, and marks all carry context—and some of them need to appear at a precise moment in the lesson.",
-        "That was where character-by-character logic stopped being a serious option. HarfBuzz became the first non-negotiable step: shape the text, resolve glyphs, clusters, ligatures, and mark positions, then build the drawing from what the font actually selected."
+        "A letter changes shape with its place in the word and with its neighbours. Some pairs merge into one shape. Dots and marks sit above or below, and in a lesson some of them must appear at an exact moment.",
+        "So I could not draw one character at a time. HarfBuzz, a text shaping library, goes first: it picks the right shapes, merges the pairs and places the marks. The drawing is built from what the font chose."
       ],
       "primaryImage": "Arabic contextual forms — isolated, initial, medial, and final glyph states"
     },
@@ -73,7 +73,7 @@
       "title": "The hand path is not the letter shape",
       "flow": "Text → Shaping → Glyphs → Educational stroke paths → Mask → TrueType outline",
       "paragraphs": [
-        "Once the text was shaped, the architecture looked simple on paper. But one distinction was easy to miss: the educational stroke path is not the final letter. It describes how the hand moves; the TrueType outline describes the ink the learner should see. The mask connects the two by revealing the authentic outline along the approved path."
+        "There are two lines here, and they are easy to confuse. The stroke path is how the hand moves. The outline in the font is the ink the student should see. A mask connects them: as it follows the path, it uncovers the real outline."
       ],
       "primaryImage": "stroke path vs true font outline — median path over authentic glyph outline"
     },
@@ -82,8 +82,8 @@
       "eyebrow": "05 / When Things Started Breaking",
       "title": "Then the real words arrived",
       "paragraphs": [
-        "The plan held together until real words arrived. An isolated glyph could look right; connect it to another, and the join could jump. A cursor could trace the median path perfectly while the mask revealed no ink at all.",
-        "Dots, marks, loops, tails, contextual forms, and long words kept adding pressure. A dot needed brush behavior and timing. A mark was not decoration above the letter; it was part of the timeline. I was no longer fixing one visual bug. I was asking several parts of the system to agree on the same truth."
+        "The plan held until I typed real words. A letter that looked right alone could jump where it joined the next one. The cursor could follow its path perfectly while the mask revealed no ink at all.",
+        "Dots, loops, tails and long words each broke something else. A dot needs its own brush and its own moment. A mark needs a place in the timeline. By then I had several parts of the app, and they disagreed about the same word."
       ],
       "primaryImage": "broken connection before fix — visible jump between connected Arabic glyphs"
     },
@@ -91,7 +91,7 @@
       "id": "failed-experiments",
       "eyebrow": "06 / Failed Experiments",
       "title": "The reasonable fixes that failed",
-      "intro": "For every experiment, I kept asking the same questions: what was the problem, why did the idea seem reasonable, what failed, and what did it teach me?",
+      "intro": "Five ideas that made sense at the time. For each one: the problem, why I believed in it, what went wrong and what I kept.",
       "experiments": [
         {
           "title": "Whole-word masking",
@@ -99,7 +99,7 @@
           "idea": "So I tried masking the entire word at once.",
           "whyItSeemedReasonable": "It sounded reasonable: one mask should hide the seams between glyphs.",
           "whatFailed": "But glyph coverage weakened and shaping regressions appeared.",
-          "whatWeLearned": "The lesson was to return to per-glyph rendering and keep shaping authoritative."
+          "whatWeLearned": "Draw each glyph on its own, and let the shaping library decide the shapes."
         },
         {
           "title": "Rounded ends",
@@ -107,7 +107,7 @@
           "idea": "So I tried adding circles at the ends.",
           "whyItSeemedReasonable": "Rounded caps could hide small gaps.",
           "whatFailed": "But they broke the square-brush behavior and made the joins more obvious.",
-          "whatWeLearned": "The brush has to define the geometry, not the screenshot."
+          "whatWeLearned": "Shape the ends with the brush, and do not patch them to please a screenshot."
         },
         {
           "title": "Cursor as proof",
@@ -122,7 +122,7 @@
           "problem": "The frame loop was carrying too much work.",
           "idea": "So I rebuilt the SVG for every frame.",
           "whyItSeemedReasonable": "That was acceptable for small examples.",
-          "whatFailed": "But long words made the approach collapse under repeated parsing and DOM work.",
+          "whatFailed": "But long words were far too slow, because every frame parsed and built everything again.",
           "whatWeLearned": "Prepare static geometry once and keep the frame loop small."
         },
         {
@@ -130,7 +130,7 @@
           "problem": "Playback had to become an export I could rely on.",
           "idea": "So I recorded the browser while Studio played.",
           "whyItSeemedReasonable": "It looked like the shortest path from a live demo to a video.",
-          "whatFailed": "But timing, unstable frames, WebM conversion, and cancellation were not deterministic enough.",
+          "whatFailed": "But the timing drifted, frames were unstable, WebM needed converting, and cancelling did not always stop the work.",
           "whatWeLearned": "Export needs its own controlled pipeline."
         }
       ],
@@ -144,30 +144,30 @@
         "The system had more than one version of the truth."
       ],
       "paragraphs": [
-        "A fixture could pass while Studio showed something else. Evaluation could surface a path that never made it to export. Every patch only moved the mismatch around. The system needed a new definition of truth."
+        "A test could pass while Studio showed something else. The editor could show a path that never reached the export. Every patch moved the mismatch somewhere new. The app needed one place that decides."
       ],
       "primaryImage": "architecture fragmentation — fixtures, Studio, Gallery, and export paths diverging"
     },
     {
       "id": "source-of-truth",
       "eyebrow": "08 / One Source of Truth",
-      "title": "Rebuilding the road around one truth",
+      "title": "One owner for each decision",
       "flow": "Input → HarfBuzz → Composer & normalization → Stroke registry & timeline → AnimationEngine → Prepared renderer → Studio & exports",
       "paragraphs": [
-        "HarfBuzz owns glyph selection. A centralized stroke registry owns the approved motion. One renderer gives Studio, SVG, Canvas, and media exports the same result instead of letting each interpret it independently.",
-        "The Evaluation Editor stays separate from the learner-facing product. It is where paths and contextual states can be inspected, adjusted, and approved before the production app uses them."
+        "HarfBuzz decides the shapes. One stroke registry holds the approved motion. One renderer feeds Studio, SVG, Canvas and the exports, so they all show the same thing.",
+        "The Evaluation Editor stays apart from the app students use. That is where I inspect a path, adjust it and approve it before the app may use it."
       ],
       "primaryImage": "architecture before and after — one canonical pipeline"
     },
     {
       "id": "performance",
       "eyebrow": "09 / Performance as Product",
-      "title": "When performance became part of the lesson",
+      "title": "A slow frame spoils the lesson",
       "paragraphs": [
-        "The problem was not just a few slow frames. The frame loop was doing work that should have happened once: reparsing paths, calculating bounds and tangents, and rebuilding SVG and DOM while the learner was trying to follow a stroke.",
-        "Moving that work into a preparation phase changed the experience. A word gets its prepared scene once; playback only changes the active mask and the cursor."
+        "Every frame repeated work that should happen once: reading the paths again, measuring them again and rebuilding the whole picture, while a student was trying to follow a stroke.",
+        "I moved that work to before playback. Each word is prepared once. After that, a frame only moves the mask and the cursor."
       ],
-      "evidence": "In the documented benchmark for مستشفى, completed-frame generation moved from about 256.53ms to 2.22ms. That is evidence from one tested case, not a promise about every word or device.",
+      "evidence": "In the documented benchmark for the word مستشفى, one completed frame went from about 256.53 ms to 2.22 ms. That is one tested word, not a promise about every word or device.",
       "primaryImage": "prepared renderer benchmark for مستشفى — work moved outside the frame loop"
     },
     {
@@ -175,17 +175,17 @@
       "eyebrow": "10 / Deterministic Export",
       "title": "Export is not a Download button",
       "paragraphs": [
-        "Browser recording looked convenient, but it made export depend on live timing. MediaRecorder meant waiting in real time, dealing with unstable frames, passing through WebM and a conversion step, and trying to cancel work that did not stop cleanly.",
-        "The final pipeline is controlled: Canvas renders the prepared scene, frames are sent as RGBA with backpressure to one FFmpeg process, and the final hold is added there instead of redrawing dozens of identical frames."
+        "Recording the browser tied the export to live playback. A one-minute lesson took a minute to record, frames were unstable, the WebM file needed converting, and cancelling did not stop the work cleanly.",
+        "Now Canvas draws the prepared scene and sends each frame to one FFmpeg process, no faster than FFmpeg can take them. The still ending is added there, so I do not redraw dozens of identical frames."
       ],
       "primaryImage": "deterministic export pipeline — Canvas to RGBA stream to FFmpeg"
     },
     {
       "id": "product",
       "eyebrow": "11 / The Product",
-      "title": "The product that emerged",
+      "title": "What the student gets",
       "paragraphs": [
-        "By then, Abjad no longer felt like a collection of renderer demos. Studio gives the learner a quiet ghost outline, animated ink, step-and-repeat control, and a timeline—all powered by the same prepared scene that feeds export."
+        "In Studio, the student sees a faint outline of the word, ink that follows the hand, buttons to step and repeat, and a timeline. The exports come from the same prepared scene."
       ],
       "chips": [
         "Studio playback",
@@ -200,10 +200,10 @@
     {
       "id": "result",
       "eyebrow": "12 / The Result",
-      "title": "From letter animation experiment to a real desktop system",
+      "title": "What is still open",
       "paragraphs": [
-        "Abjad moved from an experiment in animating letters to a desktop system with clear boundaries. Arabic typography, educational stroke logic, the animation runtime, and the export pipeline each have a job; one source of truth keeps them aligned.",
-        "That does not mean visual review is finished. Contextual strokes, joins, and special cases still need to be checked in their real context. That is why the Evaluation Editor is not a workaround. It is part of the quality loop."
+        "Abjad began as an experiment with moving letters and became a desktop app in which shaping, strokes, animation and export each have one job.",
+        "The checking by eye is not finished. Joins and special cases still have to be looked at inside real words, and the Evaluation Editor is where that happens."
       ],
       "primaryImage": "final completed Arabic word — finished ink and export-ready result"
     }
