@@ -454,6 +454,25 @@ const AR: Words = {
   'The owner’s dashboard': 'لوحة صاحب المكان',
   'The waiting-room screen': 'شاشة غرفة الانتظار',
   'A family follows its turn on a phone, in Arabic': 'أسرة تتابع دورها على الهاتف، بالعربية',
+  // Winky
+  'A chat, with an answer, a reaction and a wink': 'محادثة فيها رد وتفاعل وغمزة',
+  'A group with a vote, in the dark look': 'مجموعة فيها تصويت، بالمظهر الداكن',
+  'Writing without the internet': 'الكتابة دون إنترنت',
+  'The numbers two people can compare': 'أرقام يقارنها شخصان',
+  'Letting a new device in, on the old one': 'إدخال جهاز جديد، من الجهاز القديم',
+  'The same pictures on the new phone': 'الصور نفسها على الهاتف الجديد',
+  'Joining needs no number and no email': 'الانضمام دون رقم ولا بريد',
+  'A code to share instead of a number': 'رمز تشاركه بدلًا من الرقم',
+  'The same chat in Arabic': 'المحادثة نفسها بالعربية',
+  'The list of chats in Arabic': 'قائمة المحادثات بالعربية',
+  'Encrypted messenger without phone numbers': 'تطبيق رسائل مشفرة دون أرقام هواتف',
+  'People chat by username, alone or in groups, and only their devices can read it. It works offline and on several devices, in Arabic and English.': 'يتحدث الناس باسم المستخدم، فرادى أو في مجموعات، ولا يقرأ الكلام إلا أجهزتهم. يعمل دون إنترنت وعلى عدة أجهزة، بالعربية والإنجليزية.',
+  'reloads that lost a message, after I found and fixed a fault that lost 7 of 36': 'مرات تحديث ضاعت فيها رسالة، بعد أن وجدت خللًا كان يضيّع 7 من 36 وأصلحته',
+  'Personal project: design, database, API, screens and tests': 'مشروع شخصي: التصميم وقاعدة البيانات وواجهات API والشاشات والاختبارات',
+  'End-to-end encrypted chats, groups, files, voice notes and votes': 'محادثات ومجموعات وملفات ورسائل صوتية وتصويتات مشفرة من الطرف إلى الطرف',
+  'Reading, searching and writing offline, then sending once and in order': 'القراءة والبحث والكتابة دون إنترنت، ثم الإرسال مرة واحدة وبالترتيب',
+  'Several devices, each let in by comparing seven pictures': 'عدة أجهزة، يدخل كل منها بمقارنة سبع صور',
+  'Tests that play a dishonest server': 'اختبارات تمثل خادمًا غير أمين',
 };
 
 export default AR;

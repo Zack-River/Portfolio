@@ -434,11 +434,30 @@ export const KIDS_CLINIC: Brief = {
   note: { title: 'Beat the simple rule', text: 'Before you trust a clever method, compare it with what a person would do anyway.' },
 };
 
+/** Also without a stop. */
+export const WINKY: Brief = {
+  id: 'winky',
+  what: 'A messenger where a username replaces the phone number, and the server carries messages it cannot read.',
+  story: { as: 'someone who sells, studies or meets people online', want: 'to chat without giving out my number', so: 'nobody keeps my number afterwards' },
+  results: [
+    { label: 'Reloads that lost a message', before: '7/36', after: '0/36', bars: [7, 0] },
+  ],
+  facts: [['162', 'automated tests, run by GitHub on every push'], ['256', 'people at most in one group'], ['320 px', 'the narrowest phone checked, in both languages']],
+  method: 'I reloaded the receiver’s page 0 to 0.3 seconds after a key was sent, 36 times before the fix and 36 times after it, on my own computer with invented people.',
+  open: 'It is not live, it has no calls or notifications yet, and nobody independent has reviewed its security.',
+  cases: [
+    { who: 'A stranger', does: 'finds my username', gets: 'one request, until I say yes' },
+    { who: 'A person on a train', does: 'writes with no signal', gets: 'messages that leave by themselves later, once and in order' },
+    { who: 'Someone taken out of a group', does: 'keeps the app open', gets: 'nothing that is written next' },
+  ],
+  note: { title: 'Cut the power on purpose', text: 'A step that is safe before and after can still break in the middle. Stop it there and look.' },
+};
+
 /** Only these projects can be played. */
 export const hasStop = (id: string) => STOPS.some((s) => s.id === id);
 
 /** The user story, use cases and numbers of any project. */
-export const briefOf = (id: string): Brief => [...STOPS, TA3ALLAM, KIDS_CLINIC].find((s) => s.id === id) ?? PAST;
+export const briefOf = (id: string): Brief => [...STOPS, TA3ALLAM, KIDS_CLINIC, WINKY].find((s) => s.id === id) ?? PAST;
 
 /** The last panel: six faults, and the notes that answer them. The first option is the right one. */
 export const FINALE: { says: string; notes: [string, string, string] }[] = [

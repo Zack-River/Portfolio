@@ -1,0 +1,142 @@
+{
+  "project": {
+    "subtitle": "A chat that never asks for your number, and a message that vanished when I pressed reload.",
+    "metaDescription": "The story of Winky: an end-to-end encrypted messenger without phone numbers. It works offline, on several devices, in Arabic and English, and it once lost a message.",
+    "role": [
+      "Personal project: design, database, API, screens and tests"
+    ],
+    "coreStack": [
+      "NestJS",
+      "Fastify",
+      "TypeScript",
+      "React",
+      "PostgreSQL",
+      "Prisma",
+      "Redis",
+      "Socket.IO",
+      "IndexedDB",
+      "Playwright"
+    ],
+    "language": "en",
+    "direction": "ltr"
+  },
+  "sections": [
+    {
+      "id": "idea",
+      "title": "A number is not a name",
+      "paragraphs": [
+        "To talk to someone in most chat apps, you hand over your phone number. Then a buyer, a classmate or a stranger has it for good.",
+        "The first Winky was a small practice chat from 2025. In December 2026 I rebuilt it from zero around one rule: a username is enough. People find you by the full username, a link or a QR code, and someone new can only ask."
+      ],
+      "imageAlt": "A username and a code to share, instead of a number. Invented person",
+      "primaryImage": "/projects/winky/people.webp"
+    },
+    {
+      "id": "promises",
+      "title": "Four promises",
+      "flow": [
+        "The server → carries messages it cannot read",
+        "No internet → you still read, search and write",
+        "Sent twice → arrives once",
+        "Someone leaves a group → reads nothing that comes next"
+      ],
+      "paragraphs": [
+        "A chat looks easy, because every screen of it is familiar. The work is in what must stay true when something goes wrong."
+      ],
+      "imageAlt": "A chat on a computer. The people are invented",
+      "primaryImage": "/projects/winky/chat.webp"
+    },
+    {
+      "id": "group",
+      "title": "Someone leaves while you type",
+      "paragraphs": [
+        "A group message is locked for the people who are in the group. If one of them is taken out while you write, your message is locked for the wrong people.",
+        "So every message names the key round it was written for. The server refuses one from an older round, and your device locks it again for the people who are there now."
+      ],
+      "imageAlt": "A group with a vote. The people are invented",
+      "primaryImage": "/projects/winky/group.webp"
+    },
+    {
+      "id": "lost",
+      "title": "“Waiting for its key”",
+      "turn": true,
+      "paragraphs": [
+        "While I took the pictures for this page, one message would not open. I had reloaded the receiver’s page at the moment the key arrived.",
+        "My tests had passed, because none of them closed the page at the worst moment. So I reloaded it on purpose, 36 times. Seven messages were lost."
+      ]
+    },
+    {
+      "id": "failed",
+      "title": "The reasonable ideas that failed",
+      "experiments": [
+        {
+          "title": "The server keeps it, so it is safe",
+          "problem": "A page can close while a message key is arriving.",
+          "idea": "Keep each key on the server until the device says it was taken.",
+          "whyItSeemedReasonable": "A lost answer then loses nothing: the device asks again.",
+          "whatFailed": "The encryption library saves its session first and the message key second. When the page closed in between, the key came again, but a session opens each letter only once.",
+          "whatWeLearned": "A copy that comes twice is no help if it opens once. The app now notes the session before each delivery and puts it back after a cut. Then I repeated the 36 reloads, and none lost a message."
+        },
+        {
+          "title": "The connection will tell me",
+          "problem": "The app must know when the internet is gone.",
+          "idea": "Wait for the live connection to report that it closed.",
+          "whyItSeemedReasonable": "It is the thing that breaks, so it should know first.",
+          "whatFailed": "A silent connection looks like a quiet chat. The app went on as if it were online.",
+          "whatWeLearned": "Ask whoever knows first. The browser says when the network goes, so the app now listens to it too."
+        },
+        {
+          "title": "The browser holds the files",
+          "problem": "A person attaches several files to one message.",
+          "idea": "Read the chosen files from the browser’s own list, and empty the box for the next time.",
+          "whyItSeemedReasonable": "The list was already there.",
+          "whatFailed": "Emptying the box emptied the list too, so only the first file was sent.",
+          "whatWeLearned": "A list that someone else can change is not mine. Copy it first."
+        }
+      ],
+      "paragraphs": [],
+      "imageAlt": "Two messages wait for the internet. They leave by themselves",
+      "primaryImage": "/projects/winky/offline.webp"
+    },
+    {
+      "id": "device",
+      "title": "Seven pictures",
+      "paragraphs": [
+        "A new phone cannot read your old chats, because the server has no key to give it. Another of your devices has to let it in.",
+        "Both screens show seven pictures. If they match, nobody stands in between. If no device is left, a recovery key opens the chats, and it is shown only once."
+      ],
+      "imageAlt": "A new phone and the pictures to compare",
+      "primaryImage": "/projects/winky/pictures.webp"
+    },
+    {
+      "id": "liar",
+      "title": "I tested against a server that lies",
+      "paragraphs": [
+        "Encryption that trusts the server is only a lock on the front door. So the tests also play a dishonest server: it adds a device, moves a reaction to another message, and swaps a file.",
+        "The app refuses each one. The server still sees who talks to whom, when, and the names of groups, and the project page says so."
+      ],
+      "imageAlt": "The numbers two people can compare. The people are invented",
+      "primaryImage": "/projects/winky/about.webp"
+    },
+    {
+      "id": "proof",
+      "title": "A phone, a computer, two languages",
+      "paragraphs": [
+        "162 automated tests run against a real PostgreSQL and Redis, with the screens in a real browser. They run again on GitHub with every push.",
+        "Every screen is checked from a 320-pixel phone to a computer, in Arabic and English, light and dark, for size, contrast and names a screen reader can say."
+      ],
+      "imageAlt": "The same chat in Arabic, in the dark look. The people are invented",
+      "primaryImage": "/projects/winky/chat-ar.webp"
+    },
+    {
+      "id": "open",
+      "title": "What is still open",
+      "paragraphs": [
+        "Winky is not live, and nobody uses it yet. Voice and video calls, notifications and messages sent later are next.",
+        "I did not write my own cryptography: it comes from the Matrix project. Nobody independent has reviewed how I use it, so please do not trust it with something that could hurt you."
+      ],
+      "imageAlt": "The list of chats, in Arabic. The people are invented",
+      "primaryImage": "/projects/winky/chats-ar.webp"
+    }
+  ]
+}
