@@ -284,7 +284,7 @@ const STORY_AR: Words = {
   'nobody keeps my number afterwards': 'لا يبقى رقمي عند أحد بعدها',
   'Reloads that lost a message': 'مرات تحديث ضاعت فيها رسالة',
   'automated tests, run by GitHub on every push': 'اختبارًا آليًا، يشغلها GitHub مع كل رفع',
-  'people at most in one group': 'شخصًا على الأكثر في المجموعة',
+  'pictures to compare when a new device is let in': 'صور تُقارَن عند إدخال جهاز جديد',
   'people at most in one call': 'شخصًا على الأكثر في المكالمة',
   'the narrowest phone checked, in both languages': 'أضيق هاتف فُحص، باللغتين',
   'I reloaded the receiver’s page 0 to 0.3 seconds after a key was sent, 36 times before the fix and 36 times after it, on my own computer with invented people.': 'أعدت تحميل صفحة المستلم بعد إرسال المفتاح بمدة من صفر إلى 0.3 ثانية، 36 مرة قبل الإصلاح و36 بعده، على جهازي وبأشخاص من الخيال.',

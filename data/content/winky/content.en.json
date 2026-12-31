@@ -133,7 +133,7 @@
       "id": "proof",
       "title": "A phone, a computer, two languages",
       "paragraphs": [
-        "223 automated tests run against a real PostgreSQL and Redis, with the screens in a real browser. They run again on GitHub with every push.",
+        "256 automated tests run against a real PostgreSQL and Redis, with the screens in a real browser. They run again on GitHub with every push.",
         "Every screen is checked from a 320-pixel phone to a computer, in Arabic and English, light and dark, for size, contrast and names a screen reader can say."
       ],
       "imageAlt": "The same chat in Arabic, in the dark look. The people are invented",
