@@ -133,7 +133,7 @@
       "id": "proof",
       "title": "A phone, a computer, two languages",
       "paragraphs": [
-        "191 automated tests run against a real PostgreSQL and Redis, with the screens in a real browser. They run again on GitHub with every push.",
+        "223 automated tests run against a real PostgreSQL and Redis, with the screens in a real browser. They run again on GitHub with every push.",
         "Every screen is checked from a 320-pixel phone to a computer, in Arabic and English, light and dark, for size, contrast and names a screen reader can say."
       ],
       "imageAlt": "The same chat in Arabic, in the dark look. The people are invented",
@@ -143,7 +143,7 @@
       "id": "open",
       "title": "What is still open",
       "paragraphs": [
-        "Winky is not live, and nobody uses it yet. Notifications and messages sent later are next, so for now a call rings only while the app is open. I tested calls on one computer, not between real phones.",
+        "Winky is not live, and nobody uses it yet. It can send a message later, even if your device is off, and notify you while it is closed: the notification says who wrote, never what. I tested notifications with a stand-in for the browsers' push services, and calls on one computer, not between real phones.",
         "I did not write my own cryptography: it comes from the Matrix project. Nobody independent has reviewed how I use it, so please do not trust it with something that could hurt you."
       ],
       "imageAlt": "The list of chats, in Arabic. The people are invented",

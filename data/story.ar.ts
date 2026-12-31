@@ -288,7 +288,7 @@ const STORY_AR: Words = {
   'people at most in one call': 'شخصًا على الأكثر في المكالمة',
   'the narrowest phone checked, in both languages': 'أضيق هاتف فُحص، باللغتين',
   'I reloaded the receiver’s page 0 to 0.3 seconds after a key was sent, 36 times before the fix and 36 times after it, on my own computer with invented people.': 'أعدت تحميل صفحة المستلم بعد إرسال المفتاح بمدة من صفر إلى 0.3 ثانية، 36 مرة قبل الإصلاح و36 بعده، على جهازي وبأشخاص من الخيال.',
-  'It is not live and has no notifications yet, so a call rings only while the app is open. Calls were tested on one computer, not between real phones. Nobody independent has reviewed its security.': 'ليس منشورًا بعد ولا إشعارات فيه، فلا ترن المكالمة إلا والتطبيق مفتوح. اختُبرت المكالمات على حاسوب واحد، لا بين هواتف حقيقية. ولم يراجع أمانه أحد مستقل.',
+  'It is not live yet. Notifications were tested with a stand-in for the browsers\' push services, and calls on one computer, not between real phones. Nobody independent has reviewed its security.': 'ليس منشورًا بعد. اختُبرت الإشعارات مع بديل لخدمات الإشعارات في المتصفحات، والمكالمات على حاسوب واحد، لا بين هواتف حقيقية. ولم يراجع أمانه أحد مستقل.',
   'A stranger': 'شخص غريب',
   'finds my username': 'يجد اسم المستخدم الخاص بي',
   'one request, until I say yes': 'طلبًا واحدًا، حتى أوافق',
