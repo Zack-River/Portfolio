@@ -14,6 +14,7 @@
       "Prisma",
       "Redis",
       "Socket.IO",
+      "LiveKit",
       "IndexedDB",
       "Playwright"
     ],
@@ -99,6 +100,16 @@
       "primaryImage": "/projects/winky/offline.webp"
     },
     {
+      "id": "calls",
+      "title": "The call that hung up on itself",
+      "paragraphs": [
+        "Calls came last: voice, video and a shared screen, for two people or up to 16. Their key is made on a device and sent locked, like a message. When someone is taken out, the others switch to a new key and keep talking.",
+        "The first calls between two browsers died at once. My server opened a room, the call server reported it, and my own code saw a room it had not saved yet and closed it. My tests had passed, because their pretend call server never spoke that early. Now it does."
+      ],
+      "imageAlt": "A group call. The people are invented",
+      "primaryImage": "/projects/winky/call.webp"
+    },
+    {
       "id": "device",
       "title": "Seven pictures",
       "paragraphs": [
@@ -122,7 +133,7 @@
       "id": "proof",
       "title": "A phone, a computer, two languages",
       "paragraphs": [
-        "162 automated tests run against a real PostgreSQL and Redis, with the screens in a real browser. They run again on GitHub with every push.",
+        "189 automated tests run against a real PostgreSQL and Redis, with the screens in a real browser. They run again on GitHub with every push.",
         "Every screen is checked from a 320-pixel phone to a computer, in Arabic and English, light and dark, for size, contrast and names a screen reader can say."
       ],
       "imageAlt": "The same chat in Arabic, in the dark look. The people are invented",
@@ -132,7 +143,7 @@
       "id": "open",
       "title": "What is still open",
       "paragraphs": [
-        "Winky is not live, and nobody uses it yet. Voice and video calls, notifications and messages sent later are next.",
+        "Winky is not live, and nobody uses it yet. Notifications and messages sent later are next, so for now a call rings only while the app is open. I tested calls on one computer, not between real phones.",
         "I did not write my own cryptography: it comes from the Matrix project. Nobody independent has reviewed how I use it, so please do not trust it with something that could hurt you."
       ],
       "imageAlt": "The list of chats, in Arabic. The people are invented",
