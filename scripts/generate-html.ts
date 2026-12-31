@@ -89,7 +89,9 @@ function scriptsOf(page: Page) {
 
 /** The fonts at the top of a page are asked for early. The home page leaves more room for its large drawing. */
 const FONTS = { en: ['plex-sans', 'reggae-one'], ar: ['plex-arabic-400', 'lalezar-arabic'] };
-const fontsOf = (page: Page) => FONTS[page.lang].slice(0, page.path === '/' && page.lang === 'en' ? 1 : 2);
+const fontsOf = (page: Page) =>
+  // The CV is set in the plain Arabic letters. Coming late, they would move every line under the reader.
+  page.lang === 'ar' && page.path === '/cv' ? ['plex-arabic-400', 'plex-arabic-700'] : FONTS[page.lang].slice(0, page.path === '/' && page.lang === 'en' ? 1 : 2);
 
 const pages = [...pagesIn('en'), ...pagesIn('ar')];
 const urlOf = (lang: Lang, path: string) => SITE_URL + pathIn(lang, path);
