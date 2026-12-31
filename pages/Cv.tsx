@@ -54,7 +54,7 @@ const Cv: React.FC = () => {
               const p = PROJECTS.find((x) => x.id === id)!;
               return (
                 <div className="entry" key={id}>
-                  <h3><a href={cvUrl(id, lang)}>{t(p.title)}</a>{t(', ')}{t(p.kind)}{p.repo && <> | <a href={p.repo}>GitHub</a></>}</h3>
+                  <h3><a href={cvUrl(id, lang)}>{t(p.title)}</a>{t(', ')}{t(p.kind)}</h3>
                   <p className="where">{list(p.stack)}</p>
                   <ul>{points.map((x) => <li key={x}>{t(x)}</li>)}</ul>
                 </div>

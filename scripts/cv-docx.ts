@@ -51,7 +51,7 @@ function build(lang: Lang) {
     section('Projects'),
     ...CV.projects.flatMap(({ id, points }) => {
       const p = PROJECTS.find((x) => x.id === id)!;
-      return [role([nameLink(t(p.title), cvUrl(id, lang)), ...runs(`${comma}${t(p.kind)}`), ...(p.repo ? [gap(), nameLink('GitHub', p.repo)] : [])]), line(runs(list(p.stack))), ...points.map(bullet)];
+      return [role([nameLink(t(p.title), cvUrl(id, lang)), ...runs(`${comma}${t(p.kind)}`)]), line(runs(list(p.stack))), ...points.map(bullet)];
     }),
     section('Skills'), ...CV.skills.map(([k, v]) => line([...runs(`${t(k)}: `, true), ...runs(list(v.split(', ')))])),
     section('Education'), ...entry(CV.education),
