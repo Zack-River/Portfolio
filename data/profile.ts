@@ -2,7 +2,7 @@ export const PROFILE = {
   name: 'Zack River',
   realName: 'Abdallah Wageeh',
   title: 'Software Engineer',
-  city: 'Qalyubia, Egypt',
+  city: 'Greater Cairo, Egypt',
   email: 'zackriver.dev@gmail.com',
   phone: '+20 120 102 4880',
   whatsapp: 'https://wa.me/201201024880',
@@ -49,7 +49,7 @@ export const CV = {
     { role: 'Military service', period: 'Dec 2026 – Present', note: 'Expected to finish in April 2028.' },
     {
       role: 'Freelance Software Engineer',
-      place: 'Independent, Qalyubia',
+      place: 'Independent, Greater Cairo',
       period: 'Sep 2025 – Present',
       points: [
         'Built the Supabase backend of Qarbla (GitHub), an Arabic learning platform, in a team of four: 46 security policies.',

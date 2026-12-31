@@ -135,7 +135,7 @@ First person, short sentences, plain words.
 
 **Humour.** Dry and short. The joke is always about me, the computer or the situation, never about the client or the visitor. One joke at a time, then the fact. If a line is only funny and says nothing, cut it.
 
-**One-line introduction:** Software engineer in Qalyubia. I build backend systems and full-stack products that stay clear as they grow.
+**One-line introduction:** Software engineer in Greater Cairo. I build backend systems and full-stack products that stay clear as they grow.
 
 ## 8. Motion
 

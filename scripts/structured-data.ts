@@ -19,7 +19,7 @@ export function structuredData(page: Facts, t: Translate) {
   const person = {
     '@type': 'Person', ...PERSON, name: PROFILE.realName, alternateName: [PROFILE.name, 'Abdallah Wageeh Ahmed', 'عبدالله وجيه'],
     url: `${SITE.url}/`, image: `${SITE.url}/art/zack-cover.jpg`, jobTitle: PROFILE.title, description: CV.summary,
-    address: { '@type': 'PostalAddress', addressRegion: 'Qalyubia', addressCountry: 'EG' },
+    address: { '@type': 'PostalAddress', addressRegion: 'Greater Cairo', addressCountry: 'EG' },
     alumniOf: { '@type': 'CollegeOrUniversity', name: CV.education.place },
     knowsLanguage: ['ar', 'en'],
     knowsAbout: [...new Set(['Backend development', 'Full-stack web development', ...SKILLS.slice(0, 4).flatMap(([, line]) => line.split(', '))])],

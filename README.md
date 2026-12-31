@@ -1,6 +1,6 @@
 # Zack River, portfolio
 
-The site of Abdallah Wageeh (Zack River), software engineer in Qalyubia, drawn as a manga: black ink, white paper and one lime spot colour.
+The site of Abdallah Wageeh (Zack River), software engineer in Greater Cairo, drawn as a manga: black ink, white paper and one lime spot colour.
 
 Live at [zackriver.com](https://zackriver.com).
 

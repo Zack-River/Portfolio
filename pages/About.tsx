@@ -28,7 +28,7 @@ const About: React.FC = () => {
               <img src="/art/abdallah-portrait.webp" width="640" height="640" alt={t('Photo of Abdallah Wageeh, smiling, with dark curly hair and a black shirt and jacket')} />
               <figcaption>{t('Me, without the ink.')}</figcaption>
             </figure>
-            <p>{t('I am a software engineer in Qalyubia, and backends are where I am happiest: the data model, the rules about who may do what, and the jobs that run when nobody is looking.')}</p>
+            <p>{t('I am a software engineer in Greater Cairo, and backends are where I am happiest: the data model, the rules about who may do what, and the jobs that run when nobody is looking.')}</p>
             <p>{t('I also design and build the screens. It keeps me honest, because every decision in the backend is eventually something a person has to wait for, read or press.')}</p>
             <p>{t('I studied computer science, and I have been freelancing since 2025. Along the way I have built {n} projects you can read about here, from an Arabic calligraphy studio to a music platform.', { n: PROJECTS.filter((p) => p.group !== 'past').length })}</p>
             <div className="go">
