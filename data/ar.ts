@@ -211,8 +211,12 @@ const AR: Words = {
   'System design': 'تصميم الأنظمة', 'API testing': 'اختبار واجهات API', 'Databases and queues': 'قواعد البيانات والطوابير', 'query optimization': 'تحسين الاستعلامات', 'SRS documentation': 'وثائق المتطلبات SRS', Agile: 'منهجية Agile',
   'Led a team of eight, designed the backend and built it with a teammate: 224 REST endpoints and 67 PostgreSQL models.': 'قدت فريقًا من ثمانية، وصممت النظام الخلفي وبنيته مع زميل: 224 نقطة وصول و67 نموذجًا في PostgreSQL.',
   'Indexes cut the feed query from 136 to 6 ms on a million test posts. Neo4j feed, real-time chat, a local AI companion.': 'خفضت الفهارس استعلام المنشورات من 136 إلى 6 ملّي ثانية على مليون منشور تجريبي. وفيه Neo4j ومحادثة فورية ورفيق ذكي محلي.',
+  'Built a personal project: end-to-end encrypted chats, groups and calls with no phone numbers, and 191 automated tests.': 'بنيت مشروعًا شخصيًا: محادثات ومجموعات ومكالمات مشفرة من طرف إلى طرف دون أرقام هواتف، و191 اختبارًا آليًا.',
+  'Works offline and on several devices. Found and fixed a fault that lost a message in 7 of 36 reloads, now 0 of 36.': 'يعمل دون إنترنت وعلى عدة أجهزة. وجدت وأصلحت عطلًا كان يفقد رسالة في 7 من 36 إعادة تحميل، والآن 0 من 36.',
+  'Built Kids Clinic as freelance work in Laravel, then rebuilt it alone in NestJS and React: 243 endpoints and 586 tests.': 'بنيت Kids Clinic كعمل حر باستخدام Laravel، ثم أعدت بناءه وحدي باستخدام NestJS وReact، وفيه 243 نقطة وصول و586 اختبارًا آليًا.',
+  'The rebuild plans beds and surgeries. Turns were off by 4.6 minutes in simulated clinics, against 7.5 for the usual rule.': 'تخطط النسخة الجديدة الأسرّة والعمليات. أخطأ توقع الدور 4.6 دقيقة في عيادات محاكاة، مقابل 7.5 للقاعدة المعتادة.',
+  'Built and sold Abjad, an Arabic calligraphy studio in Electron: one frame fell from 256.53 to 2.22 ms in a benchmark.': 'بنيت وبعت Abjad، استوديو للخط العربي باستخدام Electron: انخفض زمن الإطار من 256.53 إلى 2.22 ملّي ثانية في قياس موثق.',
   'Built a personal project with a frontend teammate: 71 REST endpoints, four roles, and a jump in a 183 MB file in 14 ms.': 'بنيت مشروعًا شخصيًا مع زميل في الواجهة: 71 نقطة وصول وأربعة أدوار، والقفز داخل ملف 183 ميجابايت يُجاب خلال 14 ملّي ثانية.',
-  'Built one pipeline from text shaping to every export. One frame fell from 256.53 to 2.22 ms in a documented benchmark.': 'بنيت مسارًا واحدًا من تشكيل النص إلى كل صيغ التصدير، وخفضت زمن الإطار من 256.53 إلى 2.22 ملّي ثانية في قياس موثق.',
 
   // Contact
   'Tell me what you are building, or which role you have in mind.': 'أخبرني بما تبنيه، أو بالوظيفة التي تفكر فيها.', 'Your name': 'اسمك', 'Your email': 'بريدك الإلكتروني', 'What is it about?': 'ما الموضوع؟', 'Your message': 'رسالتك', 'Send the message': 'أرسل الرسالة', Sending: 'جارٍ الإرسال',
@@ -440,8 +444,6 @@ const AR: Words = {
   'Bed and theatre planners, tested against simple rules': 'تخطيط للأسرّة وغرف العمليات، مقارنًا بقواعد بسيطة',
   'Prescriptions checked for dose, allergy and medicines that harm together': 'فحص الروشتة للجرعة والحساسية والأدوية التي تضر معًا',
   'Infection tracing from bed to bed': 'تتبع العدوى من سرير إلى سرير',
-  'Built one app for a clinic or a large hospital, as a personal project: 243 endpoints, 69 tables and 586 automated tests.': 'بنيت كمشروع شخصي تطبيقًا واحدًا لعيادة أو مستشفى كبير: 243 نقطة وصول و69 جدولًا و586 اختبارًا آليًا.',
-  'Predicts turns, plans beds and surgeries. Turns were off by 4.6 minutes in simulated clinics, against 7.5 for the usual rule.': 'يتوقع الأدوار ويخطط الأسرّة والعمليات. أخطأ توقع الدور 4.6 دقيقة في عيادات محاكاة، مقابل 7.5 للقاعدة المعتادة.',
   'Today’s visits, each with an expected turn': 'زيارات اليوم، ولكل منها دور متوقع',
   'One room, with each bed in the colour of its state': 'غرفة واحدة، وكل سرير بلون حالته',
   'A prescription above the safe dose': 'روشتة فوق الجرعة الآمنة',

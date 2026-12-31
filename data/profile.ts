@@ -54,6 +54,9 @@ export const CV = {
       points: [
         'Built the Supabase backend of Qarbla, an Arabic learning platform, in a team of four: 46 security policies, timed quizzes.',
         'Built Ta3allam, a course platform, alone with Next.js and Supabase: payments, live sessions and an admin dashboard.',
+        'Built Kids Clinic as freelance work in Laravel, then rebuilt it alone in NestJS and React: 243 endpoints and 586 tests.',
+        'The rebuild plans beds and surgeries. Turns were off by 4.6 minutes in simulated clinics, against 7.5 for the usual rule.',
+        'Built and sold Abjad, an Arabic calligraphy studio in Electron: one frame fell from 256.53 to 2.22 ms in a benchmark.',
         'Tested BeePlayer, a streaming app, on 7 platforms, reviewed its backend, split up its player and wrote security fixes.',
         'Built OmniPOS, an offline point of sale, for a customer with .NET and SQLite: each sale is saved whole or not at all.',
         "Built sites for consultants, a landing page for Dr. Sara Ragab's AI guide, and about 47 fixes for a WordPress site.",
@@ -62,9 +65,8 @@ export const CV = {
   ] as { role: string; place?: string; period: string; note?: string; points?: string[] }[],
   projects: [
     { id: 'ding', points: ['Led a team of eight, designed the backend and built it with a teammate: 224 REST endpoints and 67 PostgreSQL models.', 'Indexes cut the feed query from 136 to 6 ms on a million test posts. Neo4j feed, real-time chat, a local AI companion.'] },
-    { id: 'kids-clinic', points: ['Built one app for a clinic or a large hospital, as a personal project: 243 endpoints, 69 tables and 586 automated tests.', 'Predicts turns, plans beds and surgeries. Turns were off by 4.6 minutes in simulated clinics, against 7.5 for the usual rule.'] },
+    { id: 'winky', points: ['Built a personal project: end-to-end encrypted chats, groups and calls with no phone numbers, and 191 automated tests.', 'Works offline and on several devices. Found and fixed a fault that lost a message in 7 of 36 reloads, now 0 of 36.'] },
     { id: 'streamflow', points: ['Built a personal project with a frontend teammate: 71 REST endpoints, four roles, and a jump in a 183 MB file in 14 ms.', 'Made search about 4 times faster on 50,000 songs in a local test. Added 200 API tests that run on every push to main.'] },
-    { id: 'abjad', points: ['Built one pipeline from text shaping to every export. One frame fell from 256.53 to 2.22 ms in a documented benchmark.'] },
   ],
   training: [
     { role: 'MEAN Stack Trainee', place: 'National Telecommunication Institute (NTI)', period: 'Jun 2025 – Sep 2025', note: 'Built an Instagram clone, a music streaming backend and, with a team, a food-delivery platform.', certificate: 'https://drive.google.com/file/d/1jctAU3yMyxMliebGVIpWO-4S_IOPUSBF/view?usp=sharing' },
