@@ -5,6 +5,7 @@ import { AlignmentType, BorderStyle, Document, ExternalHyperlink, HeadingLevel, 
 import AR from '../data/ar';
 import { CV, PROFILE } from '../data/profile';
 import { PROJECTS } from '../data/projects';
+import { cvUrl, linkNames } from '../lib/cv-links';
 import { translator, type Lang } from '../lib/translate';
 
 /**
@@ -27,10 +28,11 @@ function build(lang: Lang) {
   const line = (children: (TextRun | ExternalHyperlink)[], after = 0) => new Paragraph({ children, bidirectional: rtl, spacing: { after } });
   const link = (text: string, url: string) => new ExternalHyperlink({ link: url, children: [new TextRun({ text, underline: {} })] });
   const section = (title: string) => new Paragraph({ heading: HeadingLevel.HEADING_1, bidirectional: rtl, children: runs(t(title)), border: { bottom: { style: BorderStyle.SINGLE, size: 8, space: 1, color: '000000' } } });
-  const role = (title: string) => new Paragraph({ heading: HeadingLevel.HEADING_2, bidirectional: rtl, children: runs(title) });
-  const bullet = (text: string) => new Paragraph({ numbering: { reference: 'points', level: 0 }, bidirectional: rtl, children: runs(t(text)) });
+  const nameLink = (text: string, url: string) => new ExternalHyperlink({ link: url, children: [new TextRun({ text, underline: {}, rightToLeft: rtl && !/[A-Za-z]/.test(text) })] });
+  const role = (children: (TextRun | ExternalHyperlink)[]) => new Paragraph({ heading: HeadingLevel.HEADING_2, bidirectional: rtl, children });
+  const bullet = (text: string) => new Paragraph({ numbering: { reference: 'points', level: 0 }, bidirectional: rtl, children: linkNames(t(text), lang).flatMap((x): (TextRun | ExternalHyperlink)[] => (x.url ? [nameLink(x.text, x.url)] : runs(x.text))) });
   const entry = (e: { role: string; place?: string; period: string; note?: string; points?: string[]; certificate?: string }) => [
-    role(t(e.role)),
+    role(runs(t(e.role))),
     line(runs(`${e.place ? `${t(e.place)} | ` : ''}${t(e.period)}`)),
     ...(e.note ? [line([...runs(`${t(e.note)} `), ...(e.certificate ? [link(t('Certificate'), e.certificate)] : [])])] : []),
     ...(e.points ?? []).map(bullet),
@@ -47,7 +49,7 @@ function build(lang: Lang) {
     section('Projects'),
     ...CV.projects.flatMap(({ id, points }) => {
       const p = PROJECTS.find((x) => x.id === id)!;
-      return [role(`${t(p.title)}${comma}${t(p.kind)}`), line(runs(list(p.stack))), ...points.map(bullet)];
+      return [role([nameLink(t(p.title), cvUrl(id, lang)), ...runs(`${comma}${t(p.kind)}`), ...(p.repo ? [gap(), nameLink('GitHub', p.repo)] : [])]), line(runs(list(p.stack))), ...points.map(bullet)];
     }),
     section('Skills'), ...CV.skills.map(([k, v]) => line([...runs(`${t(k)}: `, true), ...runs(list(v.split(', ')))])),
     section('Education'), ...entry(CV.education),

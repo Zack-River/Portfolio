@@ -4,16 +4,17 @@ import { Link, useLanguage } from '../lib/i18n';
 import { CV, PROFILE } from '../data/profile';
 import { PROJECTS } from '../data/projects';
 import { usePage } from '../components/Layout';
+import { cvUrl, linkNames } from '../lib/cv-links';
 
 const Entry: React.FC<{ role: string; place?: string; period: string; note?: string; points?: string[]; certificate?: string }> = (e) => {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   return (
   <div className="entry">
     <h3>{t(e.role)}</h3>
     {/* Place and dates share a line of plain text, so software that reads the PDF keeps them together */}
     <p className="where">{e.place && <>{t(e.place)} | </>}{t(e.period)}</p>
     {e.note && <p>{t(e.note)} {e.certificate && <a href={e.certificate} target="_blank" rel="noreferrer">{t('Certificate')}</a>}</p>}
-    {e.points && <ul>{e.points.map((p) => <li key={p}>{t(p)}</li>)}</ul>}
+    {e.points && <ul>{e.points.map((p) => <li key={p}>{linkNames(t(p), lang).map((x) => (x.url ? <a key={x.text} href={x.url}>{x.text}</a> : x.text))}</li>)}</ul>}
   </div>
   );
 };
@@ -53,7 +54,7 @@ const Cv: React.FC = () => {
               const p = PROJECTS.find((x) => x.id === id)!;
               return (
                 <div className="entry" key={id}>
-                  <h3>{p.live || p.repo ? <a href={p.live ?? p.repo}>{t(p.title)}</a> : t(p.title)}{t(', ')}{t(p.kind)}</h3>
+                  <h3><a href={cvUrl(id, lang)}>{t(p.title)}</a>{t(', ')}{t(p.kind)}{p.repo && <> | <a href={p.repo}>GitHub</a></>}</h3>
                   <p className="where">{list(p.stack)}</p>
                   <ul>{points.map((x) => <li key={x}>{t(x)}</li>)}</ul>
                 </div>
