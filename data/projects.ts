@@ -147,6 +147,7 @@ export const PROJECTS: Project[] = [
     repo: 'https://github.com/Zack-River/Winky_Chat_App',
     image: '/projects/winky/Cover.webp',
     cover: '/projects/winky/Cover.webp',
+    film: { src: 'https://res.cloudinary.com/dfaylabxu/video/upload/winky-film-web_xqykni.mp4', cover: '/projects/winky/film.webp', seconds: 128, caption: 'The whole app in one film, with invented people' },
     screens: [
       { src: '/projects/winky/chat.webp', caption: 'A chat, with an answer, a reaction and a wink' },
       { src: '/projects/winky/group.webp', caption: 'A group with a vote, in the dark look' },
