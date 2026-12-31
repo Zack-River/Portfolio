@@ -442,7 +442,7 @@ export const WINKY: Brief = {
   results: [
     { label: 'Reloads that lost a message', before: '7/36', after: '0/36', bars: [7, 0] },
   ],
-  facts: [['256', 'automated tests, run by GitHub on every push'], ['7', 'pictures to compare when a new device is let in'], ['16', 'people at most in one call'], ['320 px', 'the narrowest phone checked, in both languages']],
+  facts: [['282', 'automated tests, run by GitHub on every push'], ['7', 'pictures to compare when a new device is let in'], ['16', 'people at most in one call'], ['280 px', 'the narrowest phone checked, in both languages']],
   method: 'I reloaded the receiver’s page 0 to 0.3 seconds after a key was sent, 36 times before the fix and 36 times after it, on my own computer with invented people.',
   open: 'It is not live yet. Notifications were tested with a stand-in for the browsers\' push services, and calls on one computer, not between real phones. Nobody independent has reviewed its security.',
   cases: [

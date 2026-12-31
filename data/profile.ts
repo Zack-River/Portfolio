@@ -64,7 +64,7 @@ export const CV = {
   ] as { role: string; place?: string; period: string; note?: string; points?: string[] }[],
   projects: [
     { id: 'ding', points: ['Led a team of eight, designed the backend and built it with a teammate: 224 REST endpoints and 67 PostgreSQL models.', 'Indexes cut the feed query from 136 to 6 ms on a million test posts. Neo4j feed, real-time chat, a local AI companion.'] },
-    { id: 'winky', points: ['Built a personal project: end-to-end encrypted chats, groups and calls with no phone numbers, and 256 automated tests.', 'Works offline and on several devices. Found and fixed a fault that lost a message in 7 of 36 reloads, now 0 of 36.'] },
+    { id: 'winky', points: ['Built a personal project: end-to-end encrypted chats, groups and calls with no phone numbers, and 282 automated tests.', 'Works offline and on several devices. Found and fixed a fault that lost a message in 7 of 36 reloads, now 0 of 36.'] },
     { id: 'streamflow', points: ['Built a personal project with a frontend teammate: 71 REST endpoints, four roles, and a jump in a 183 MB file in 14 ms.', 'Made search about 4 times faster on 50,000 songs in a local test. Added 200 API tests that run on every push to main.'] },
   ],
   training: [

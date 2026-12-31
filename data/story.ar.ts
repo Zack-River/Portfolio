@@ -286,6 +286,7 @@ const STORY_AR: Words = {
   'automated tests, run by GitHub on every push': 'اختبارًا آليًا، يشغلها GitHub مع كل رفع',
   'pictures to compare when a new device is let in': 'صور تُقارَن عند إدخال جهاز جديد',
   'people at most in one call': 'شخصًا على الأكثر في المكالمة',
+  '280 px': '280 بكسل',
   'the narrowest phone checked, in both languages': 'أضيق هاتف فُحص، باللغتين',
   'I reloaded the receiver’s page 0 to 0.3 seconds after a key was sent, 36 times before the fix and 36 times after it, on my own computer with invented people.': 'أعدت تحميل صفحة المستلم بعد إرسال المفتاح بمدة من صفر إلى 0.3 ثانية، 36 مرة قبل الإصلاح و36 بعده، على جهازي وبأشخاص من الخيال.',
   'It is not live yet. Notifications were tested with a stand-in for the browsers\' push services, and calls on one computer, not between real phones. Nobody independent has reviewed its security.': 'ليس منشورًا بعد. اختُبرت الإشعارات مع بديل لخدمات الإشعارات في المتصفحات، والمكالمات على حاسوب واحد، لا بين هواتف حقيقية. ولم يراجع أمانه أحد مستقل.',
