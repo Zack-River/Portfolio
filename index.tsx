@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import { firstPage } from './lib/motion';
+import { repairMissingParts } from './lib/repair';
 import './styles/fonts.css';
 import './styles/base.css';
 import './styles/manga.css';
@@ -12,6 +13,8 @@ import './styles/reader.css';
 import './styles/story.css';
 import './styles/motion.css';
 import './styles/arabic.css';
+
+repairMissingParts();
 
 const root = document.getElementById('root')!;
 const app = <React.StrictMode><BrowserRouter><App /></BrowserRouter></React.StrictMode>;
