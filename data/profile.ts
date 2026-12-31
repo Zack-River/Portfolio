@@ -46,7 +46,7 @@ export const CV = {
   summary:
     'Backend-focused full-stack software engineer. I build REST APIs and real-time apps with Node.js, NestJS, React and PostgreSQL, improve database performance, and test what I ship.',
   experience: [
-    { role: 'Military service', period: 'Dec 2026 – Present, expected to finish in April 2028' },
+    { role: 'Military service', period: 'Dec 2026 – Present', note: 'Expected to finish in April 2028.' },
     {
       role: 'Freelance Software Engineer',
       place: 'Independent, Qalyubia',
@@ -54,8 +54,7 @@ export const CV = {
       points: [
         'Built the Supabase backend of Qarbla (GitHub), an Arabic learning platform, in a team of four: 46 security policies.',
         'Built Ta3allam, a course platform, alone with Next.js and Supabase: payments, live sessions and an admin dashboard.',
-        'Built Kids Clinic (GitHub) as freelance work in Laravel, then rebuilt it alone in NestJS: 243 endpoints and 586 tests.',
-        'The rebuild plans beds and surgeries. Turns were off by 4.6 minutes in simulated clinics, against 7.5 for the usual rule.',
+        'Built Kids Clinic (GitHub) as freelance work in Laravel, then rebuilt it alone in NestJS: 243 endpoints and 586 tests. The rebuild plans beds and surgeries. Turns were off by 4.6 minutes in simulated clinics, against 7.5 for the usual rule.',
         'Built and sold Abjad, an Arabic calligraphy studio in Electron: one frame fell from 256.53 to 2.22 ms in a benchmark.',
         'Tested BeePlayer, a streaming app, on 7 platforms, reviewed its backend, split up its player and wrote security fixes.',
         'Built OmniPOS, an offline point of sale, for a customer with .NET and SQLite: each sale is saved whole or not at all.',

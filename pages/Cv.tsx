@@ -10,9 +10,9 @@ const Entry: React.FC<{ role: string; place?: string; period: string; note?: str
   const { lang, t } = useLanguage();
   return (
   <div className="entry">
-    <h3>{t(e.role)}</h3>
-    {/* Place and dates share a line of plain text, so software that reads the PDF keeps them together */}
-    <p className="where">{e.place && <>{t(e.place)} | </>}{t(e.period)}</p>
+    {/* The dates follow the title in the text, so software that reads the PDF keeps them together */}
+    <div className="line"><h3>{t(e.role)}</h3><p className="when">{t(e.period)}</p></div>
+    {e.place && <p className="where">{t(e.place)}</p>}
     {e.note && <p>{t(e.note)} {e.certificate && <a href={e.certificate} target="_blank" rel="noreferrer">{t('Certificate')}</a>}</p>}
     {e.points && <ul>{e.points.map((p) => <li key={p}>{linkNames(t(p), lang).map((x) => (x.url ? <a key={x.text} href={x.url}>{x.text}</a> : x.text))}</li>)}</ul>}
   </div>

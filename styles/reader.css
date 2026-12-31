@@ -39,9 +39,9 @@
 .mg .viewer :focus-visible { outline-color: var(--spot); }
 
 /* A film: the cover first, the video only after a press */
-.mg .film-cover { position: relative; display: block; width: 100%; cursor: pointer; }
+.mg .film-cover { position: relative; display: block; width: 100%; border: 5px solid var(--ink); cursor: pointer; }
 .mg .film :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--ink); }
-.mg .film-cover img { border: 5px solid var(--ink); filter: grayscale(1) contrast(1.15); transition: filter .35s; }
+.mg .film-cover img { filter: grayscale(1) contrast(1.15); transition: filter .35s; }
 .mg .film-cover:is(:hover, :focus-visible) img { filter: none; }
 /* Right of the middle and low, so it hides none of the cover's words. The cover is never mirrored */
 .mg .film-cover .play { position: absolute; left: 50%; bottom: 6%; width: clamp(48px, 7vw, 84px); height: clamp(48px, 7vw, 84px); display: grid; place-items: center; }

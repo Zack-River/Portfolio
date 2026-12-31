@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { AlignmentType, BorderStyle, Document, ExternalHyperlink, HeadingLevel, LevelFormat, Packer, Paragraph, TextRun } from 'docx';
+import { AlignmentType, BorderStyle, Document, ExternalHyperlink, HeadingLevel, LevelFormat, Packer, Paragraph, Tab, TabStopType, TextRun } from 'docx';
 import AR from '../data/ar';
 import { CV, PROFILE } from '../data/profile';
 import { PROJECTS } from '../data/projects';
@@ -15,6 +15,8 @@ import { translator, type Lang } from '../lib/translate';
  */
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FONT = 'Arial';
+/** The width of the text: an A4 page without its margins. Dates end here. */
+const WIDE = 11906 - 2 * 1080;
 
 function build(lang: Lang) {
   const t = translator(lang === 'ar' ? AR : undefined);
@@ -32,8 +34,8 @@ function build(lang: Lang) {
   const role = (children: (TextRun | ExternalHyperlink)[]) => new Paragraph({ heading: HeadingLevel.HEADING_2, bidirectional: rtl, children });
   const bullet = (text: string) => new Paragraph({ numbering: { reference: 'points', level: 0 }, bidirectional: rtl, children: linkNames(t(text), lang).flatMap((x): (TextRun | ExternalHyperlink)[] => (x.url ? [nameLink(x.text, x.url)] : runs(x.text))) });
   const entry = (e: { role: string; place?: string; period: string; note?: string; points?: string[]; certificate?: string }) => [
-    role(runs(t(e.role))),
-    line(runs(`${e.place ? `${t(e.place)} | ` : ''}${t(e.period)}`)),
+    new Paragraph({ heading: HeadingLevel.HEADING_2, bidirectional: rtl, tabStops: [{ type: TabStopType.RIGHT, position: WIDE }], children: [...runs(t(e.role)), new TextRun({ children: [new Tab()] }), new TextRun({ text: t(e.period), bold: false, boldComplexScript: false, rightToLeft: rtl })] }),
+    ...(e.place ? [line(runs(t(e.place)))] : []),
     ...(e.note ? [line([...runs(`${t(e.note)} `), ...(e.certificate ? [link(t('Certificate'), e.certificate)] : [])])] : []),
     ...(e.points ?? []).map(bullet),
   ];
