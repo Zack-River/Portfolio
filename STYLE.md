@@ -202,7 +202,8 @@ A few soft wooden notes from one chord. A drawing starts with a recording of a p
 
 Home is one working day. The visitor is the new colleague, does five small jobs, gets a payslip, and then the chairs are switched: now they can hire me.
 
-- **Clear first.** The strip under the cover answers three questions: what is this, what do I do, what do I get.
+- **Work first.** Right under the cover stand three projects with one fact each, and one client quote, for people who will not play. Quiet volume. The list is `HOME_FIRST` in `data/profile.ts`.
+- **Clear first.** The strip under them answers three questions: what is this, what do I do, what do I get.
 - **One hour, one idea.** Each hour has a title, one bubble from the person with the problem, one from me, something to do, and the real result only after it is done.
 - **Always a next step.** Every hour ends with a line that makes the next one tempting. The clock at the top shows where you are.
 - **Surprises.** Three only: the page goes dark at 15:00, the keys lost at 11:00 turn up on my desk after the payslip, and the payslip can be kept as a picture with the visitor’s name. The name never leaves the device. The dark screen is a slow blink, never a flash, and it is skipped under reduced motion.

@@ -23,14 +23,21 @@ export const SITE = {
   ],
 };
 
-/** The project shown first and widest on the home page. */
-export const HOME_LEAD = 'ta3allam';
+/** The three projects right under the cover, for people in a hurry. `mine` says what kind of work it was, `fact` is one measured result. */
+export const HOME_FIRST = [
+  { id: 'ta3allam', mine: 'Client work, built alone, live', fact: ['1,239 to 288 ms', 'for the admin home to open, in one run on the live site'] },
+  { id: 'kids-clinic', mine: 'Began as client work, then rebuilt alone', fact: ['4.6 minutes', 'average error when predicting a patient’s turn, against 7.5 for the usual rule, in simulated clinics'] },
+  { id: 'winky', mine: 'Personal project', fact: ['282', 'automated tests, run by GitHub on every push'] },
+];
+
+/** The project shown first and widest in "Also on my desk". */
+export const HOME_LEAD = 'streamflow';
 
 /** The other projects on the home page. `cut` is the panel edge that slants. */
 export const HOME_WORK = [
-  { id: 'streamflow', cut: 'cr' },
-  { id: 'kids-clinic', cut: 'cl' },
-  { id: 'karbala', cut: 'cr' },
+  { id: 'abjad', cut: 'cr' },
+  { id: 'karbala', cut: 'cl' },
+  { id: 'ding', cut: 'cr' },
   { id: 'beeplayer-qa', cut: 'cl' },
 ];
 

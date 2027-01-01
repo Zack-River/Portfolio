@@ -1,7 +1,7 @@
 import React, { Suspense } from 'react';
 import { PAGES } from '../data/pages';
 import { Link, useLanguage } from '../lib/i18n';
-import { HOME_LEAD, HOME_WORK, VOICES } from '../data/profile';
+import { HOME_FIRST, HOME_LEAD, HOME_WORK, VOICES } from '../data/profile';
 import { PROJECTS } from '../data/projects';
 import { Bubble, Panel } from '../components/art';
 import Cover from '../components/Cover';
@@ -24,12 +24,45 @@ const Work: React.FC<{ id: string; cut?: string; className?: string }> = ({ id, 
   );
 };
 
+/** One project in ten seconds: what it is, whose work it was, and one measured fact. */
+const First: React.FC<(typeof HOME_FIRST)[number]> = ({ id, mine, fact }) => {
+  const { t } = useLanguage();
+  const { title, kind, image } = PROJECTS.find((p) => p.id === id)!;
+  return (
+    <li>
+      <Link to={`/projects/${id}`}>
+        <img {...pictureOf(image, '430px')} loading="lazy" alt="" />
+        <h3>{t(title)}</h3>
+        <p><b>{t(kind)}</b></p>
+        <p>{t(mine)}</p>
+        <p className="fact"><strong>{t(fact[0])}</strong>{t(fact[1])}</p>
+      </Link>
+    </li>
+  );
+};
+
+/** The client quote that stands beside the first three projects. */
+const SAID = VOICES[1];
+
 const Home: React.FC = () => {
   const { lang, t } = useLanguage();
   usePage(...PAGES['/']);
   return (
   <>
     <Cover />
+
+    <Suspense fallback={null}>
+    <section className="page firsts" id="first">
+      <h2>{t('First, three things I built')}</h2>
+      <p className="lead">{t('In a hurry? Start here. The story can wait.')}</p>
+      <ul>{HOME_FIRST.map((p) => <First key={p.id} {...p} />)}</ul>
+      <figure className="said">
+        <blockquote>{t(SAID.text)}</blockquote>
+        <figcaption><b>{t(SAID.name)}</b> ({t(SAID.about)}). {t('One of four client reviews on Mostaql, 5.0 out of 5.')}</figcaption>
+      </figure>
+      <Link to="/projects" className="btn big">{t('See all work')}</Link>
+    </section>
+    </Suspense>
 
     <dl className="now">
       <div><dt>{t('What is this?')}</dt><dd>{t('My portfolio, told as your first day at work with me.')}</dd></div>
