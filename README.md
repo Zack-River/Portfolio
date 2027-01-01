@@ -4,6 +4,12 @@ The site of Abdallah Wageeh (Zack River), software engineer in Greater Cairo, dr
 
 Live at [zackriver.com](https://zackriver.com).
 
+[![The home page: a manga panel with the name Zack River](docs/pictures/home.webp)](https://www.zackriver.com)
+
+Each project has a case study that says how its numbers were measured:
+
+[![The Kids Clinic case study, with four measured numbers](docs/pictures/case-study.webp)](https://www.zackriver.com/projects/kids-clinic)
+
 ## Run it
 
 ```bash
