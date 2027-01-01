@@ -273,7 +273,7 @@ export const STOPS: Stop[] = [
       { label: 'App weight on a phone', before: '491 KB', after: '196 KB', bars: [491, 196] },
     ],
     facts: [['6', 'Arabic voices that read the questions'], ['48', 'API routes']],
-    method: 'My own computer, 10,000 invented students with one million answers, 20 asking at the same time for ten seconds.', waiting: true,
+    method: 'The first version, before the rebuild. My own computer, 10,000 invented students with one million answers, 20 asking at the same time for ten seconds.', waiting: true,
     open: 'The shared result lives in the memory of one server. Several servers would need Redis.',
     cases: [
       { who: 'A student', does: 'finishes a quiz', gets: 'the score and a place in the ranking' },
@@ -453,11 +453,31 @@ export const WINKY: Brief = {
   note: { title: 'Cut the power on purpose', text: 'A step that is safe before and after can still break in the middle. Stop it there and look.' },
 };
 
+/** The rebuilt app. The puzzle in the street is about the ranking of the first version, and keeps its own numbers. */
+export const SMARTQ: Brief = {
+  id: 'smartq',
+  what: 'A learning game where students play, practise and compete, and teachers see which topics need another lesson.',
+  story: { as: 'a student who finds quizzes boring', want: 'questions that fit me and never come back', so: 'I want one more' },
+  compared: true,
+  results: [
+    { label: 'Questions for an equally exact exam', before: '30', after: '18', bars: [30, 18] },
+  ],
+  facts: [['4,049', 'confirmed answers, and none lost when one of three servers stopped'], ['90%', 'of planted wrong keys found after 100 answers, with one false alarm in 4,000 good questions'], ['265', 'automated tests']],
+  method: 'The load test ran 856 simulated users on one laptop. The exam and the wrong keys were measured in simulated classes: 30 fixed questions against 18 chosen for each student.',
+  open: 'No real school uses it, and it is not on a public server. The phone app is written but has not run on a phone.',
+  cases: [
+    { who: 'A student', does: 'fails a level', gets: 'another try, with new questions' },
+    { who: 'A teacher', does: 'marks the wrong answer as right', gets: 'a warning, once the strong students disagree' },
+    { who: 'A student in an exam', does: 'loses the connection', gets: 'the same question, with every answer still there' },
+  ],
+  note: { title: 'Save it, then say so', text: 'Tell people their work is safe only after it is.' },
+};
+
 /** Only these projects can be played. */
 export const hasStop = (id: string) => STOPS.some((s) => s.id === id);
 
 /** The user story, use cases and numbers of any project. */
-export const briefOf = (id: string): Brief => [...STOPS, TA3ALLAM, KIDS_CLINIC, WINKY].find((s) => s.id === id) ?? PAST;
+export const briefOf = (id: string): Brief => [SMARTQ, ...STOPS, TA3ALLAM, KIDS_CLINIC, WINKY].find((s) => s.id === id) ?? PAST;
 
 /** The last panel: six faults, and the notes that answer them. The first option is the right one. */
 export const FINALE: { says: string; notes: [string, string, string] }[] = [

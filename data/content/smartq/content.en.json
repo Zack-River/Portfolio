@@ -1,20 +1,20 @@
 {
   "project": {
-    "subtitle": "A quiz platform where students play, teachers run their own question bank, and everyone asks “am I first?”",
-    "metaDescription": "How SmartQ works: a game for students, a spreadsheet for teachers, six Arabic voices, and a ranking that was honest and very expensive.",
+    "subtitle": "A learning game where one character acts out every question, and no answer gets lost when a server stops.",
+    "metaDescription": "The story of SmartQ: my first freelance job, rebuilt from zero as a learning game with live rounds, levels, exams and tournaments, in Arabic and English.",
     "role": [
-      "Backend",
-      "Frontend",
-      "Text to speech service"
+      "Began as my first freelance job, then rebuilt alone: design, database, API, screens and tests"
     ],
     "coreStack": [
-      "React",
+      "Fastify",
       "TypeScript",
-      "Zustand",
-      "Node.js",
-      "Express",
-      "Prisma",
-      "Python"
+      "React",
+      "PostgreSQL",
+      "Redis",
+      "WebSockets",
+      "Capacitor",
+      "Playwright",
+      "Docker"
     ],
     "language": "en",
     "direction": "ltr"
@@ -24,92 +24,98 @@
       "id": "idea",
       "title": "A quiz can be correct and still be boring",
       "paragraphs": [
-        "Marking an answer is easy. Making a student want the next question is the real job. So the student side is a game: pick a category, answer, see the result, find your place among everyone else."
+        "Marking an answer is easy. Making a student want the next question is the real job.",
+        "The first SmartQ was my first freelance job: a simple quiz site. In January 2027 I rebuilt it from zero, with new code, new tables and a new design, around one idea: it should feel like a game and still teach."
       ],
-      "primaryImage": "/projects/smartq/07-Student-Quiz-Menu.webp",
-      "imageAlt": "The student quiz menu"
+      "imageAlt": "A live round on the class screen, with invented players",
+      "primaryImage": "/projects/smartq/new-live.webp"
     },
     {
-      "id": "two",
-      "title": "Two products in one",
+      "id": "match",
+      "title": "He becomes the question",
       "paragraphs": [
-        "The student and the teacher want opposite things. The student wants one question and no distractions. The teacher wants lists, filters and control. So each side has its own screens, and both speak to the same API, which checks who is asking."
+        "Ask for the fastest land animal, and the character grows a mane and roars. He has 119 reactions, with sounds made in the browser, and every question picks one by what it is about.",
+        "The joke is always on him, never on the student. In exams he stays calm."
       ],
+      "imageAlt": "The match. A question about animals, acted out",
+      "primaryImage": "/projects/smartq/new-match.webp"
+    },
+    {
+      "id": "levels",
+      "title": "Ten steps up, and nothing twice",
       "flow": [
-        "Student → menu, question, answer, result, leaderboard",
-        "Teacher → questions, categories, levels, playlists, users, settings"
+        "Levels 1 to 3 → 10 questions",
+        "Levels 4 to 6 → 15 questions",
+        "Levels 7 to 10 → 20 questions",
+        "60% right → the next one opens"
       ],
-      "primaryImage": "/projects/smartq/13-Admin-Dashboard-Home.webp",
-      "imageAlt": "The teacher dashboard"
-    },
-    {
-      "id": "sheet",
-      "title": "The questions already exist",
       "paragraphs": [
-        "They are sitting in a spreadsheet. Nobody wants to type two hundred of them again into a form, however nice the form is. So the question bank accepts the file.",
-        "And question numbers belong to each teacher, so two teachers can both have a question 1 without ever meeting."
+        "Most topics of the library have levels, each ranked harder than the one before. Fail one, and you try again with questions you have not seen."
       ],
-      "primaryImage": "/projects/smartq/14-Admin-Quizes-Manage.webp",
-      "imageAlt": "Managing the question bank"
-    },
-    {
-      "id": "voice",
-      "title": "Some students would rather listen",
-      "paragraphs": [
-        "The questions are in Arabic, and not everyone reads at the same speed. A small Python service reads them aloud, with six voices from Egypt, Saudi Arabia and the Emirates.",
-        "One day the voices went silent. The service behind them had started to answer 403, which is computer for “I don’t know you”. An update to the library brought them back."
-      ],
-      "primaryImage": "/projects/smartq/10-Student-Quiz-Game.webp",
-      "imageAlt": "A quiz in progress"
-    },
-    {
-      "id": "honest",
-      "title": "A ranking that cannot lie",
-      "paragraphs": [
-        "I never stored a separate score. Every answer is saved, one for each student and question, and the ranking counts the correct ones. If the answers are right, the ranking is right.",
-        "I liked that a lot. Then I asked what it costs."
-      ],
-      "primaryImage": "/projects/smartq/08-Student-LeaderBoard.webp",
-      "imageAlt": "The leaderboard"
+      "imageAlt": "The levels of one topic",
+      "primaryImage": "/projects/smartq/new-levels.webp"
     },
     {
       "id": "turn",
-      "title": "“Am I first?” The whole class asked in the same second.",
+      "title": "Then I stopped a server in the middle of the game",
+      "turn": true,
       "paragraphs": [
-        "And the server counted every answer ever given, again, for each one of them."
-      ],
-      "turn": true
+        "500 players in a live round, 256 in a tournament and 100 practising, all simulated. Three servers, and then two.",
+        "4,049 times a phone had been told “saved”. I counted the answers in the database: 4,049."
+      ]
     },
     {
-      "id": "fix",
-      "title": "Count once, share it for ten seconds",
+      "id": "failed",
+      "title": "The reasonable ideas that failed",
+      "paragraphs": [],
       "experiments": [
         {
-          "title": "Prepare the correct answers",
-          "problem": "In a test with a million answers, one student alone waited 101 ms.",
-          "idea": "An index that holds only the correct answers.",
-          "whyItSeemedReasonable": "The ranking never looks at the wrong ones.",
-          "whatFailed": "It is fast for one student, but a crowd still asks for the same work many times.",
-          "whatWeLearned": "2.6 ms for one student. A good answer to a small question."
+          "title": "Guess which question is harder",
+          "problem": "Levels must get harder, but only some questions came with a difficulty mark.",
+          "idea": "A small model that learns from the marked ones and guesses the rest from their words.",
+          "whyItSeemedReasonable": "Thousands of marked questions were there to learn from.",
+          "whatFailed": "It picks the harder of two questions 68% of the time. A coin gets 50%.",
+          "whatWeLearned": "It is a first guess and no more. What students answer moves each question, every time the library is loaded."
         },
         {
-          "title": "Share the result",
-          "problem": "Twenty students at once waited 1,457 ms.",
-          "idea": "Keep one result for ten seconds and give it to everyone.",
-          "whyItSeemedReasonable": "Nobody’s life changes because a ranking is ten seconds old.",
-          "whatFailed": "The result lives in the memory of one server, so a second server would keep its own.",
-          "whatWeLearned": "7 ms, and from 11.7 to 2,447.9 rankings a second. First decide how old an answer may be."
+          "title": "Compare everything with everything",
+          "problem": "95,434 questions had to be cut into levels.",
+          "idea": "Look at every level for every question, and take the one that fits.",
+          "whyItSeemedReasonable": "It was one short line, and it was right.",
+          "whatFailed": "It took 14 seconds, because each question also looked at the levels of every other topic.",
+          "whatWeLearned": "Look only in your own topic: 1.8 seconds, and the same levels to the last question."
+        },
+        {
+          "title": "Wait for the screen, then move",
+          "problem": "In an exam, a key pressed right after “Next” sometimes did nothing.",
+          "idea": "Draw the next question first, and then move the keyboard to it.",
+          "whyItSeemedReasonable": "The question must be there before anyone can be on it.",
+          "whatFailed": "There is a short gap between the two, and a fast finger lands in it.",
+          "whatWeLearned": "Do both in one step. A test now presses “Next” and looks where the keyboard is at once."
         }
       ],
-      "primaryImage": "/projects/smartq/12-Student-Quiz-Result.webp",
-      "imageAlt": "The result"
+      "imageAlt": "Practice. The right answer appears after a wrong one",
+      "primaryImage": "/projects/smartq/new-practice.webp"
+    },
+    {
+      "id": "doctor",
+      "title": "The teacher can be wrong too",
+      "paragraphs": [
+        "A teacher marks “Oxygen” as the gas that plants take from the air. Nobody notices. The strong students lose the point.",
+        "So a question doctor reads the answers. When the students who know the topic agree on another choice, it tells the teacher and rests the question. In simulated classes it found 90% of the wrong keys I planted, after 100 answers each, with one false alarm in 4,000 good questions."
+      ],
+      "imageAlt": "A class report, and a question with a wrong key. Invented students",
+      "primaryImage": "/projects/smartq/new-teacher.webp"
     },
     {
       "id": "open",
       "title": "What is still open",
       "paragraphs": [
-        "More than one server means moving that shared result to Redis first. And these numbers come from my own computer with invented students. The improved version is not online yet."
-      ]
+        "No real school uses it, and every name in these pictures is invented. The phone app is written but has not run on a phone. Nobody checked the library by hand, and some of its algebra questions have a wrong answer.",
+        "The code, the tests and the limits are all on GitHub."
+      ],
+      "imageAlt": "The same levels in Arabic",
+      "primaryImage": "/projects/smartq/new-levels-ar.webp"
     }
   ]
 }

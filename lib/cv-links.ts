@@ -6,6 +6,7 @@ const NAMES: Record<string, string> = {
   Qarbla: 'karbala',
   Ta3allam: 'ta3allam',
   'Kids Clinic': 'kids-clinic',
+  SmartQ: 'smartq',
   Abjad: 'abjad',
   BeePlayer: 'https://beeplayer1.com/',
   OmniPOS: 'omnipos',
