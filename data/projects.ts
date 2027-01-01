@@ -25,6 +25,8 @@ export interface Project {
   built: string[];
   live?: string;
   repo?: string;
+  /** The Docker Hub page that starts the whole app with one command. */
+  docker?: string;
   /** Someone else's work inside the project, with its licence. */
   credit?: { name: string; href: string; licence: string; terms: string };
   /** Lead picture on lists and at the top of the page. */
@@ -98,6 +100,7 @@ export const PROJECTS: Project[] = [
     stack: ['NestJS', 'TypeScript', 'React', 'MySQL', 'Prisma', 'Redis', 'Docker', 'Playwright'],
     built: ['Turn prediction, and a new plan when the doctor runs late', 'Bed and theatre planners, tested against simple rules', 'Prescriptions checked for dose, allergy and medicines that harm together', 'Infection tracing from bed to bed'],
     repo: 'https://github.com/Zack-River/kids-clinic-app',
+    docker: 'https://hub.docker.com/r/zackriver/kids-clinic',
     allScreens: { href: 'https://github.com/Zack-River/kids-clinic-app/blob/main/docs/SCREENS.md', count: 102 },
     image: '/projects/kids-clinic/Cover.webp',
     cover: '/projects/kids-clinic/Cover.webp',
@@ -146,6 +149,7 @@ export const PROJECTS: Project[] = [
     stack: ['NestJS', 'TypeScript', 'React', 'PostgreSQL', 'Prisma', 'Redis', 'Socket.IO', 'Playwright'],
     built: ['End-to-end encrypted chats, groups, files, voice notes and votes', 'Voice and video calls with a shared screen, encrypted, for up to 16 people', 'Reading, searching and writing offline, then sending once and in order', 'Several devices, each let in by comparing seven pictures', 'Promises with a reminder, and messages that leave later', 'Several servers that share one chat, tried on one computer', 'Tests that play a dishonest server'],
     repo: 'https://github.com/Zack-River/Winky_Chat_App',
+    docker: 'https://hub.docker.com/r/zackriver/winky',
     image: '/projects/winky/Cover.webp',
     cover: '/projects/winky/Cover.webp',
     film: { src: 'https://res.cloudinary.com/dfaylabxu/video/upload/winky-film-new-web_ivmnaa.mp4', cover: '/projects/winky/film.webp', seconds: 152, caption: 'The whole app in one film, with invented people' },
@@ -176,6 +180,7 @@ export const PROJECTS: Project[] = [
     stack: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'PostgreSQL', 'Cloudinary', 'JWT'],
     built: ['Persistent playback with queue, shuffle and repeat', 'Byte-range audio streaming, so seeking never needs the whole file', 'Uploads, approvals and moderation', 'Full-text search in PostgreSQL'],
     live: 'https://streamflow-online.vercel.app/',
+    docker: 'https://hub.docker.com/r/zackriver/streamflow',
     // The public repository is an older version (26 routes, two roles). Push the current server before linking it.
     // repo: 'https://github.com/Zack-River/Stream_Flow',
     image: '/projects/streamflow/Cover.webp',

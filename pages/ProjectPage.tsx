@@ -28,6 +28,7 @@ export const ProjectLinks: React.FC<{ project: Project; children?: React.ReactNo
   <div className="go">
     {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="btn big">{t('Open the live site')}</a>}
     {p.repo && <a href={p.repo} target="_blank" rel="noreferrer" className="btn big ghost">{t('View the code')}</a>}
+    {p.docker && <a href={p.docker} target="_blank" rel="noreferrer" className="btn big ghost">{t('Run it with Docker')}</a>}
     {children}
   </div>
   );
