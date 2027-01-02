@@ -464,7 +464,7 @@ export const SMARTQ: Brief = {
   ],
   facts: [['4,049', 'confirmed answers, and none lost when one of three servers stopped'], ['90%', 'of planted wrong keys found after 100 answers, with one false alarm in 4,000 good questions'], ['265', 'automated tests']],
   method: 'The load test ran 856 simulated users on one laptop. The exam and the wrong keys were measured in simulated classes: 30 fixed questions against 18 chosen for each student.',
-  open: 'No real school uses it, and it is not on a public server. The phone app is written but has not run on a phone.',
+  open: 'It is online on a small free server, and no real school uses it. The Android app has run only on a simulated phone.',
   cases: [
     { who: 'A student', does: 'fails a level', gets: 'another try, with new questions' },
     { who: 'A teacher', does: 'marks the wrong answer as right', gets: 'a warning, once the strong students disagree' },

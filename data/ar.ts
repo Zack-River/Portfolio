@@ -480,7 +480,7 @@ const AR: Words = {
   'The same levels in Arabic': 'المستويات نفسها بالعربية',
   'For teachers: a class report, and a question with a wrong key': 'للمعلم: تقرير الفصل، وسؤال إجابته النموذجية خاطئة',
   'A match, a live round, practice and a tournament on a phone': 'مباراة وجولة مباشرة وتدريب وبطولة على الهاتف',
-  'Built SmartQ (GitHub), a quiz app and my first freelance job, then rebuilt it alone as a learning game in TypeScript.': 'بنيت SmartQ (GitHub)، تطبيق اختبارات وأول عمل حر لي، ثم أعدت بناءه وحدي كلعبة تعليمية باستخدام TypeScript.',
+  'Built SmartQ (GitHub), a quiz app and my first freelance job, then rebuilt it alone in TypeScript as an online game.': 'بنيت SmartQ (GitHub)، تطبيق اختبارات وأول عمل حر لي، ثم أعدت بناءه وحدي باستخدام TypeScript كلعبة تعليمية على الإنترنت.',
   // Winky
   'A chat, with an answer, a reaction and a wink': 'محادثة فيها رد وتفاعل وغمزة',
   'A group with a vote, in the dark look': 'مجموعة فيها تصويت، بالمظهر الداكن',

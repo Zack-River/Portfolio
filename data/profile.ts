@@ -62,7 +62,7 @@ export const CV = {
         'Built the Supabase backend of Qarbla (GitHub), an Arabic learning platform, in a team of four: 46 security policies.',
         'Built Ta3allam, a course platform, alone with Next.js and Supabase: payments, live sessions and an admin dashboard.',
         'Built Kids Clinic (GitHub) as freelance work in Laravel, then rebuilt it alone in NestJS: 243 endpoints and 586 tests. The rebuild plans beds and surgeries. Turns were off by 4.6 minutes in simulated clinics, against 7.5 for the usual rule.',
-        'Built SmartQ (GitHub), a quiz app and my first freelance job, then rebuilt it alone as a learning game in TypeScript.',
+        'Built SmartQ (GitHub), a quiz app and my first freelance job, then rebuilt it alone in TypeScript as an online game.',
         'Built and sold Abjad, an Arabic calligraphy studio in Electron: one frame fell from 256.53 to 2.22 ms in a benchmark.',
         'Tested BeePlayer, a streaming app, on 7 platforms, reviewed its backend, split up its player and wrote security fixes.',
         'Built OmniPOS, an offline point of sale, for a customer with .NET and SQLite: each sale is saved whole or not at all.',

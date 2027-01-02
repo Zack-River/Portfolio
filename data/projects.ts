@@ -316,6 +316,7 @@ export const PROJECTS: Project[] = [
     role: 'Began as my first freelance job, then rebuilt alone: design, database, API, screens and tests',
     stack: ['Fastify', 'TypeScript', 'React', 'PostgreSQL', 'Redis', 'WebSockets', 'Playwright', 'Docker'],
     built: ['A match anyone can play before making an account, with 119 reactions chosen for the question', 'Up to ten levels in a topic: 60% right opens the next one, and no question comes back', 'Live rounds on the class screen, and tournaments as a knockout, a league or a season', 'Exams that save every answer at once and go on after a lost connection', 'A question doctor that finds wrong answer keys from what students pick', 'A library of 95,434 questions with their authors and licences'],
+    live: 'https://smartq-app.up.railway.app/',
     repo: 'https://github.com/Zack-River/smartq-app',
     image: '/projects/smartq/new-cover.webp',
     cover: '/projects/smartq/new-cover.webp',

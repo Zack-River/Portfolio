@@ -287,7 +287,7 @@ const STORY_AR: Words = {
   'of planted wrong keys found after 100 answers, with one false alarm in 4,000 good questions': 'من الإجابات النموذجية الخاطئة المزروعة اكتُشفت بعد 100 إجابة، مع إنذار كاذب واحد في 4,000 سؤال سليم',
   'automated tests': 'اختبارًا آليًا',
   'The load test ran 856 simulated users on one laptop. The exam and the wrong keys were measured in simulated classes: 30 fixed questions against 18 chosen for each student.': 'شغّل اختبار الضغط 856 مستخدمًا افتراضيًا على حاسوب واحد. وقيس الاختبار والإجابات الخاطئة في فصول افتراضية: 30 سؤالًا ثابتًا مقابل 18 تُختار لكل طالب.',
-  'No real school uses it, and it is not on a public server. The phone app is written but has not run on a phone.': 'لا تستخدمه مدرسة حقيقية، وليس على خادم عام. تطبيق الهاتف مكتوب لكنه لم يعمل على هاتف بعد.',
+  'It is online on a small free server, and no real school uses it. The Android app has run only on a simulated phone.': 'يعمل على الإنترنت على خادم مجاني صغير، ولا تستخدمه مدرسة حقيقية. ولم يعمل تطبيق أندرويد إلا على هاتف محاكى.',
   'fails a level': 'لا يجتاز مستوى',
   'another try, with new questions': 'محاولة أخرى بأسئلة جديدة',
   'marks the wrong answer as right': 'يحدد إجابة خاطئة على أنها الصحيحة',
