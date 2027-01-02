@@ -33,10 +33,10 @@ export const HOME_FIRST = [
 /** The project shown first and widest in "Also on my desk". */
 export const HOME_LEAD = 'winky';
 
-/** The other projects on the home page. `cut` is the panel edge that slants. */
-export const HOME_WORK = [
-  { id: 'abjad', cut: 'cr' },
-  { id: 'karbala', cut: 'cl' },
+/** The other projects on the home page. `cut` is the panel edge that slants, `at` the part of the picture to keep when the sides are cropped. */
+export const HOME_WORK: { id: string; cut: string; at?: string }[] = [
+  { id: 'smartq', cut: 'cr', at: '0%' },
+  { id: 'abjad', cut: 'cl', at: '100%' },
   { id: 'ding', cut: 'cr' },
   { id: 'beeplayer-qa', cut: 'cl' },
 ];

@@ -444,7 +444,7 @@ const AR: Words = {
   'One app for a single doctor or a thousand-bed hospital. It predicts each turn, finds a suitable bed, plans the theatres and stops a dangerous prescription.': 'تطبيق واحد لعيادة طبيب أو لمستشفى بألف سرير. يتوقع كل دور، ويجد السرير المناسب، ويخطط غرف العمليات، ويوقف الروشتة الخطرة.',
   '4.6 minutes': '4.6 دقيقة',
   'average error when predicting a patient’s turn, against 7.5 for the usual rule, in simulated clinics': 'متوسط الخطأ في توقع دور المريض، مقابل 7.5 للقاعدة المعتادة، في عيادات محاكاة',
-  'Personal project: product, database, API, screens and tests': 'مشروع شخصي: المنتج وقاعدة البيانات وواجهات API والشاشات والاختبارات',
+  'Began as freelance work, then rebuilt alone: product, database, API, screens and tests': 'بدأ عملًا حرًا، ثم أعدت بناءه وحدي: المنتج وقاعدة البيانات وواجهات API والشاشات والاختبارات',
   'Turn prediction, and a new plan when the doctor runs late': 'توقع الدور، وخطة جديدة عندما يتأخر الطبيب',
   'Bed and theatre planners, tested against simple rules': 'تخطيط للأسرّة وغرف العمليات، مقارنًا بقواعد بسيطة',
   'Prescriptions checked for dose, allergy and medicines that harm together': 'فحص الروشتة للجرعة والحساسية والأدوية التي تضر معًا',

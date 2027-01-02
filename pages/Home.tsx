@@ -11,13 +11,13 @@ import Keys from '../components/Keys';
 import { pictureOf } from '../lib/pictures';
 import { usePage } from '../components/Layout';
 
-const Work: React.FC<{ id: string; cut?: string; className?: string }> = ({ id, cut, className = '' }) => {
+const Work: React.FC<{ id: string; cut?: string; at?: string; className?: string }> = ({ id, cut, at, className = '' }) => {
   const { t } = useLanguage();
   const project = PROJECTS.find((p) => p.id === id)!;
   return (
     <Panel cut={cut} className={`work ${className}`}>
       <Link to={`/projects/${id}`}>
-        <img {...pictureOf(project.image, '800px')} loading="lazy" alt="" />
+        <img {...pictureOf(project.image, '800px')} style={{ objectPosition: at }} loading="lazy" alt="" />
         <span className="caption"><b>{t(project.title)}</b>{t(project.kind)}</span>
       </Link>
     </Panel>
@@ -79,7 +79,7 @@ const Home: React.FC = () => {
       <div className="row"><Work id={HOME_LEAD} /></div>
       {[HOME_WORK.slice(0, 2), HOME_WORK.slice(2)].map((pair, r) => (
         <div className="row" key={r}>
-          {pair.map(({ id, cut }, i) => <Work key={id} id={id} cut={cut} className={(r + i) % 2 ? 'w4' : 'w6'} />)}
+          {pair.map(({ id, cut, at }, i) => <Work key={id} id={id} cut={cut} at={at} className={(r + i) % 2 ? 'w4' : 'w6'} />)}
         </div>
       ))}
       <Link to="/projects" className="btn big">{t('See all work')}</Link>
