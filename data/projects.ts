@@ -477,8 +477,8 @@ export const PROJECTS: Project[] = [
   {
     id: 'khaled-nasser',
     title: 'Khaled Nasser',
-    kind: 'Personal brand site',
-    summary: 'A personal site that sets out how a consultant works, what he offers and the results behind it.',
+    kind: 'Sample consultant site',
+    summary: 'A sample personal site for a consultant: how he works, what he offers and a page of example results.',
     group: 'website',
     stack: ['HTML', 'JavaScript', 'Tailwind CSS', 'Three.js'],
     built: ['Selectable accent colours', 'Workflow, services and results pages'],

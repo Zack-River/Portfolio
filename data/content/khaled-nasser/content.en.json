@@ -1,7 +1,7 @@
 {
   "project": {
-    "subtitle": "A consultant who teaches companies to depend on systems, not people. His site had to prove it.",
-    "metaDescription": "A consultant’s site about systems, built without a framework, and the hidden job it gave every visitor’s browser.",
+    "subtitle": "A sample site for a consultant who tells companies to depend on systems, not people. The site had to prove it.",
+    "metaDescription": "A sample consultant’s site about systems, built without a framework, and the hidden job it gave every visitor’s browser.",
     "role": [
       "Design and development"
     ],
@@ -19,7 +19,7 @@
       "id": "idea",
       "title": "“From people to systems”",
       "paragraphs": [
-        "That is what Khaled Nasser tells companies: if everything stops when one person is on holiday, you do not have a company, you have a person. The site could not just say it. It had to feel organised.",
+        "That is the message of this sample, with Khaled Nasser as its consultant: if everything stops when one person is on holiday, you do not have a company, you have a person. The site could not just say it. It had to feel organised.",
         "So it began as one long page and became seven: home, about, method, services, cases, insights and booking. Each page has one job."
       ],
       "primaryImage": "/projects/khaled-nasser/08-Work-Flow.webp",
@@ -74,7 +74,7 @@
         }
       ],
       "primaryImage": "/projects/khaled-nasser/05-Results.webp",
-      "imageAlt": "His results"
+      "imageAlt": "The results page, with example content"
     },
     {
       "id": "open",

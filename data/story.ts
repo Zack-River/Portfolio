@@ -135,7 +135,7 @@ export const STOPS: Stop[] = [
     says: 'I came to read. I am waiting for decoration.',
     turn: 'The slowest guest was at the front of the queue.',
     story: { as: 'a business owner', want: 'to know how this consultant works', so: 'I can choose the right person' },
-    what: 'A personal site for a consultant: his method, his services, his results and a choice of accent colour.',
+    what: 'A sample site for a consultant: his method, his services, example results and a choice of accent colour.',
     why: 'The browser built the whole style system by itself on every visit, then prepared a 3D scene, and only then showed the words.',
     how: ['Build the styles once, before publishing: one 40 KB file.', 'Show the words first and start the 3D scene afterwards.', 'Cut the icon font from 319 KB to 23 KB.'],
     game: { title: 'Fix the queue', goal: 'One at a time through the door. Reorder the queue so the headline can be read within half a second.', win: 'The words are in. The 3D scene can take its time.' },
